@@ -22,8 +22,9 @@ of an atomic !!{formula}, is primitive recursive.
 The number $x$ is the G\"odel number of an atomic !!{formula} iff
 one of the following holds:
 \begin{enumerate}
-\item There are $n$, $j < x$, and $z < x$ such that for each $i < n$,
-  $\fn{Term}((z)_i)$ and $x = $
+\item There are $n$, $j < x$, and $z \le p_{k-1}^{k(x+1)}$, where
+  $k = \len{x}$, such that $\len{z} = n$, for each $i < n$,
+  $\fn{Term}((z)_i)$, and $x = $
 \[
 \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
 \]
@@ -84,7 +85,7 @@ number of !!a{sentence} is primitive recursive.
 A !!{sentence} is !!a{formula} without free occurrences of
 !!{variable}s. So $\fn{Sent}(x)$ holds iff
 \begin{multline*}
-\bforall{i<\len{x}}{\bforall{z<x}{}}\\
+\fn{Frm}(x) \land \bforall{i<\len{x}}{\bforall{z<x}{}}\\
 (\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
 \end{multline*}
 \end{proof}
