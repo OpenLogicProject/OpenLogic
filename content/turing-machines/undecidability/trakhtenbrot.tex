@@ -34,7 +34,7 @@
   input~$w$, we can build a finite model~$\Struct M'$ in the same way.
   Suppose $M$ started on input~$w$ halts after~$k$ steps. Take as
   domain~$\Domain{M'}$ the set $\{0, \dots, n\}$, where $n$ is the
-  larger of~$k$ and the length of~$w$, and let
+  larger of~$k$ and the length of~$w$, plus~$1$, and let
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -67,9 +67,9 @@
 
   \begin{prob}
     Let $M$ be a Turing machine with the single state $q_0$ and single
-    instruction $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$.
+    instruction $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$.
     Let $\Domain{M''} = \{0, 1, 2\}$, $\Assign{\prime}{M''}(0) =
-    \Assign{\prime}{M'}(1) = 1$ and $\Assign{\prime}{M''}(2) = 2$, and
+    \Assign{\prime}{M''}(1) = 1$ and $\Assign{\prime}{M''}(2) = 2$, and
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
     Define $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
     S_{\TMblank}}{M''}$, and $\Assign{\Obj S_{\TMendtape}}{M''}$ so
@@ -115,7 +115,7 @@ For the following, let $!A(x, y)$ be as before, and let
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -179,14 +179,14 @@ machine~$M$ and input~$w$.
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{iff $x < y$ or $x = y = n$,}
   \end{align*}
-  where $n = \max(k,\len{w})$ and $k$~is the least number such that
+  where $n = \max(k,\len{w}) + 1$ and $k$~is the least number such that
   $M$ started on input~$w$ has halted after~$k$ steps. We leave the
-  verification that $\Sat{M'}{!T'(M,w) \land E(M,w)}$ as an exercise.
+  verification that $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ as an exercise.
 \end{proof}
 
 \begin{prob}
   Complete the proof of \olref[tur][und][tra]{lem:halts-sat} by
-  proving that $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  proving that $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -197,14 +197,15 @@ machine~$M$ and input~$w$.
 \begin{proof}
   We show the contrapositive. Suppose that $M$ started on~$w$ does not
   halt. If $!T'(M,w) \land !E(M,w)$ has no model at all, we are done.
-  So assume $\Struct{M}$ is a model of~$!T(M,w) \land !E(M, w)$. We
+  So assume $\Struct{M}$ is a model of~$!T'(M,w) \land !E(M, w)$. We
   have to show that it cannot be finite.
   
   We can prove, just like in \olref[ver]{lem:config}, that if~$M$,
   started on input~$w$, has not halted after~$n$ steps, then $!T'(M,w)
-  \Entails !C(M, w, n) \land !B(\num{n})$. Since $M$ started on
+  \Entails !C(M, w, n)$, and also $!T'(M,w) \Entails !B(\num{n})$ if
+  $n > 0$. Since $M$ started on
   input~$w$ does not halt, $!T'(M,w) \Entails !C(M, w, n) \land
-  !B(\num{n})$ for all~$n \in \Nat$. Note that by
+  !B(\num{n})$ for all~$n > 0$. Note that by
   \olref[rep]{prop:mlessk}, $!T'(M,w) \Entails \num{k} < \num{n}$ for
   all~$k < n$. Also $!B(\num{n}) \Entails \num{k} < \num{n} \lif
   \eq/[\num{k}][\num{n}]$. So, $\Sat{M}{\eq/[\num{k}][\num{n}]}$ for
@@ -217,7 +218,7 @@ machine~$M$ and input~$w$.
 \begin{prob}
   Complete the proof of \olref[tur][und][tra]{lem:sat-halts} by
   proving that if~$M$, started on input~$w$, has not halted after~$n$
-  steps, then $!T'(M,w) \Entails !B(\num{n})$.
+  steps and $n > 0$, then $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Trakhtenbrot's Theorem]

@@ -106,7 +106,7 @@ $!T(M, w) \Entails !C(M, w, n)$.
 
 \begin{lem}
 \ollabel{lem:config}
-For each $n$, if $M$ has not halted after $n$ steps, $!T(M, w)
+For each $n$, if $M$ has not halted before the $n$th step, $!T(M, w)
 \Entails !C(M, w, n)$.
 \end{lem}
 
@@ -119,7 +119,7 @@ then $!T(M,w) \Entails !C(M, w, n)$. We have to show that (unless
 $!C(M, w, n)$ describes a halting configuration), $!T(M, w) \Entails
 !C(M, w, n+1)$.
 
-Suppose $n > 0$ and after $n$ steps, $M$ started on $w$ is in
+Suppose after $n$ steps, $M$ started on $w$ is in
 state~$q$ scanning square~$m$. Since $M$ does not halt after~$n$
 steps, there must be an instruction of one of the following three
 forms in the program of~$M$:
@@ -204,7 +204,7 @@ exercise.)
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
@@ -215,7 +215,7 @@ exercise.)
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}, \num{n}))
+\num{n}') \land !A(\num{l}', \num{n}))
 \intertext{Otherwise, let $l = m = 0$ and consider the following !!{sentence}
   entailed by the second conjunct:}
 & ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
