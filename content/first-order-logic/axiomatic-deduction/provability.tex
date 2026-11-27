@@ -73,13 +73,13 @@ $\Gamma \Proves !B$.}{}
 Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, hence $\Gamma \Proves \lfalse$.
 
-\item We assume that $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
+\item We assume that $\Gamma_0 \cup\{!A\} \Proves \lfalse$.
 
 \begin{derivation} 
-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
-2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & Deduction Theorem\\
-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
-4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\ 
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & Deduction Theorem\\
+3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\ 
 \end{derivation}
 
 \item We assume that $\Gamma \cup \{ !A \} \Proves \lfalse$ and that
@@ -121,7 +121,7 @@ Assume that $\Gamma_0 \Proves !A \land !B$
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
 2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
-3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
 \end{derivation}
 
 Hence, $\Gamma \Proves !A$. A similar !!{derivation} starting shows that
@@ -223,7 +223,7 @@ If $x$ is free for $c$ in $!A$ and $y$ is not free in $!A$, then $x$
 is !!{free for} $y$ in $\Subst{!A}{y}{c}$.
 \end{lem}
 
-\begin{proof} If $x$ is not !!{free for} $y$ in $\Subst{!A}{y}{x}$, then
+\begin{proof} If $x$ is not !!{free for} $y$ in $\Subst{!A}{y}{c}$, then
 some free occurrence of $y$ in $\Subst{!A}{y}{c}$ falls within the scope of
 a quantifier $\lforall[x]$. But $y$ is not free in $!A$, by hypothesis, so
 all such occurrences come from the substitution $\Subst{}{y}{c}$. So some
