@@ -126,7 +126,7 @@ n'$, we need to show that $\Th{Q}$ proves $\eq[(x' + \num n')][(x + \num
 n')']$. The following chain of equalities can be derived in $\Th{Q}$:
 \begin{eqnarray*}
 (x' + \num n') & \eq & (x' + \num n)' \quad \text{axiom 5} \\
-& \eq & (x + \num n')' \quad \text{from the inductive hypothesis}
+& \eq & (x + \num n')' \quad \text{from the inductive hypothesis and axiom 5}
 \end{eqnarray*}
 \end{proof}
 
@@ -150,10 +150,10 @@ the axioms and rules of first-order logic) to $\lforall[y][\eq/[(y' +
     x)][0]]$. Here is the idea: suppose $\eq[(y'+x)][0]$. If $x$ is 0,
 we have $\eq[(y' + 0)][0]$. But by axiom 4 of $\Th{Q}$, we have
 $\eq[(y' + 0)][y']$, and by axiom 2 we have $\eq/[y'][0]$, a
-contradiction. So $\lforall[y][\eq/[(y' +x)][0]]$. If $x$ is not $0$,
+contradiction. If $x$ is not $0$,
 by axiom 3 there is a $z$ such that $\eq[x][z']$. But then we have
 $\eq[(y' + z')][0]$. By axiom~5, we have $\eq[(y' + z)'][0]$, again
-contradicting axiom~2.
+contradicting axiom~2. So $\lforall[y][\eq/[(y' +x)][0]]$.
 
 For part 2, use induction on $n$. Let us consider the base case, when
 $n =0$. In that case, we need to show $x < \num 1 \lif \eq[x][\num
@@ -175,7 +175,8 @@ the proof is more general. From the definition of representability, it
 is not hard to see that any theory extending $\Th{Q}$ (or in which one can
 interpret $\Th{Q}$) can represent the computable functions; but,
 conversely, in any !!{derivation} system in which the notion of proof is
-computable, every representable function is computable. So, for
+computable, every function representable in a consistent theory is
+computable. So, for
 example, the set of computable functions can be characterized as the
 set of functions represented in Peano arithmetic, or even Zermelo
 Fraenkel set theory. As G\"odel noted, this is somewhat surprising.
