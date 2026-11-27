@@ -33,8 +33,8 @@ Because all these proof-theoretic properties are defined via closed
 !!{tableau}s of some kind or other, proving (1)--(3) above requires
 proving something about the semantic properties of closed
 !!{tableau}s.  We will first define what it means for !!a{signed
-  formula} to be satisfied in a structure, and then show that if a
-!!{tableau} is closed, no structure satisfies all its assumptions.
+  formula} to be satisfied in \iftag{FOL}{!!a{structure}}{!!a{valuation}}, and then show that if a
+!!{tableau} is closed, no \iftag{FOL}{!!{structure}}{!!{valuation}} satisfies all its assumptions.
 (1)--(3) then follow as corollaries from this result.
 \end{explain}
 
@@ -67,7 +67,7 @@ applying rules of inference to the !!{tableau} consisting only of
 assumptions from~$\Gamma$. So if $\Gamma$ were satisfiable, any
 !!{tableau} for it would be satisfiable. A closed !!{tableau},
 however, is clearly not satisfiable: every branch contains both
-$\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$, and no structure can
+$\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$, and no \iftag{FOL}{!!{structure}}{!!{valuation}} can
 both satisfy and not satisfy~$!A$.
 
 Suppose we have a satisfiable !!{tableau}, i.e., !!a{tableau} with at
@@ -125,7 +125,7 @@ First, we consider the possible inferences that do not result in a split branch.
 
 \iftag{FOL}{%
 \item The branch is expanded by applying $\TRule{\True}{\lforall}$ to
-  $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$: This results in a
   new !!{signed formula}~$\sFmla{\True}{!A(t)}$ on the branch.
   Suppose $\Sat{M}{\Gamma}$, in particular,
   $\Sat{M}{\lforall[x][!A(x)]}$.  By
@@ -133,16 +133,16 @@ First, we consider the possible inferences that do not result in a split branch.
   $\Struct{M}$ satisfies $\sFmla{\True}{!A(t)}$.
 
 \item The branch is expanded by applying $\TRule{\False}{\lforall}$ to
-  $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$: This results in a
   new !!{signed formula}~$\sFmla{\False}{!A(a)}$ where $a$ is
   !!a{constant} not occurring in~$\Gamma$. Since $\Gamma$ is
   satisfiable, there is a $\Struct{M}$ such that $\Sat{M}{\Gamma}$, in
-  particular $\Sat/{M}{\lforall[x][!B(x)]}$. We have to show that
+  particular $\Sat/{M}{\lforall[x][!A(x)]}$. We have to show that
   $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ is satisfiable. To do this,
   we define a suitable~$\Struct{M'}$ as follows.
 
-  By \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
-  iff for some $s$, $\Sat/{M}{!B(x)}[s]$. Now let $\Struct{M'}$ be
+  By \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!A(x)]}$
+  iff for some $s$, $\Sat/{M}{!A(x)}[s]$. Now let $\Struct{M'}$ be
   just like $\Struct{M}$, except $\Assign{a}{M'} = s(x)$.  By
   \olref[syn][ext]{cor:extensionality-sent}, for any
   $\sFmla{\True}{!C} \in \Gamma$, $\Sat{M'}{!C}$, and for any
