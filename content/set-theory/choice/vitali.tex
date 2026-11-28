@@ -33,8 +33,8 @@ paradoxes can  happen even in `simple' situations.''
 
 Vitali's Paradox concerns a two-dimensional figure, a circle. So we
 will work on the plane, $\Real^2$. Let $\rotationsgroup$ be the set of
-(clockwise) rotations of points around the origin by \emph{rational}
-radian values between $[0,2\pi)$. Here are some algebraic facts about
+(clockwise) rotations of points around the origin by $2\pi q$
+radians, for \emph{rational} $q$ with $0 \leq q < 1$. Here are some algebraic facts about
 $\rotationsgroup$ (if you don't understand the statement of the
 result, the proof will make its meaning clear):
 
@@ -70,8 +70,8 @@ basis for $\rotationsgroup$.
 \end{lem}
 
 \begin{proof}
-Let $\rotationsgroup_{1}$ consist of the rotations by rational radian
-values in $[0, \pi)$; let $\rotationsgroup_{2} = \rotationsgroup
+Let $\rotationsgroup_{1}$ consist of the rotations by $2\pi q$
+radians for rational $q$ with $0 \leq q < \frac{1}{2}$; let $\rotationsgroup_{2} = \rotationsgroup
 \setminus \rotationsgroup_1$. By elementary algebra,
 $\Setabs{\comp{\rho}{\rho}}{\rho \in \rotationsgroup_1} =
 \rotationsgroup$. A similar result can be obtained for
@@ -180,7 +180,7 @@ Vitali's Paradox. But those algebraic facts have nothing to do with
 Choice. We will summarise them quickly. 
 
 To prove Banach--Tarski, we start by establishing an analogue of
-\olref{disjointgroup}: any \emph{free group} can be split into four
+\olref{disjointgroup}: any \emph{free group} on two or more generators can be split into four
 pieces, which intuitively we can ``move around'' to recover two copies
 of the whole group.\footnote{The fact that we can use \emph{four}
 pieces is due to \cite{Robinson1947}. For a recent proof, see
@@ -193,7 +193,8 @@ on the surface of the sphere as ``similar'' iff one can be obtained
 from the other by a rotation in~$F$. We then \emph{use Choice} to
 select exactly one point from each equivalence class of ``similar''
 points. Applying our division of $F$ to the surface of the sphere, as
-in \olref{pseudobanachtarski}, we split that surface into four pieces,
+in \olref{pseudobanachtarski}, we split that surface (minus the countably many points fixed by some
+non-trivial rotation in~$F$, which need separate treatment) into four pieces,
 which we can ``move around'' to obtain two copies of the surface of
 the sphere. And this establishes \citep{Hausdorff1914}:
 
@@ -235,7 +236,7 @@ worth explaining.
 Again, we must sketch some background (but this is \emph{just} a
 sketch; you may want to consult a textbook entry on \emph{measure}).
 To define a measure for a set $X$ is to assign a value $\mu(E) \in
-\Real$ for each $E$ in some ``$\sigma$-algebra'' on $X$. Details here
+\Real$, with $\mu(E) \geq 0$, for each $E$ in some ``$\sigma$-algebra'' on $X$. Details here
 are not essential, except that the function $\mu$ must obey the
 principle of countable additivity: the measure of a countable union of
 disjoint sets is the sum of their individual measures, i.e.,
@@ -254,9 +255,9 @@ $\funimage{\rho}{C}$ is unmeasurable for all $\rho \in
 \begin{proof}
 For reductio, suppose otherwise. So let $\mu(\funimage{\sigma}{C}) =
 r$ for some $\sigma \in \rotationsgroup$ and some $r \in \Real$. For
-any $\rho \in C$, $\funimage{\rho}{C}$ and $\funimage{\sigma}{C}$ are
+any $\rho \in \rotationsgroup$, $\funimage{\rho}{C}$ and $\funimage{\sigma}{C}$ are
 congruent, and hence  $\mu(\funimage{\rho}{C}) = r$ for any $\rho \in
-C$. By \olref{vitalicover} and \olref{vitalinooverlap}, $\onesphere =
+\rotationsgroup$. By \olref{vitalicover} and \olref{vitalinooverlap}, $\onesphere =
 \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C}$ is a countable
 union of pairwise disjoint sets. So countable additivity dictates that
 $\mu(\onesphere) = 1$ is the sum of the measures of each
