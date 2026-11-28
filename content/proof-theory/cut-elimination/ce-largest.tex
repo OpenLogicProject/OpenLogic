@@ -122,8 +122,13 @@ or~$\pi_2$. We show that $\Gamma \Sequent \Delta$ has a cut-free proof
 by induction on $\pheight{\pi_2}$. If $\pheight{\pi_2} = 0$, then $!A,
 \Gamma \Sequent \Delta$ is an axiom. If $!A$ is not principal, some
 atomic $!C$ is !!a{element} of both~$\Gamma$ and $\Delta$, and $\Gamma
-\Sequent \Delta$ itself is an axiom. If $!A$ is principal, then
-$\Delta = \Delta, !A$. In this case, $\pi_1$ ends in $\Gamma \Sequent
+\Sequent \Delta$ itself is an axiom. If $!A \ident \lfalse$ is principal, the axiom is an
+instance of \LeftR{\lfalse}; deleting the occurrences of~$\lfalse$ in
+the succedents of~$\pi_1$ from which the end-sequent's $\lfalse$
+descends yields a cut-free proof of $\Gamma \Sequent \Delta$, since
+$\lfalse$ is never principal on the right. If $!A$ is principal
+otherwise, then
+$\Delta = \Delta', !A$. In this case, $\pi_1$ ends in $\Gamma \Sequent
 \Delta', !A, !A$. We obtain a cut-free proof of $\Gamma \Sequent
 \Delta', !A$ by applying \olref[seq][inv]{prop:G3c-cont-adm}
 (admissibility of contraction). If $\pheight{\pi_2} > 0$ it ends in a
@@ -274,11 +279,17 @@ of \olref[top]{lem:cut-adm-G3c}.
   \CutCS{} inference on some~$!B(t)$. The end-sequent of the resulting
   !!{proof} (and it now is a correct !!{proof}) is of the form
   $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. Apply
-  admissibility of contraction to turn it into !!a{proof} of~$\Gamma
+  admissibility of contraction (its proof carries over to !!{proof}s in
+  $\Log{G3c} + \CutCS$, without introducing cuts of higher rank) to turn it into !!a{proof} of~$\Gamma
   \Sequent \Delta$ and replace $\pi$ with it. We have replaced one cut
   on $\lforall[x][!B(x)]$ with (possibly many) cuts on $!B(t)$, but
   these are all of lower rank. Any cuts already occurring in $\pi_1$ or
   $\pi_2$ remain present, but they are also all of lower rank.
+  \item $!A \ident \lexists[x][!B(x)]$. Dual to the previous case:
+  apply \olref{lem:inv-G3c-cut} to~$\pi_2$, mark the occurrences
+  of~$\lexists[x][!B(x)]$ in~$\pi_1$ from which the cut formula
+  descends, and replace the \RightR{\lexists} inferences with a marked
+  $!B(t)$ in the premise by cuts on~$!B(t)$, which are of lower rank.
 \end{enumerate}
 \end{proof}
 
