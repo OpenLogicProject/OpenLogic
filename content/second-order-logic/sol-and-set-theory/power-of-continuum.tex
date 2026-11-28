@@ -60,7 +60,7 @@ expresses that $s(x)$ $s(R)$-codes $s(Z)$.  The
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 expresses that $s(Y)$ $s(R)$-codes the power set of~$s(X)$, i.e., the
 elements of $s(Y)$ $s(R)$-code exactly the subsets of $s(X)$.
@@ -115,16 +115,16 @@ expresses that $\cardeq{s(Y)}{\Real}$.
   of~$s(X)$, which $\fn{Aleph}_0(X)$ says is countable. So $s(Y)$ is
   at least as large as the power of the continuum, although it may be
   larger (if multiple elements of $s(Y)$ code the same subset of~$X$).
-  This is ruled out be the last conjunct, which requires the
-  association between elements of $s(Y)$ and subsets of $s(Z)$ via
+  This is ruled out by the last conjunct, which requires the
+  association between elements of $s(Y)$ and subsets of $s(X)$ via
   $s(R)$ to be !!{injective}.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ iff
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
   \end{prop}
 
