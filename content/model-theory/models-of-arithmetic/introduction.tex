@@ -29,8 +29,8 @@ interpretations
 \begin{align*}
   \Assign{\Obj{0}}{M} & = \emptyset\\
   \Assign{\prime}{M}(s) & = s \concat a\\
-  \Assign{+}{M}(n, m) & = a^{n + m}\\
-  \Assign{\times}{M}(n, m) & = a^{nm}
+  \Assign{+}{M}(a^n, a^m) & = a^{n + m}\\
+  \Assign{\times}{M}(a^n, a^m) & = a^{nm}
 \end{align*}
 These two structures are ``essentially the same'' in the sense that
 the only difference is the !!{element}s of the !!{domain}s but not how
@@ -48,8 +48,8 @@ numerals~$\num{n}$, i.e.,
 \[
 \Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat}
 \]
-that isn't the case in non-standard models: if $\Struct{M}$ is
-non-standard, then there is at least one $x \in \Domain{M}$ such that
+that isn't the case in non-standard models of~$\Th{Q}$: if $\Struct{M}$ is
+a non-standard model of~$\Th{Q}$, then there is at least one $x \in \Domain{M}$ such that
 $x \neq \Value{\num{n}}{M}$ for all~$n$.
 
 These non-standard elements are pretty neat: they are ``infinite
@@ -64,7 +64,7 @@ $\Sat{N}{\OCon[\Th{PA}]}$, and consequently $\Sat/{N}{\lnot
 \cup \{\lnot \OCon[\Th{PA}]\}$, and all its models must be
 nonstandard. Models of $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ must
 contain some !!{element} that serves as the witness that makes
-$\lexists[x][\OPrf[\Th{PA}](\gn{\lfalse})]$ true, i.e., a G\"odel
+$\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$ true, i.e., a G\"odel
 number of !!a{derivation} of a contradiction from~$\Th{PA}$.  Such
 !!a{element} can't be standard---since $\Th{PA} \Proves \lnot
 \OPrf[\Th{PA}](\num{n}, \gn{\lfalse})$ for every~$n$.

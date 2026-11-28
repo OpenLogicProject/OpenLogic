@@ -53,7 +53,7 @@ $\Th{PA}$ proves:
 \begin{enumerate}
 \item $\lforall[x][\lnot x < x]$
 \item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$
-\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y]))]]$
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$
 \end{enumerate}
 \end{proof}
 
@@ -108,9 +108,9 @@ $x \nsplus n = y$ or $y \nsplus n = x$.
 \end{prop}
 
 \begin{proof}
-Clearly, such a set~$[x]$ always exists since every !!{element}~$y$ of
+Clearly, such a set~$[x]$ always exists since every non-standard !!{element}~$y$ of
 $\Domain{M}$ has a unique successor~$y^\nssucc$ and unique
-predecessor~$^\nssucc y$. For successive !!{element}s $y$, $y^\nssucc$
+predecessor~$^\nssucc y$, both again non-standard. For successive !!{element}s $y$, $y^\nssucc$
 we have $y \nsless y^\nssucc$ and $y^\nssucc$ is the $\nsless$-least
 !!{element} of~$\Domain{M}$ such that $y$ is $\nsless$-less than it.
 Since always $^\nssucc y \nsless y$ and $y \nsless y^\nssucc$, $[x]$
@@ -162,7 +162,7 @@ Suppose $z \in [x]$ and $x \nsless y$. Then $z \nsless u$ for all $u
 
 \begin{explain}
 This means that the blocks themselves can be ordered in a way that
-respects $\nsless$: $[x] \nsless [y]$ iff $x \nsless y$, or,
+respects $\nsless$: $[x] \nsless [y]$ iff $[x] \neq [y]$ and $x \nsless y$, or,
 equivalently, if $u \nsless v$ for any $u \in [x]$ and $v \in [y]$.
 Clearly, the standard block $[0]$ is the least block. It intersects
 with no non-standard block, and no two non-standard blocks intersect
@@ -200,7 +200,7 @@ $\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor
 \end{proof}
 
 \begin{prop}
-There is no largest block.
+If $\Struct{M}$ is non-standard, there is no largest block.
 \end{prop}
 
 \begin{proof}
@@ -222,7 +222,7 @@ between them.
 \begin{proof}
 Suppose $x \nsless y$. As before, $x \nsplus y$ is divisible by two
 (possibly with remainder): there is a $z \in \Domain{M}$ such that
-either $x \oplus y = z \oplus z$ or $x \oplus y = (z \oplus
+either $x \nsplus y = z \nsplus z$ or $x \nsplus y = (z \nsplus
 z)^\nssucc$. The element $z$ is the ``average'' of $x$ and~$y$, and $x
 \nsless z$ and $z \nsless y$.
 \end{proof}
@@ -237,7 +237,8 @@ is $x \nsless z$ and $z \nsless y$, and why is $[x] \neq [z]$ and $[z]
 
 \begin{explain}
 The non-standard blocks are therefore ordered like the rationals: they
-form !!a{denumerable} dense linear ordering without endpoints.  One can show
+form a dense linear ordering without endpoints, which is !!{denumerable} if $\Struct{M}$ is
+!!{enumerable}.  One can show
 that any two such !!{denumerable} orderings are isomorphic. It follows
 that for any two !!{enumerable} non-standard models $\Struct{M}_1$ and
 $\Struct{M_2}$ of true arithmetic, their reducts to the language
