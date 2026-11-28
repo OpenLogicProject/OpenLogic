@@ -60,7 +60,7 @@ is valid.
       &\qquad \text{since $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}} \ident !D_i$}.
       \end{align*}}
-  \tagitem{prvFalse}{\indcase{!A}{\lnot !B}{%
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
       \begin{align*}
         \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
         &\qquad \text{by definition of $\pSat{v}{}$};\\
@@ -70,7 +70,7 @@ is valid.
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{by definition of $\pSat{v}{}$}.
+        &\qquad \text{by definition of $\mSat{M}{}[w]$}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -121,7 +121,7 @@ is valid.
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
         \text{either } \pSat{v}{!B} \text{ and } \pSat{v}{!C}\\
         & \text{or } \pSat/{v}{!B} \text{ and } \pSat/{v}{!C}\\
         &\qquad \text{by definition of $\pSat{v}{}$}\\
