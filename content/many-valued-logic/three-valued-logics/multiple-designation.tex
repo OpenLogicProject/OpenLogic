@@ -85,7 +85,8 @@ these \emph{do} have tautologies.
   \begin{enumerate}
     \item Induction basis: $!A \ident p$. By
     \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, which implies both (a)
+    = \pAssign v(p)$ and $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$, and
+    $\pAssign {v'}(p) = \pAssign v(p)$ if $\pAssign v(p) \in \{\True, \False\}$, which implies both (a)
     and~(b).
     
     For the induction step, consider the cases:
@@ -105,13 +106,13 @@ these \emph{do} have tautologies.
     \begin{enumerate}
       \item Suppose $\pValue v(!B \land !C)[\LogKs] = \False$. By the
       definition of $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \False$ or $\pValue v(!B)[\LogKs]  = \False$. By inductive
+      \False$ or $\pValue v(!C)[\LogKs]  = \False$. By inductive
       hypothesis, case~(a), we get $\pValue {v'}(!B)[\LogCL]  = \False$
       or $\pValue {v'}(!C)[\LogCL]  = \False$, so $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$.
       \item Suppose $\pValue v(!B \land !C)[\LogKs] = \True$. By the
       definition of $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \True$ and $\pValue v(!B)[\LogKs]  = \True$. By inductive
+      \True$ and $\pValue v(!C)[\LogKs]  = \True$. By inductive
       hypothesis, case~(b), we get $\pValue {v'}(!B)[\LogCL]  = \True$
       and $\pValue {v'}(!C)[\LogCL]  = \True$, so $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$.
@@ -165,7 +166,18 @@ What if you make $\Undef$ designated in $\LogLuk[3]$?
     $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
     \item The set of truth values $V = \{\True, \Undef, \False\}$.
     \item $\True$ and $\Undef$ are designated, i.e., $V^+ = \{\True, \Undef\}$.
-    \item Truth functions are the same as \L ukasiewicz logic~$\LogLuk[3]$.
+    \item The truth function for~$\lif$ is given by
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    and the other truth functions are the same as \L ukasiewicz logic~$\LogLuk[3]$
+    (with $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 
