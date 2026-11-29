@@ -267,13 +267,15 @@ the logics given in \olref{tab:logics-rules}.
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter \lnot\Box\lnot!A \lif \Box\lnot\Box\lnot!A$
   \end{prooftree}
 \end{ex}
-}}{% only <> prmitive
+}}{% only <> primitive
 \begin{ex}
   We give a sequent !!{derivation} that shows $\Log{S5} \Proves \Ax{5}$, i.e.,
   $\Diamond!A \lif \Box\Diamond!A$.
@@ -294,7 +296,8 @@ the logics given in \olref{tab:logics-rules}.
 The sequent calculus for \Log{S5} is not complete without the \Cut{}
 rule; e.g., \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
 \Box\Diamond !A$}, which is valid in~$\Log{S5}$, has no proof
-without~\Cut. Here is !!a{derivation} using~\Cut:
+without~\Cut when $!A$ is a !!{propositional variable}. Here is
+!!a{derivation}, valid for arbitrary $!A$, using~\Cut:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{% both [] and <> primitive
 \Axiom$\Box !A \fCenter \Box!A$
@@ -322,6 +325,8 @@ without~\Cut. Here is !!a{derivation} using~\Cut:
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -340,7 +345,9 @@ without~\Cut. Here is !!a{derivation} using~\Cut:
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}
