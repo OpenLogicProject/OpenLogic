@@ -20,7 +20,7 @@ If we can find a natural way to break a complex problem down into
 constituent parts, we can tackle the problem in several stages,
 creating several simple Turing machines and combining them into one
 machine that can solve the problem. This point is especially important
-when tackling the Halting Problem in the next section.
+when tackling the Halting Problem in the next chapter.
 
 How do we combine Turing machines $M = \tuple{Q, \Sigma, q_0, \delta}$
 and~$M' = \tuple{Q', \Sigma', q_0', \delta'}$?  We now use the
@@ -47,7 +47,7 @@ state $q \in Q$, the instructions of~$M'$ when it is in a state~$q \in
 Q'$. When it is in a state $q \in Q$ and is scanning a symbol~$\sigma$
 for which $M$ has no transition (i.e., $M$ would have halted), it
 enters the start state of~$M'$ (and leaves the tape contents and head
-position as it is).
+position as they are).
 
 Note that unless the machine~$M$ is disciplined, we don't know where
 the tape head is when $M$~halts, so the halting configuration of~$M$
@@ -152,14 +152,15 @@ final diagram should look as in \olref{fig:combined}.
 \begin{prop}
     If $M$ and $M'$ are disciplined and compute the functions $f\colon
     \Nat^k \to \Nat$ and $f'\colon \Nat \to \Nat$, respectively, then
-    $M \frown M'$ is disciplined and computes~$\comp{f}{f'}$.
+    $M \frown M'$ computes~$\comp{f}{f'}$. If $M$ and $M'$ have the
+    same tape alphabet, $M \frown M'$ is also disciplined.
 \end{prop}
 
 \begin{proof}
     Since $M$ is disciplined, when it halts with
     output~$f(n_1,\dots,n_k) = m$, the head is scanning square~$1$. If
     we now enter the start state of~$M'$, the machine will halt with
-    output $f'(m)$, again scanning square~$1$. The other conditions of
+    output $f'(m)$, again scanning square~$1$. If the tape alphabets agree, the other conditions of
     \olref[dis]{defn:disciplined} are also satisfied.
 \end{proof}
 

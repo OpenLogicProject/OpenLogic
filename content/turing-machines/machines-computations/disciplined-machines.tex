@@ -1,6 +1,6 @@
 % Part: turing-machines
 % Chapter: machines-computations
-% Section: well-behaved-machines
+% Section: disciplined-machines
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -17,7 +17,7 @@ single halting state are more ``disciplined'' than we allow Turing
 machines in general to be.  There are other restrictions we might
 impose on the behavior of Turing machines.  For instance, we also have
 not prohibited Turing machines from ever erasing the tape-end marker
-on square~$0$, or to attempt to move left from square~$0$. (Our
+on square~$0$, or attempting to move left from square~$0$. (Our
 definition states that the head simply stays on square~$0$ in this
 case; other definitions have the machine halt.) It is likewise
 sometimes desirable to be able to assume that a Turing machine, if
@@ -41,8 +41,8 @@ done simply by adding a new state~$h$, and adding an instruction
 $\delta(q, \sigma) = \tuple{h, \sigma, N}$ for any pair
 $\tuple{q,\sigma}$ where the original $\delta$~is undefined.  It is
 true, although tedious to prove, that any Turing machine~$M$ can be
-turned into a disciplined Turing machine~$M'$ which halts on the same
-inputs and produces the same output. For instance, if the Turing
+turned into a disciplined Turing machine~$M'$ which produces the same
+output whenever $M$ has an output, and does not halt if $M$ does not halt. For instance, if the Turing
 machine halts and is not on square~$1$, we can add some instructions
 to make the head move left until it finds the tape-end marker, then
 move one square to the right, then halt.  We'll leave you to think
@@ -51,7 +51,8 @@ about how the other conditions can be dealt with.
 
 \begin{ex}
     In \olref{fig:adder-disc}, we turn the addition machine
-    from \olref[una]{ex:adder} into a disciplined machine.
+    from \olref[una]{ex:adder} into a machine that is disciplined on
+    the specified numerical inputs.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -71,7 +72,7 @@ about how the other conditions can be dealt with.
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{A disciplined addition machine}
+\]\caption{An addition machine disciplined on numerical inputs}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
@@ -90,7 +91,8 @@ Give a disciplined machine that computes $f(x) = x+1$.
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
 Find a disciplined machine which, when started on input $\TMstroke^n$
-produces output $\TMstroke^n \concat \TMblank \concat \TMstroke^n$.
+produces output $\TMstroke^n \concat \TMblank \concat \TMstroke^n$
+for $n>0$, and empty output for $n=0$.
 \end{prob}
 
 \end{document}
