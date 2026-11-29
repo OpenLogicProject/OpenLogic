@@ -1,5 +1,5 @@
 % Part: lambda-calculus
-% Chapter: introduction
+% Chapter: syntax
 % Section: term-revisited
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -10,7 +10,7 @@
 \olsection{Terms as $\alpha$-Equivalence Classes}
 
 From now on, we will consider terms up to $\alpha$-equivalence.  That
-means when we write a term, we mean its $\alpha$-equivalance class it
+means when we write a term, we mean the $\alpha$-equivalence class it
 is in. For example, we write $\lambd[a][\lambd[b][a c]]$ for the set
 of all terms $\alpha$-equivalent to it, such as $\lambd[a][\lambd[b][a
     c]]$, $\lambd[b][\lambd[a][b c]]$, etc.
@@ -18,14 +18,14 @@ of all terms $\alpha$-equivalent to it, such as $\lambd[a][\lambd[b][a
 Also, while in previous sections letters such as $N, Q$ are used to
 denote a term, from now on we use them to denote a class, and it is
 these classes instead of terms that will be our subjects of study in
-what follows. Letters such as $x, y$ continues to denote a variable.
+what follows. Letters such as $x, y$ continue to denote a variable.
 
 We also adopt the notation $\rep{M}$ to denote an arbitrary
-!!{element} of the class~$M$, and $\rep{M}[0], \rep{M}[1], etc. $ if
+!!{element} of the class~$M$, and $\rep{M}[0]$, $\rep{M}[1]$, etc. if
 we need more than one.
 
 We reuse the notations from terms to simplify our wording. We
-have following definition on classes:
+have the following definition on classes:
 \begin{defn}
   \begin{enumerate}
   \item $\lambd[x][N]$ is defined as the class containing
@@ -45,11 +45,12 @@ $\alpha$-conversion is compatible.
 This is well defined since $FV(\rep{M}[0]) =
 FV(\rep{M}[1])$, as shown in \olref[alp]{thm:fv}.
 
-We also reuse the notation for substition into classes:
+We also reuse the notation for substitution into classes:
 \begin{defn} \ollabel{def:sub}
   The \emph{substitution} of $R$ for $y$ in $M$, or $\Subst{M}{R}{y}$, is
-  defined to be $\Subst{\rep{M}}{\rep{R}}{y}$, for any $\rep{M}$ and
-  $\rep{R}$ making the substition defined.
+  defined to be the $\alpha$-equivalence class containing
+  $\Subst{\rep{M}}{\rep{R}}{y}$, for any $\rep{M}$ and
+  $\rep{R}$ making the substitution defined.
 \end{defn}
 
 This is also well defined as shown in \olref[alp]{cor:sub}.
@@ -57,7 +58,7 @@ This is also well defined as shown in \olref[alp]{cor:sub}.
 Note how this definition significantly simplifies our reasoning. For
 example:
 \begin{align}
-  \Subst{\lambd[x][x]}{y}{x} & =\ollabel{eq:1}\\
+  \Subst{\lambd[x][x]}{y}{x} & \ollabel{eq:1}\\
   &= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\
   &= \lambd[z][\Subst{z}{y}{x}] \\
   &= \lambd[z][z]

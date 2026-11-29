@@ -16,7 +16,7 @@ bound variable, and one is the result of ``renaming'' the bound
 variable in the other. This is called \emph{$\alpha$-conversion}.
 
 \begin{defn}[Change of bound variable, $\aconvone$]
-  If a term $M$ contains an occurrence of $\lambd[x][N]$, $y \notin
+  If a term $M$ contains an occurrence of $\lambd[x][N]$, $x\ne y$, $y \notin
   \FV{N}$, and $\Subst{N}{y}{x}$ is defined, then replacing this occurrence
   by 
   \begin{equation*}
@@ -28,7 +28,7 @@ variable in the other. This is called \emph{$\alpha$-conversion}.
 
 \begin{defn}[Compatibility of relation]
   A relation $R$ on terms is said to be \emph{compatible}
-  if it satisfies following conditions:
+  if it satisfies the following conditions:
   \begin{enumerate}
   \item If $R N N'$ then $R \lambd[x][N] \lambd[x][N']$
   \item If $R P P'$ then $R (PQ) (P'Q)$
@@ -39,7 +39,7 @@ variable in the other. This is called \emph{$\alpha$-conversion}.
 Thus let's rephrase the definition:
 \begin{defn}[Change of bound variable, $\aconvone$]
   \emph{Change of bound variable} ($\redone[\alpha]$) is 
-  the smallest compatible relation on terms satisfying following
+  the smallest compatible relation on terms satisfying the following
   condition:
   \begin{align*}
     &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{if
@@ -70,12 +70,12 @@ The definitions are equivalent, but we leave the proof as an
 exercise. From now on we will use the inductive definition.
 
 \begin{defn}[$\alpha$-conversion, $\aconv$]
-  \emph{$\alpha$-conversion} ($\aconv$) is the smallest reflexitive
+  \emph{$\alpha$-conversion} ($\aconv$) is the smallest reflexive
   and transitive relation on terms containing $\aconvone$.
 \end{defn}
 
 As above, ``smallest'' means the relation only contains pairs required
-by transitivity, and $\aconvone$, which leads to the following
+by reflexivity, transitivity, and $\aconvone$, which leads to the following
 equivalent definition:
 
 \begin{defn}[$\alpha$-conversion, $\aconv$] \ollabel{defn:aconv}
@@ -92,7 +92,7 @@ equivalent definition:
   $\lambd[x][f x]$ $\alpha$-converts to $\lambd[y][f
   y]$, and conversely. Informally
   speaking, they are both functions that accept an argument and
-  return $f$ of that argument, refering to the environment variable~$f$.
+  return $f$ of that argument, referring to the environment variable~$f$.
 
   $\lambd[x][f x]$ does not $\alpha$-convert to $\lambd[x][g
     x]$. Informally speaking, they refer to the environment variables
@@ -134,7 +134,7 @@ equivalent definition:
     \item If $x \notin FV(N)$, then:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]}
-        & = FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
         & = \FV{N} \setminus \{x\}
          && \text{by \olref[sub]{thm:notinfv}} \\
         & = \FV{\lambd[x][N]}.
@@ -158,7 +158,7 @@ equivalent definition:
   \item If the last rule is \olref{defn:aconvone4}, then $P$ is of the
     form $\lambd[x][N]$ and $Q$ of the form
     $\lambd[y][\Subst{N}{y}{x}]$, where $x \neq y$, $y \notin \FV{N}$
-    and $\Subst{N}{y}{x}$ defined. First, we have $y \notin
+    and $\Subst{N}{y}{x}$ defined. First, we have $x \notin
     \FV{\Subst{N}{y}{x}}$ by \olref[sub]{thm:clr}. By
     \olref[sub]{thm:inv} we have that $\Subst{\Subst{N}{y}{x}}{x}{y}$ is
     not only defined, but also equal to~$N$. Then by
@@ -181,8 +181,8 @@ equivalent definition:
   \begin{enumerate}
   \item For each term $M$, $M$ can be changed to $M$ by
     \emph{zero} changes of bound variables.
-  \item If $P$ is $\alpha$-converts to $Q$ by a series of changes
-    of bound variables, then from $Q$ we can just inverse these
+  \item If $P$ $\alpha$-converts to $Q$ by a series of changes
+    of bound variables, then from $Q$ we can just reverse these
     changes (by \olref{lem:inv}) in
     opposite order to obtain~$P$.
   \item If $P$ $\alpha$-converts to $Q$ by a series of changes of
@@ -230,37 +230,36 @@ preserves $\alpha$-equivalence, as shown in this theorem:
 \end{thm}
 
 \begin{proof}
-  By induction on the formation of $M$:
-  \begin{enumerate}
-  \item $M$ is a variable~$z$: Exercise.
-  \item Suppose $M$ is of the form $\lambd[x][N]$.  Select a variable
-    $z$ other than $x$ and $y$ and such that $z \notin \FV{N}$ and $z
-    \notin \FV{R}$.  By inductive hypothesis, we there is $N'$ such
-    that $N' \aeq N$ and $\Subst{N'}{z}{x}$ is defined. Then
-    $\lambd[x][N] \aeq \lambd[x][N']$ too, by
-    \olref{defn:aconvone}\olref{defn:aconvone1}.  Now $\lambd[x][N']
-    \aeq \lambd[z][\Subst{N'}{z}{x}]$ by
-    \olref{defn:aconvone}\olref{defn:aconvone4}.  We can do this
-    because $z \ne x$, $z \notin FV(N')$ and $\Subst{N'}{z}{x}$ is
-    defined. Finally, $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ is
-    defined, because $z \neq y$ and $z \notin FV(R)$.
+Represent a term by its binding tree: application and abstraction
+nodes retain their positions; each variable leaf is labelled either
+by its free variable name or by a pointer to the nearest abstraction
+that binds it. Each allowed change of bound variable preserves this
+tree, as follows directly from its freshness and definedness
+conditions.
 
-    Moreover, if there is another $N''$ and $R''$ satisfying the same
-    conditions,
-    \begin{multline*}
-      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
-    \begin{aligned}
-      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
-      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{by
-        \olref{lem:sub:R}}\\
-      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
-      && \text{by inductive
-        hypothesis}\\
-      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
-    \end{aligned}
-    \end{multline*}
-    \item $M$ is of the form $(PQ)$: Exercise.
-  \end{enumerate}
+Conversely, terms with the same binding tree are $\alpha$-equivalent.
+For all their abstraction positions choose pairwise distinct fresh
+names, avoiding every name in either original term. In each term
+rename the binders from innermost to outermost, using the same fresh
+name at corresponding positions. Each change is allowed: inner
+binders already have distinct fresh names, so the required partial
+substitution is defined, and the new name occurs nowhere in the
+body. The resulting terms are literally identical. Reversibility
+and transitivity of $\alpha$-conversion give the claim.
+
+For existence, apply this freshening procedure to $M$, also avoiding
+$y$ and all names in $R$. Every binder of the resulting $M'$ differs
+from $y$ and is absent from $\FV{R}$. Induction on $M'$ using the
+substitution clauses now gives that $\Subst{M'}{R}{y}$ is defined.
+
+For uniqueness, defined substitution replaces exactly the free-$y$
+leaves of a binding tree by copies of the replacement's binding
+tree. Internal binding pointers remain internal, and the
+definedness conditions prevent capture of free replacement names.
+If $M''\aeq M$ and $R''\aeq R$, their respective binding trees agree.
+Thus the two defined substitutions in the theorem have the same
+binding tree. The converse characterization just proved gives
+$\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$.
 \end{proof}
 
 \begin{prob}
@@ -270,8 +269,8 @@ preserves $\alpha$-equivalence, as shown in this theorem:
 \begin{cor}\ollabel{cor:sub}
   For any $M$, $R$, and~$y$, there exists a pair of $M'$ and $R'$
   such that $M' \aeq M$, $R \aeq R'$ and $\Subst{M'}{R'}{y}$ is
-  defined. Moreover, if there is another pair $M'' \aeq M$ and $R''$
-  with $\Subst{M'}{R'}{y}$ defined, then $\Subst{M'}{R'}{y} \aeq
+  defined. Moreover, if there is another pair $M'' \aeq M$ and $R''\aeq R$
+  with $\Subst{M''}{R''}{y}$ defined, then $\Subst{M'}{R'}{y} \aeq
   \Subst{M''}{R''}{y}$.
 \end{cor}
 

@@ -46,7 +46,7 @@ result in $\lambd[y][y]$, a term that stands for the function that
 accepts an argument and returns it directly. But the term
 $\lambd[y][x]$ stands for a function that always returns the term~$x$
 (or whatever $x$ refers to). So the result we actually want is a
-function that accepts an argument, drop it, and returns the
+function that accepts an argument, drops it, and returns the
 environment variable~$y$. To do this properly, we would first have to
 ``rename'' the bound variable~$y$.
 \end{explain}
@@ -73,9 +73,9 @@ environment variable~$y$. To do this properly, we would first have to
   \item $M$ is of the form $\lambd[y][P]$, and since
     $\Subst{\lambd[y][P]}{N}{x}$ is defined, it has to be
     $\lambd[y][\Subst{P}{N}{x}]$. Then $\Subst{P}{N}{x}$ has to be
-    defined; also, $x \neq y$ and $x \notin \FV{Q}$. Then:
+    defined; also, $x \neq y$ and $x \notin \FV{P}$. Then:
     \begin{multline*}
-      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{by \olref{defn:substitution-4}}\\
@@ -93,7 +93,7 @@ environment variable~$y$. To do this properly, we would first have to
 \end{prob}
 
 \begin{thm} \ollabel{thm:infv}
-  If $x \in \FV{M})$, then $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  If $x \in \FV{M}$, then $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
   \{x\}) \cup \FV{N}$, provided the left hand is defined.
 \end{thm}
 
@@ -102,24 +102,24 @@ environment variable~$y$. To do this properly, we would first have to
   \begin{enumerate}
   \item $M$ is a variable: exercise.
   \item $M$ is of the form $PQ$: Since
-    $\Subst{(PQ)}{N}{y}$ is defined, it has to be
-    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ with both substitution
+    $\Subst{(PQ)}{N}{x}$ is defined, it has to be
+    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ with both substitutions
     defined. Also, since $x \in \FV{PQ}$, either $x \in \FV{P}$ or
     $x \in \FV{Q}$ or both. The rest is left as an exercise.
   \item $M$ is of the form $\lambd[y][P]$. Since
     $\Subst{\lambd[y][P]}{N}{x}$ is defined, it has to be
     $\lambd[y][\Subst{P}{N}{x}]$, with $\Subst{P}{N}{x}$
-    defined, $x \neq y$ and $y \notin \FV{N}$; also, since $y \in
-    \FV{\lambd[x][P]}$, we have $y \in \FV{P}$ too. Now:
+    defined, $x \neq y$ and $y \notin \FV{N}$; also, since $x \in
+    \FV{\lambd[y][P]}$, we have $x \in \FV{P}$ too. Now:
     \begin{multline*}
-      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
-      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
        && \text{by inductive hypothesis} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
-       && x \notin \FV{N} \\
+       && y \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
       \end{aligned}
       \end{multline*}

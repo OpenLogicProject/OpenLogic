@@ -12,7 +12,7 @@
 There is another relation on $\lambda$ terms. In \olref[fv]{sec} we
 used the example $\lambd[x][(fx)]$, which accepts an argument and
 applies $f$ to it.  In other words, it is the same function as~$f$:
-$\lambd[x][(fx)]N$ and $fN$ both reduce to~$fN$.  We use
+$(\lambd[x][(fx)])N$ and $fN$ both reduce to~$fN$.  We use
 $\eta$-reduction (and $\eta$-extension) to capture this idea.
 
 \begin{defn}[$\eta$-contraction, $\eredone$]
@@ -27,7 +27,7 @@ $\eta$-reduction (and $\eta$-extension) to capture this idea.
 \begin{defn}[$\beta\eta$-reduction, $\bered$] \ollabel{defn:bered}
   \emph{$\beta\eta$-reduction} ($\bered$) is the smallest reflexive,
   transitive relation on terms containing $\bredone$ and $\eredone$,
-  i.e., the rules of reflexivity and transitive plus the following two
+  i.e., the rules of reflexivity and transitivity plus the following two
   rules:
   \begin{enumerate}
   \item If $M \bredone N$ then $M \bered N$. \ollabel{defn:bered3}
@@ -39,7 +39,7 @@ $\eta$-reduction (and $\eta$-extension) to capture this idea.
 \begin{defn}
   We extend the equivalence relation $\equal$ with the $\eta$-conversion rule:
   \[
-  \lambd[x][f x] \equal f
+  \lambd[x][M x] \equal M \qquad\text{provided }x\notin\FV{M}
   \]
   and denote the extended relation as $\equal[\eta]$.
 \end{defn}
@@ -76,7 +76,7 @@ and nothing else.
   \equal N$ derived by the \ext{} rule, we have $Mx
   \equal[\eta] Nx$ as premise. Then we have $\lambd[x][Mx]
   \equal[\eta] \lambd[x][Nx]$ by a rule of $\equal$, applying $\eta$
-  on both side gives us $M \equal[\eta] N$.
+  on both sides gives us $M \equal[\eta] N$.
 
   Similarly we prove that the $\eta$ rule is contained in
   $\equal[ext]$. For any $\lambd[x][Mx]$ and $M$ with $x \notin
