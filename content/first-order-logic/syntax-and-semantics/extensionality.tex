@@ -1,6 +1,6 @@
 % Part: first-order-logic
 % Chapter: syntax-and-semantics
-% Section: substitution
+% Section: extensionality
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -14,7 +14,7 @@
 Extensionality, sometimes called relevance, can be expressed
 informally as follows: the only factors that bear upon the
 satisfaction of !!{formula}~$!A$ in !!a{structure}~$\Struct M$
-relative to !!a{variable} assignment~$s$, are the size of the
+relative to !!a{variable} assignment~$s$, are the
 !!{domain} and the assignments made by~$\Struct M$ and~$s$ to the
 elements of the language that actually appear in~$!A$.
 
@@ -37,7 +37,7 @@ $!A$ itself is true.
 \end{prop}
 
 \begin{proof}
-  First prove (by induction on~$t$) that for every term,
+  First prove (by induction on~$t$) that for every term whose constants and function symbols occur in~$!A$,
   $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$.  Then prove the proposition
   by induction on~$!A$, making use of the claim just proved for the
   induction basis (where $!A$ is atomic).
@@ -85,7 +85,7 @@ By induction on~$t$.
 
 \item If $t \ident \Atom{f}{t_1,\dots,t_n}$ then we have:
 \begin{multline*}
-  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \Value{\Subst{t}{t'}{x}}{M}[s]  \\
   \begin{aligned}[b]
 & = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
 & \qquad    \text{ by definition of $\Subst{t}{t'}{x}$}\\

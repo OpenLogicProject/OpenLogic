@@ -179,8 +179,8 @@ hypothesis applies to~$!B$.
       every $m \in \Domain{M}$, $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$. We
       want to show that also, for every $m \in \Domain{M}$,
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$. So let $m \in \Domain{M}$ be
-      arbitrary, and consider $s_1' = \Subst{s}{m}{x}$ and $s_2' =
-      \Subst{s}{m}{x}$. We have that $\Sat{M}{!B}[s_1']$. The free
+      arbitrary, and consider $s_1' = \Subst{s_1}{m}{x}$ and $s_2' =
+      \Subst{s_2}{m}{x}$. We have that $\Sat{M}{!B}[s_1']$. The free
       variables of~$!B$ are among $x_1$, \dots, $x_n$, and $x$.
       $s_1'(x_i) = s_2'(x_i)$, since $s_1'$ and $s_2'$ are
       $x$-variants of $s_1$ and~$s_2$, respectively, and by hypothesis
@@ -239,7 +239,7 @@ from individual !!{sentence}s to sets of !!{sentence}s.
 
 \begin{defn}
 \ollabel{defn:sat}
-If $\Gamma$ is a set of !!{sentence}s~$\Gamma$, we say that
+If $\Gamma$ is a set of !!{sentence}s, we say that
 !!a{structure}~$\Struct M$ \emph{satisfies}~$\Gamma$,
 $\Sat{M}{\Gamma}$, iff $\Sat{M}{!A}$ for all $!A \in \Gamma$.
 \end{defn}
@@ -278,10 +278,12 @@ Prove \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Suppose $\Lang L$ is a language without !!{function}s. Given a
+Suppose $\Lang L$ is a language without !!{function}s. If necessary,
+expand it by fresh constants. Given a
 !!{structure}~$\Struct M$, $c$ !!a{constant} and $a \in \Domain M$,
 define $\Struct M[a/c]$ to be the !!{structure} that is just
-like~$\Struct M$, except that $\Assign{c}{M[a/c]} = a$. Define
+like~$\Struct M$, except that $\Assign{c}{M[a/c]} = a$ (expanding
+the language when $c$ is new). Define
 $\Struct M \VDash !A$ for !!{sentence}s~$!A$ by:
 \begin{enumerate}
 \tagitem{prvFalse}{%
@@ -330,7 +332,7 @@ $\Struct M \VDash !A$ for !!{sentence}s~$!A$ by:
   in~$!B$.}}{}
 \end{enumerate}
 Let $x_1$, \dots, $x_n$ be all free !!{variable}s in~$!A$,
-$c_1$, \dots, $c_n$ constant symbols not in~$!A$,
+$c_1$, \dots, $c_n$ pairwise distinct constant symbols not in~$!A$,
 $a_1$, \dots, $a_n \in \Domain M$, and $s(x_i) = a_i$.
 
 Show that $\Sat{M}{!A}[s]$ iff $\Struct M[a_1/c_1,\dots,a_n/c_n]
@@ -347,7 +349,7 @@ $\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$ iff there is an~$\Struct
 M'$ such that $\Sat{M'}{\lforall[x][!A(x,f(x))]}$.
 
 (This problem is a special case of what's known as Skolem's Theorem;
-$\lforall[x][!A(x,f(x))]$ is called a \emph{Skolem normal form} of
+$\lforall[x][!A(x,f(x))]$ is called a \emph{Skolemization} of
 $\lforall[x][\lexists[y][!A(x,y)]]$.)
 \end{prob}
 
