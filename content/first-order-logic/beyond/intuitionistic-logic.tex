@@ -112,7 +112,7 @@ data type, and proofs as computational objects of these data types
 that enable us to see that the corresponding !!{formula} is true.
 
 Intuitionistic logic is often thought of as being classical logic
-``minus'' the law of the excluded middle. This following theorem makes
+``minus'' the law of the excluded middle. The following theorem makes
 this more precise.
 \begin{thm}
 Intuitionistically, the following axiom schemata are equivalent:
@@ -141,6 +141,8 @@ translation of the classical !!{formula}~$!A$):
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -199,12 +201,14 @@ mathematical interest.
 
 A Kripke !!{structure}~$\mModel M = \tuple{W, R, V}$ for a propositional
 language consists of a set~$W$, partial order~$R$ on~$W$ with a least
-!!{element}, and an ``monotone'' assignment of propositional variables to
+!!{element}, and a ``monotone'' assignment of propositional variables to
 the !!{element}s of~$W$. The intuition is that the !!{element}s of $W$
 represent ``worlds,'' or ``states of knowledge''; an element $v \geq
 u$ represents a ``possible future state'' of~$u$; and the
 propositional variables assigned to~$u$ are the propositions that are
-known to be true in state~$u$. The forcing relation $\mSat{M}{!A}[w]$
+known to be true in state~$u$. For the forcing clauses below, read $\lnot !A$ as $!A\lif\lfalse$,
+$!A\liff !B$ as $(!A\lif !B)\land(!B\lif !A)$, and $\ltrue$ as
+$\lfalse\lif\lfalse$. The forcing relation $\mSat{M}{!A}[w]$
 then extends this relationship to arbitrary !!{formula}s in the
 language; read $\mSat{M}{!A}[w]$ as ``$!A$ is true in state~$w$.'' The
 relationship is defined inductively, as follows:
