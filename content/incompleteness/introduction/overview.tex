@@ -26,7 +26,7 @@ a wide variety of theories.  This means that it wasn't just that
 mathematics, but that \emph{no} acceptable theory does.  It took a
 while to isolate the features of theories that suffice for the
 incompleteness theorems to apply, and to generalize G\"odel's proof to
-apply make it depend only on these features.  But we are now in a
+make it depend only on these features.  But we are now in a
 position to state a very general version of the first incompleteness
 theorem for theories in the language $\Lang L_A$ of arithmetic.
 
@@ -41,8 +41,10 @@ one !!{sentence}~$!A$, $\Gamma \Proves/ !A$ and $\Gamma \Proves/ \lnot
 !A$.  Such !!a{sentence} is called \emph{independent} (of~$\Gamma)$.
 We can in fact relatively quickly prove that there must be independent
 sentences. But the power of G\"odel's proof of the theorem lies in the
-fact that it exhibits a \emph{specific example} of such an independent
-!!{sentence}. The intriguing construction produces
+fact that, with the additional assumption of $\omega$-consistency, it
+exhibits a \emph{specific example} of such an independent !!{sentence}.
+Rosser's refinement gives a different independent sentence under
+consistency alone. The intriguing construction produces
 !!a{sentence}~$!G_\Gamma$, called a \emph{G\"odel sentence}
 for~$\Gamma$, which is unprovable because in $\Gamma$, $!G_\Gamma$ is
 equivalent to the claim that $!G_\Gamma$ is unprovable in~$\Gamma$.  It
@@ -64,7 +66,7 @@ relevant facts, so we must show that these properties are coded by
 correspond to computable functions on natural numbers. This is called
 ``arithmetization of syntax.''
 
-Before we investigate how syntax can be arithmetized, however, we will
+To apply the result, we must also
 consider the condition that~$\Gamma$ is ``strong enough,'' i.e.,
 !!{represents} all computable functions and !!{decidable} relations.
 This requires that we give a precise definition of ``computable.''
@@ -74,8 +76,8 @@ general-purpose programming language.  Since our aim is to
 !!{represents}s these functions and relations in a theory in the
 language~$\Lang L_A$, however, it is best to pick a simple definition
 of computability of just numerical functions.  This is the notion of
-\emph{recursive function}.  So we will first discuss the recursive
-functions. We will then show that $\Th{Q}$ already !!{represents} all
+\emph{recursive function}.  We use the recursive
+functions discussed earlier. After arithmetizing syntax, we will show that $\Th{Q}$ already !!{represents} all
 recursive functions and relations.  This will allow us to apply the
 incompleteness theorem to specific theories such as $\Th{Q}$ and
 $\Th{PA}$, since we will have established that these are examples of
@@ -85,11 +87,11 @@ The end result of the arithmetization of syntax is
 !!a{formula} $\OProv[\Gamma](x)$ which, via the coding of !!{formula}s
 as numbers, expresses provability from the axioms of~$\Gamma$.
 Specifically, if $!A$ is coded by the number~$n$, and $\Gamma \Proves
-!A$, then $\Gamma \Proves \Prov[\Gamma](\num{n})$.  This ``provability
+!A$, then $\Gamma \Proves \OProv[\Gamma](\num{n})$.  This ``provability
 predicate'' for $\Gamma$ allows us also to express, in a certain
 sense, the consistency of $\Gamma$ as !!a{sentence} of~$\Lang L_A$:
 let the ``consistency statement'' for~$\Gamma$ be the !!{sentence}
-$\lnot \Prov[\Gamma](\num{n})$, where we take $n$ to be the code of a
+$\lnot \OProv[\Gamma](\num{n})$, where we take $n$ to be the code of a
 contradiction, e.g., of~$\lfalse$.  The second incompleteness theorem
 states that consistent !!{axiomatizable} theories also do not prove
 their own consistency statements.  The conditions required for this
