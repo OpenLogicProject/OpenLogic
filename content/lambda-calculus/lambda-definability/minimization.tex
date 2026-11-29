@@ -31,13 +31,14 @@ that any function defined by regular minimization from !!a{lambda
   function and a fixpoint combinator:
   \begin{align*}
     \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
-        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y)]]]\\
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
     H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
   \end{align*}
-  where $Y$ is any fixpoint combinator. Informally speaking,
-  $\fn{Search}$ is a self-referencing function: starting with~$y$,
-  test whether $f\, \vec x\, y$ is zero: if so, return~$y$, otherwise call
-  itself with $\fn{Succ}\, y$. Thus $(Y \, \fn{Search}) F
+  where $Y$ is the Turing fixpoint combinator of \olref[fp]{defn:Turing-Y}. Informally speaking,
+  $\fn{Search}$ describes one search step: starting with~$y$,
+  test whether $f\,\vec x\,y$ is zero; if so, return~$y$, otherwise
+  call its parameter $g$ with $f$, $\vec x$, and $\fn{Succ}\,y$.
+  The fixed point $Y\,\fn{Search}$ supplies the recursive search. Thus $(Y \, \fn{Search}) F
   \num{n_1}\dots\num{n_k}\,\num{0}$ returns the least~$m$ for which $f(n_1,
   \dots, n_k, m) = 0$.
   

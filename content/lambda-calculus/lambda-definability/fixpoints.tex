@@ -21,7 +21,7 @@ $\fn{Fac}$ this way since $\fn{Fac}$ itself occurs in the right-hand
 side. Such recursive definitions involving self-reference
 are not part of the lambda calculus. Defining a term, e.g., by
 \[
-\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) \num{0}]
 \]
 only involves previously defined terms on the right-hand side, such as
 $\fn{Add}$. We can always remove $\fn{Add}$ by replacing it with its
@@ -52,11 +52,13 @@ term representing the factorial function, then the term
 \]
 applied to the term $f$, i.e., $\fn{Fac}'\,f$, also represents the
 factorial function.  That is, if we regard $\fn{Fac}'$ as a function
-accepting a function and returning a function, the value of
-$\fn{Fac'}\, f$ is just~$f$, provided $f$ is the factorial. A
-function~$f$ with the property that $\fn{Fac}' \, f \equal[\beta] f$ is called
-a \emph{fixpoint} of $\fn{Fac}'$. So, the factorial is a fixpoint of
-$\fn{Fac}'$.
+accepting a numerical-function representative and returning another
+one, $\fn{Fac'}\,f$ agrees with $f$ on Church-numeral inputs whenever
+$f$ represents factorial. This numerical agreement does not by itself
+imply $\beta$-equivalence of the terms. A term~$f$ satisfying the
+stronger equation $\fn{Fac}'\,f\equal[\beta]f$ is called a
+\emph{fixpoint} of $\fn{Fac}'$. The construction below supplies such
+a fixpoint and proves that it represents factorial.
 
 There are terms in the lambda calculus that compute the fixpoints of a
 given term, and these terms can then be used to turn a term like
@@ -86,15 +88,15 @@ $\fn{Fac}'$ into the definition of the factorial.
   Yg$, so $Yg$ is a fixpoint of~$g$.
 \end{proof}
 
-Of course, since $Yg$ is a redex, the reduction can continue indefinitely:
+Of course, since $Yg$ contains a redex, the reduction can continue indefinitely:
 \begin{align*}
   Y g &\red g (Y g) \\
     &\red g (g (Y g)) \\
     &\red g(g (g (Y g)))\\
     &\ldots
 \end{align*}
-So we can think of $Yg$ as $g$ applied to itself infinitely many
-times. If we apply~$g$ to it one additional time, we---so to
+So we can think of $Yg$ as an indefinitely repeated nesting of
+applications of~$g$. If we apply~$g$ to it one additional time, we---so to
 speak---aren't doing anything extra; $g$~applied to~$g$ applied
 infinitely many times to~$Yg$ is still $g$~applied to~$Yg$ infinitely
 many times.
@@ -145,7 +147,7 @@ always a term~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$ such
 that}
 G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
 \intertext{For by the fixpoint theorem,}
-G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red (\lambd[g][\lambd[x_1\dots x_n][N]])(Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
 & \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
 \intertext{and consequently}
 G\,x_1 \dots x_n 
@@ -155,12 +157,12 @@ G\,x_1 \dots x_n
 \end{align*}
 
 The $Y$ combinator of \olref{defn:Turing-Y} is due to Alan
-Turing. Alonzo Church had proposed a different version which we'll
+Turing. Curry's paradoxical combinator is a different version which we'll
 call~$Y_C$:
 \[
 Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
 \]
-Church's combinator is a bit weaker than Turing's in that $Y_C g
+Curry's combinator is a bit weaker than Turing's in that $Y_C g
 \equal[\beta] g(Y_C g)$ but not $Y_C g \bred g(Y_C g)$. Let $V$ be the term
 $\lambd[x][g(xx)]$, so that $Y_C \ident \lambd[g][VV]$. Then
 \begin{align*}

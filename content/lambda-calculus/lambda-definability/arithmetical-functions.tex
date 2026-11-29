@@ -1,5 +1,5 @@
 % Part: lambda-calculus
-% Chapter: lambda-definablity
+% Chapter: lambda-definability
 % Section: arithmetical-functions
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -26,8 +26,8 @@ A term that !!{lambda define}s the successor function is
     if the argument $a$ is a Church numeral, it reduces to one. Consider:}
    (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
    \lambd[fx][f ({\num{n}} f x)].
-   \intertext{The embedded term $\num{n}fx$ is a redex, since
-     $\num{n}$ is $\lambd[fx][f^nx]$. So $\num{n}fx \redone f^nx$ and
+   \intertext{The embedded term $\num{n}fx$ contains a redex, since
+     $\num{n}$ is $\lambd[fx][f^nx]$. Thus $\num{n}fx \red f^nx$ and
      so, for the entire term we have}
    \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
 \end{align*}
@@ -65,19 +65,19 @@ Addition is !!{lambda define}d by the terms
 \intertext{or, alternatively,}
   \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
 \intertext{The first addition works as follows: $\fn{Add}$ first
-  accept two numbers ${a}$ and ${b}$. The result is a function that
+  accepts two numbers ${a}$ and ${b}$. The result is a function that
   accepts $f$ and $x$ and returns $af(bfx)$. If $a$ and $b$ are Church
   numerals $\num{n}$ and $\num{m}$, this reduces to $f^{n+m}(x)$,
   which is identical to $f^{n}(f^{m}(x))$. Or, slowly:}
-  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \red
   \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
-  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
-  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+  & \red \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \red \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
 \intertext{The second representation of addition $\fn{Add'}$ works
   differently: Applied to two Church numerals $\num{n}$ and
   $\num{m}$,}
 \fn{Add}' \num n \,\num m
-& \redone \num{n}\, \fn{Succ}\, \num{m}.
+& \red \num{n}\, \fn{Succ}\, \num{m}.
 \intertext{But $\num{n} f x$ always reduces to $f^n(x)$. So,}
   \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
 \end{align*}
@@ -141,7 +141,7 @@ Intuitively, $e b$ is $b^e$ by our encoding of numbers. Without
 $\eta$-reduction, this does not work for exponent~$0$ however.
 \end{editorial}
 
-Predecessor and subtraction on Church numeral are not as easy to
+Predecessor and subtraction on Church numerals are not as easy to
 define as we might think: it requires encoding of pairs.
 
 \end{document}

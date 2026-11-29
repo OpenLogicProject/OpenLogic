@@ -13,6 +13,7 @@ The list $[M_1, M_2, \ldots, M_n]$ can be defined to be:
 \[
   [M_1, M_2, \ldots, M_n] \ident \lambd[sz][s M_1 (s M_2 (\ldots (s M_n z)))]
 \]
+Choose distinct $s,z$ that are free in none of $M_1,\dots,M_n$.
 Informally speaking, the term representing a list is the
 ``accumulator'' function of the list: a function that accepts two
 terms; the first is a function that receives accumulated value along
@@ -34,7 +35,7 @@ We can easily define some useful functions based on this encoding;
   \lambd[l][l \, (\lambd[xa][\fn{Add} \, a \, \num{1}]) \num{0}]
 \end{align*}
 
-$\fn{Sum}$ calculates the sum of a list of church numerals. It works
+$\fn{Sum}$ calculates the sum of a list of Church numerals. It works
 by doing an accumulation on the list, where the initial value is
 $\num{0}$ and for each element, return $\fn{Add} \, x\, a$ as the new
 value (where $x$ is the current element and $a$ is the accumulated
