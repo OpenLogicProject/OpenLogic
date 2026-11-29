@@ -53,10 +53,21 @@ utmost importance.
 
 \begin{thm}[Soundness]
 \ollabel{thm:soundness}
+\iftag{FOL}{Let $\Gamma$ be a set of sentences and $!A$ a sentence. }{}
 If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
+\iftag{FOL}{Choose a finite premise support. Replace each free
+variable in its finite !!{derivation} by a distinct new constant, using
+the same replacement at every free occurrence. This leaves the sentence
+premises and conclusion unchanged and makes all intermediate formulas
+sentences. The replacements preserve axiom instances, modus ponens,
+and the quantifier rules: the new constants are distinct from every
+eigenconstant already in the !!{derivation}. Every structure for the
+original language has an expansion interpreting the finitely many new
+constants. It therefore suffices to prove soundness for this sentence
+!!{derivation} from the finite support, again denoted by $\Gamma$.}{}
 By induction on the length of the !!{derivation} of $!A$ from
 $\Gamma$. If there are no steps justified by inferences, then all
 !!{formula}s in the !!{derivation} are either instances of axioms or are
@@ -64,6 +75,9 @@ in~$\Gamma$. By the previous proposition, all the axioms are
 \iftag{FOL}{valid}{tautologies}, and hence if $!A$ is an axiom then
 $\Gamma \Entails !A$. If $!A \in \Gamma$, then trivially $\Gamma
 \Entails !A$.
+
+The same immediate argument applies whenever the last line is an
+axiom or a premise, regardless of earlier inference steps.
 
 If the last step of the !!{derivation} of~$!A$ is justified by modus
 ponens, then there are !!{formula}s $!B$ and $!B \lif !A$ in the
@@ -90,7 +104,8 @@ $\lforall[x][!B(x)]$ is !!a{sentence}, this means we have to show that
 for every variable assignment~$s$, $\Sat{M}{!B(x)}[s]$
 (\olref[syn][ass]{prop:sat-quant}). Since $\Gamma \cup \{!C\}$
 consists entirely of sentences, $\Sat{M}{!D}[s]$ for all $!D \in
-\Gamma$ by \olref[syn][sat]{defn:satisfaction}.  Let $\Struct{M'}$ be
+\Gamma$ by \olref[syn][ass]{defn:sat} and
+\olref[syn][ass]{defn:satisfaction}.  Let $\Struct{M'}$ be
 like $\Struct{M}$ except that $\Assign{c}{M'} = s(x)$.  Since $c$ does
 not occur in~$\Gamma$ or~$!C$, $\Sat{M'}{\Gamma \cup \{!C\}}$ by
 \olref[syn][ext]{cor:extensionality-sent}. Since $\Gamma \cup \{!C\}
@@ -118,12 +133,12 @@ $\lexists[x][!B(x)] \lif !C$ is left as an exercise.}{}
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-If $\Proves !A$, then $!A$ is \iftag{FOL}{valid}{a tautology}.
+If $\Proves !A$\iftag{FOL}{ and $!A$ is a sentence}{}, then $!A$ is \iftag{FOL}{valid}{a tautology}.
 \end{cor}
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-If $\Gamma$ is satisfiable, then it is consistent.
+If $\Gamma$ is \iftag{FOL}{a satisfiable set of sentences}{satisfiable}, then it is consistent.
 \end{cor}
 
 \begin{proof}

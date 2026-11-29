@@ -15,6 +15,23 @@
 
 \olsection{Properties of \usetoken{S}{derivability}}
 
+\begin{editorial}
+This section uses a separate classical axiom presentation. Ax0 consists
+of all propositional tautology instances. Ax1 consists of
+$\lforall[x][!A] \lif \Subst{!A}{t}{x}$, where $t$ is !!{free for} $x$;
+Ax2 is $\lforall[x][(!A \lif !B)] \lif
+(\lforall[x][!A] \lif \lforall[x][!B])$; and Ax3 is
+$!A \lif \lforall[x][!A]$ when $x$ is not free in $!A$.
+All finite universal closures of these axioms are also axioms.
+If the existential quantifier is primitive, also include all finite
+universal closures of $\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$.
+The sole inference rule is modus ponens. Here $\mathsf{Thm}_\Gamma$ is
+the set obtained from the axioms and $\Gamma$ by that rule, so each
+!!{derivation} uses only finitely many premises. The Ax0--Ax3 names and
+the following proofs refer to this presentation, not to the quantifier
+rules in \olref[qua]{}.
+\end{editorial}
+
 \begin{prop}[Monotonicity] If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$
 then also $\Delta \Proves !A$ \end{prop}
 
@@ -25,7 +42,7 @@ $\Delta \Proves !A$. \end{proof}
 \begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ if and only if
 $\Gamma\cup \{\lnot!A \}$ is inconsistent. \end{prop}
 
-\begin{prop} \begin{enumerate}
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
 \item \ollabel{prop:provability-contr} If $\Gamma \Proves !A$ and $\Gamma
 \cup \{ !A\} \Proves \lfalse$, then $\Gamma$ is inconsistent.
 
@@ -82,7 +99,7 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, hence $\Gamma \Proves \lfalse$.
 4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\ 
 \end{derivation}
 
-\item We assume that $\Gamma \cup \{ !A \} \Proves \lfalse$ and that
+\item We assume that $\Gamma_0 \cup \{ !A \} \Proves \lfalse$ and that
 $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
 
 \begin{derivation} 
@@ -132,7 +149,8 @@ $\Gamma \Proves !B$.}}
 
 % prop:provability-mp 
 \tagitem{defIf}{}{ \iftag{probIf}{Exercise.}{ We
-assume both that $\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
+choose a common finite $\Gamma_0 \subseteq \Gamma$ such that
+$\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
 
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A$ & hyp \\ 
@@ -140,7 +158,7 @@ assume both that $\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
 3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
 \end{derivation}
 
-Since $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, this means that $\Gamma
+Since $\Gamma_0 \subseteq \Gamma$, this means that $\Gamma
 \Proves !B$.}}
 
 % prop:provability-lif 
@@ -165,7 +183,7 @@ The proof for $\Gamma \Proves !B$ is similar:
 \end{proof}
 
 \begin{probtag}{probOr,probAnd,probIf} Complete the proof of
-\olref[fol][axd][prv]{prop:provability}. 
+\olref[fol][axd][prv]{prop:provability-properties}. 
 \end{probtag}
 
 \begin{thm}[Generalization] \ollabel{thm:Generalization} If $\Gamma \Proves
@@ -194,7 +212,7 @@ $\Gamma$, then there is a variable $x$ not in $!A$ such that $\Gamma
 that $!A=!A_n$. Pick a variable $x$ not in $!A_1,\ldots,!A_n$, and consider
 the new sequence: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ Such a
 sequence is a proof of $\Subst{!A}{x}{c}$ from $\Gamma$. In fact, for each
-$i=1,\ldots,n$: \begin{itemize} \item if $!A$ is an axiom, then so is
+$i=1,\ldots,n$: \begin{itemize} \item if $!A_i$ is an axiom, then so is
 $\Subst{!A_i}{x}{c}$; \item if $!A_i \in \Gamma$, then since $c$ is not in
 $\Gamma$, we have $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$; \item if $!A_i$
 is obtained from $!A_j$ and $!A_j \lif !A_i$ then $\Subst{!A_i}{x}{c}$

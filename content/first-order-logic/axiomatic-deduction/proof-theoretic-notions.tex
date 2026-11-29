@@ -27,6 +27,11 @@ coincide.  That they do is the content of the \emph{soundness} and
 !!^a{formula}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
 $\Gamma \Proves !A$, if there is !!a{derivation} from~$\Gamma$ ending
 in~$!A$.
+\iftag{FOL}{For an arbitrary premise set, $\Gamma \Proves !A$ means
+that there is such a !!{derivation} from a finite subset
+$\Gamma_0 \subseteq \Gamma$. Fresh constants may be chosen in a finite
+expansion of the language, and the freshness conditions on quantifier
+rules refer to this chosen finite premise set.}{}
 \end{defn}
 
 \begin{defn}[Theorems]
@@ -56,8 +61,11 @@ If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$, then $\Delta
 \end{prop}
 
 \begin{proof}
-Any !!{derivation} of $!A$ from $\Gamma$ is also !!a{derivation} of
-$!A$ from~$\Delta$.
+\iftag{FOL}{A finite $\Gamma_0 \subseteq \Gamma$ witnessing
+$\Gamma \Proves !A$ is also a finite subset of~$\Delta$. The same
+!!{derivation} from~$\Gamma_0$ therefore witnesses $\Delta \Proves !A$.}{Any
+!!{derivation} of $!A$ from $\Gamma$ is also !!a{derivation} of
+$!A$ from~$\Delta$.}
 \end{proof}
 
 \begin{prop}[Transitivity]
@@ -67,6 +75,14 @@ If $\Gamma \Proves !A$ and $\{!A\} \cup \Delta \Proves
 \end{prop}
 
 \begin{proof}
+\iftag{FOL}{First choose finite premise supports for the two
+!!{derivation}s. Before combining them, make each quantifier-rule
+eigenconstant fresh for their union: copy the subderivation leading to
+that rule's premise and rename its eigenconstant throughout the copy to
+a new constant. The rule's conclusion and the original premises do not
+contain that eigenconstant, so they stay unchanged. Repeating this for
+the finitely many rule applications makes both !!{derivation}s legal
+over the combined support.}{}
   Suppose $\{!A\} \cup \Delta \Proves !B$. Then there is
   !!a{derivation} $!B_1$, \dots, $!B_l = !B$ from~$\{!A\} \cup
   \Delta$. Some of the steps in that !!{derivation} will be correct
@@ -79,7 +95,7 @@ If $\Gamma \Proves !A$ and $\{!A\} \cup \Delta \Proves
   !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
   \]
   This is a correct !!{derivation} of~$!B$ from $\Gamma \cup \Delta$
-  since every $!B_i = !A$ is now justified by the same rule which
+  since every $!B_i = !A$ is now justified by the same justification which
   justifies~$!A_k = !A$.
 \end{proof}
 
@@ -125,7 +141,7 @@ Prove \olref[pl][axd][ptn]{prop:incons}.
       !!{formula}s $!A_1$, \dots,~$!A_n$ so that $!A \ident !A_n$ and
       each $!A_i$ is either a logical axiom, !!a{element} of~$\Gamma$
       or follows from previous !!{formula}s by a rule of inference.  Take
-      $\Gamma_0$ to be those $!A_i$ which are in~$\Gamma$.  Then the
+      $\Gamma_0$ to consist of the !!{formula}s used as premise steps.  Then the
       !!{derivation} is likewise !!a{derivation} from~$\Gamma_0$, and
       so $\Gamma_0 \Proves !A$.
     \item This is the contrapositive of~(1) for the special case $!A
