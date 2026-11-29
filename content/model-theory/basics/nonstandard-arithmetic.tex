@@ -1,5 +1,5 @@
-% Part: first-order-logic
-% Chapter: model-theory
+% Part: model-theory
+% Chapter: basics
 % Section: nonstandard-arithmetic
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -29,7 +29,7 @@ successor function to $\Obj{0}$, as~$\num{n}$.
 
 \begin{defn}
 A !!{structure}~$\Struct{M}$ for $\Lang{L_N}$ is \emph{standard} if
-and only $\Struct{N} \iso \Struct{M}$.
+and only if $\Struct{N} \iso \Struct{M}$.
 \end{defn}
 
 \begin{thm}\ollabel{thm:non-std}
@@ -46,21 +46,23 @@ The theory is finitely satisfiable, so by compactness it has a model
 $\Struct{M}$, which can be taken to be !!{enumerable} by the Downward
 L\"owenheim--Skolem theorem. Where $\Domain{M}$ is the domain of
 $\Struct{M}$, let $\Struct{M}$ interpret the non-logical constants of
-$\Lang{L}$ as $\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
+$\Lang{L_N}$ as $\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
 \Assign{<}{M} \subseteq M^2$, $* = \Assign{\prime}{M} \colon
 \Domain{M} \to \Domain{M}$, and $\oplus = \Assign{+}{M}, \otimes =
 \Assign{\times}{M} \colon \Domain{M}^2 \to \Domain{M}$. For each $x
 \in \Domain{M}$, we write $x^*$ for the element of $\Domain{M}$
 obtained from $x$ by application of~$*$.
 
-Now, if $h$ were an isomorphism of $\Struct{N}$ and $\Struct{M}$,
+Now, if $h$ were an isomorphism of $\Struct{N}$ and the
+$\Lang{L_N}$-reduct of $\Struct{M}$,
 there would be $n \in \Nat$ such that $h(n) = \Assign{c}{M}$.  So let
 $s$ be any assignment in $\Struct{N}$ such that $s(x) = n$. Then
 $\Sat{N}{\eq[\num{n}][x]}[s]$; by the proof of \olref[iso]{thm:isom},
 also $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$, so that $\Assign{c}{M} =
 \mathbf{z}^{*\cdots *}$ (with $*$ iterated $n$ times). But this is impossible
 since by assumption $\Sat{M}{\num{n} < c}$ and $\prec$ is
-irreflexive. So $\Struct{M}$ is non-standard.
+irreflexive. So the $\Lang{L_N}$-reduct of $\Struct{M}$ is non-standard;
+we henceforth denote this reduct by $\Struct{M}$.
 \end{proof}
 
 \begin{prob}
@@ -121,7 +123,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   y$. Similarly, if $x \prec y$ and $x \not\approx y$, then $x \prec
   {^*y}$. Therefore if $x \prec y$ and $x \not\approx y$, then every
   $w \approx x$ is $\prec$-less than every $v \approx y$. Accordingly,
-  each block $[x]$ forms a doubly infinite chain
+  each non-standard block $[x]$ forms a doubly infinite chain
   \[
   \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
   \prec \cdots
@@ -129,6 +131,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   which is referred to as a $Z$-chain because it has the order type of
   the integers.
 \item The $\prec$ ordering can be lifted up to the blocks: if $x \prec y$
+  and $x \not\approx y$
   then the block of $x$ is less than the block of $y$. A block is
   \emph{non-standard} if it contains a non-standard element. The
   standard block is the least block. 
@@ -136,7 +139,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   then there is a $x \prec y$ where $x$ is also non-standard and $x
   \not\approx y$. Proof: in the standard model $\Struct{N}$, every
   number is divisible by two, possibly with remainder one, i.e.,
-  $\Sat{N}{\lforall[y][\lforall[x][(y = x + x \lor y = x + x +
+  $\Sat{N}{\lforall[y][\lexists[x][(y = x + x \lor y = x + x +
         \Obj{0}')]]}$. By elementary equivalence, for every $y \in
   \Domain{M}$ there is $x \in \Domain{M}$ such that either $x \oplus x
   = y$ or $x \oplus x \oplus \mathbf{z}^*= y$. If $x$ were standard,
@@ -155,7 +158,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   y$ is divisible by two (possibly with remainder) so there is a $u
   \in \Domain{M}$ such that either $x \oplus y = u \oplus u$ or $x
   \oplus y = u \oplus u \oplus \mathbf{z}^*$. The element $u$ is the
-  average of $x$ and $y$, and so is between them. Assume $x \oplus y =
+  average of $x$ and $y$, rounded down, and so is between them. Assume $x \oplus y =
   u \oplus u$ (the other case being similar): if $u \approx x$ then
   for some standard $n$:
   \[
@@ -222,7 +225,7 @@ automorphism $h$ of $\Domain{M}$ such that $h(b)=c$
 (why?). Therefore, if $b$ satisfies $!A$, so does $c$ (why?). It
 follows that $!D$ is true in $\Struct{M}$, and hence also in
 $\Struct{N}$. But this implies that the subset of $\Struct{N}$
-defined by $!A$ is either finite or co-finite.
+defined by $!A$ is either finite or co-finite.)
 \end{prob}
 
 \end{document}
