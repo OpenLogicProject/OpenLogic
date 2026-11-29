@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: cardinalities
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -20,9 +20,9 @@ subset of~$\Domain{M}$ being finite or infinite, !!{enumerable} or
 \begin{prop}
 The formula $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
       \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])]])]
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 is satisfied with respect to a variable assignment~$s$ iff $s(X)$ is
 infinite.
@@ -31,9 +31,10 @@ infinite.
 \begin{prop}
 The formula $\fn{Count}(X) \ident $
 \begin{multline*}
+\lforall[x][\lnot X(x)] \lor {} \\
 \lexists[z][\lexists[u][(X(z) \land 
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 is satisfied with respect to a variable assignment~$s$ iff $s(X)$ is
 !!{enumerable}.
@@ -50,11 +51,12 @@ cardinality, called~$\aleph_0$ (``aleph-nought'' or
 smallest size a set can be without being countable (i.e., of
 size~$\aleph_0$).  We can define ``$X$ has size $\aleph_0$'' as
 $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$.  $X$ has size
-$\aleph_1$ iff all its subsets are finite or have size~$\aleph_0$, but
-is not itself of size~$\aleph_0$. Hence we can express this by the
-formula $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
-\fn{Aleph}_0(X)$. Being of size $\aleph_2$ is defined similarly, etc.
+$\aleph_1$ iff it is infinite, is not of size~$\aleph_0$, and every
+subset not equinumerous with it is finite or has size~$\aleph_0$.
+Hence we can express this by the formula
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$. Being of size $\aleph_2$ is defined similarly, etc.
 
 There is one size of special interest, the so-called cardinality of
 the continuum.  It is the size of $\Pow{\Nat}$, or, equivalently, the

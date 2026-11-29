@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: power-of-continuum
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -26,7 +26,7 @@ to one-place relation variables like~$P$.
 
 We can, however, \emph{simulate} quantification over sets of sets, if
 the domain is large enough.  The idea is to make use of the fact that
-two-place relations~$R$ relates !!{element}s of the !!{domain} to
+a two-place relation~$R$ relates !!{element}s of the !!{domain} to
 !!{element}s of the !!{domain}. Given such an~$R$, we can collect all
 the !!{element}s to which some~$x$ is $R$-related: $\Setabs{y \in
   \Domain{M}}{R(x,y)}$ is the set ``coded by''~$x$.  Conversely, if
@@ -93,7 +93,8 @@ continuum,'' since it is the same size as the points on the real
 number line,~$\Real$. If the !!{domain} is large enough to code the
 power set of !!a{denumerable} set, we can express that a set is the
 size of the continuum by saying that it is equinumerous with any
-set~$Y$ that codes the power set of set~$X$ of size~$\aleph_0$. (If the
+set~$Y$ that codes each subset of a set~$X$ of size~$\aleph_0$
+exactly once. (If the
 domain is not large enough, i.e., it contains no subset equinumerous
 with~$\Real$, then there can also be no relation that codes~$\Pow{X}$.)
 \end{explain}
@@ -105,7 +106,7 @@ If $\cardle{\Real}{\Domain{M}}$, then the !!{formula}
 \lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
       \fn{Pow}(Y, R, X)) \land \\ 
       \lforall[x][\lforall[y][((Y(x) \land {} 
-      Y(y) \land \lforall[z][R(x,z) \liff R(y,z)]) \lif \eq[x][y])]])]]
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
 \end{multline*}
 expresses that $\cardeq{s(Y)}{\Real}$.
 \end{prop}
