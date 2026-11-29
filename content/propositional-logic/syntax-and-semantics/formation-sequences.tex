@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: propositional-logic
 % Chapter: syntax-and-semantics
 % Section: formation-sequences
 
@@ -33,6 +33,7 @@ such that one of the following holds:
 \end{enumerate}
 \end{defn}
 
+\iftag{notprvNot,notprvAnd,notprvIf}{}{%
 \begin{ex}
 \[
 \tuple{
@@ -59,6 +60,7 @@ As can be seen from the second example, formation sequences
 may contain `junk': formulas which are redundant or do not
 contribute to the construction.
 \end{ex}
+}
 
 \begin{prop}
 \ollabel{prop:formed}
@@ -126,7 +128,7 @@ $\Frm[L_0] \subseteq F$, so now we prove the converse.
 Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
 We prove that $!A \in \Frm[L_0]$ by strong induction on~$n$.
 Our induction hypothesis is that every string of symbols with a
-formation sequence of length $m < n$ is in~$\Frm[L_0]$.
+formation sequence with final index $m < n$ is in~$\Frm[L_0]$.
 By the definition of a formation sequence, either $!A_n$ is
 atomic or there must exist $j,k < n$ such that one of the
 following is the case:
@@ -143,7 +145,7 @@ $!A_n \in \Frm[L_0]$. Suppose instead that $!A \equiv
 $\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
 formation sequences for $!A_j$ and~$!A_k$ respectively. Since
 these are proper initial subsequences of the formation sequence
-for~$!A$, they both have length less than~$n$. Therefore by
+for~$!A$, they both have final index less than~$n$. Therefore by
 the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,
 and so by the definition of !!a{formula}, so is
 $(!A_j \land !A_k)$. The other cases follow by parallel
