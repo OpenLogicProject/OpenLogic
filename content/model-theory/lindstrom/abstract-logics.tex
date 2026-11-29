@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: abstract-logics
 
@@ -23,12 +23,12 @@ of first-order logic.
 
 Notice that we are still employing the same notion of !!{structure}
 for a given !!{language} as for first-order logic, but we do not
-presuppose that !!{sentence}s are build up from the basic symbols in
+presuppose that !!{sentence}s are built up from the basic symbols in
 $\Lang{L}$ in the usual way, nor that the relation $\models_L$ is
 recursively defined in the same way as for first-order logic. So for
 instance the definition, being completely general, is intended to
 capture the case where !!{sentence}s in $\tuple{L,\models_L}$ contain
-infinitely long conjunctions or disjunction, or quantifiers other than
+infinitely long conjunctions or disjunctions, or quantifiers other than
 $\lexists$ and $\lforall$ (e.g., ``there are infinitely many~$x$ such
 that \dots''), or perhaps infinitely long quantifier prefixes. To
 emphasize that ``!!{sentence}s'' in $L(\Lang{L})$ need not be ordinary
@@ -58,6 +58,9 @@ is \emph{normal} if it satisfies the following properties:
   reduct of $\Struct{M}$ to $\Lang{L'}$; i.e., if $\Struct{M}$ and
   $\Struct{N}$ have the same reduct to $\Lang{L'}$ then $\Struct{M}
   \models_L !E$ if and only if $\Struct{N} \models_L !E$.
+  More generally, when $!E \in L(\Lang{L'})$ and
+  $\Lang{L'} \subseteq \Lang{L}$, a $\Lang{L}$-!!{structure}
+  satisfies~$!E$ iff its $\Lang{L'}$-reduct satisfies~$!E$.
 \item (\emph{Isomorphism Property}) If $\Struct{M} \models_L !E$
   and $\Struct{M} \simeq \Struct{N}$ then also $\Struct{N} \models_L
   !E$.
@@ -68,7 +71,7 @@ is \emph{normal} if it satisfies the following properties:
   each !!{structure}~$\Struct{M}$ and !!{sentence}~$!E$, $\Struct{M}
   \models_L !E$ if and only if $\Struct{M}' \models_L !E'$,
   where $\Struct{M}'$ is the $\Lang{L}'$-!!{structure} corresponding
-  to $\Lang{L}$ and $!E' \in L(\Lang{L}')$.
+  to $\Struct{M}$ and $!E' \in L(\Lang{L}')$.
 \item (\emph{Boolean Property}) The abstract logic $\tuple{L,
   \models_L}$ is closed under the Boolean connectives in the sense
   that for each $!E \in L(\Lang{L})$ there is a~$!F \in
@@ -97,7 +100,9 @@ is \emph{normal} if it satisfies the following properties:
   \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ if and
     only if } \Struct{N} \models_L !E,
   \]
-  where $\Struct{N}$ is the substructure of $\Struct{M}$ with !!{domain}
+  whenever the following domain is non-empty and contains the
+  interpretations of all constants of~$\Lang{L}$. Here $\Struct{N}$
+  is the substructure of $\Struct{M}$ with !!{domain}
   $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a, b_1, \dots, b_n} \in X}$
   (see \olref[bas][sub]{rem:substructure}), and $\Expan{M}{X, b_1, \ldots,
     b_n}$ is the expansion of $\Struct{M}$ interpreting $R$, $c_1$,
@@ -125,10 +130,11 @@ $\tuple{L_2, \models_{L_2}}$ are \emph{equivalent} if $\tuple{L_1,
   first-order logic. We just remark that the expansion property comes
   down to extensionality, and that the relativization of
   !!a{sentence} $!E$ to $\Atom{R}{x, c_1, \dots, c_n}$ is obtained by
-  replacing each !!{subformula} $\lforall[x][!F]$ by
+  first rewriting existential quantifiers using negation and universal
+  quantifiers, then recursively replacing each !!{subformula} $\lforall[x][!F]$ by
   $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$. Moreover,
   if $\tuple{L, \models_L}$ is normal, then
-  $\tuple{F, \models} \leq \tuple{L, \models_{L}}$, as can be can
+  $\tuple{F, \models} \leq \tuple{L, \models_{L}}$, as can be
   shown by induction on first-order !!{formula}s. Accordingly, with no
   loss in generality, we can assume that every first-order
   !!{sentence} belongs to every normal logic.

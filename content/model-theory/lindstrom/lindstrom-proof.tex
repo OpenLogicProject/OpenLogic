@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: lindstrom-proof
 
@@ -18,7 +18,7 @@ also that there is an $n \in \Nat$ such that for any two
 \Struct{N}$ and $\Struct{M} \models_L !E$ then also $\Struct{N}
 \models_L !E$. Then $!E$ is equivalent to a first-order
 !!{sentence}, i.e., there is a first-order $!D$ such that
-$\Mod(L){!E} = \Mod(L){!D}$.
+$\Mod(L){!E} = \Mod(F){!D}$.
 \end{lem}
 
 \begin{proof} 
@@ -37,13 +37,13 @@ $\Struct{N} \models !D_{\Struct{M}}$ if and only if $\Struct{N}
 \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$; this disjunction
 is also finite (up to logical equivalence).
 
-The conclusion $\Mod(L){!E} = \Mod(L){!D}$ follows. In fact, if
-$\Struct{N} \models_L !D$ then for some $\Struct{M} \models_L
+The conclusion $\Mod(L){!E} = \Mod(F){!D}$ follows. In fact, if
+$\Struct{N} \models !D$ then for some $\Struct{M} \models_L
 !E$ we have $\Struct{N} \models !D_{\Struct{M}}$, whence also
 $\Struct{N} \models_L !E$ (by the hypothesis of the
 lemma). Conversely, if $\Struct{N} \models_L !E$ then
 $!D_\Struct{N}$ is a disjunct in $!D$, and since $\Struct{N}
-\models !D_\Struct{N}$, also $\Struct{N} \models_L !D$.
+\models !D_\Struct{N}$, also $\Struct{N} \models !D$.
 \end{proof}
 
 \begin{thm}[Lindstr\"om's Theorem]
@@ -81,11 +81,16 @@ extension of $\Struct{M}$ with !!{domain} $\Domain{M} \cup
 \Domain{M}^{<\omega}$, in the expanded !!{language} comprising the
 concatenation predicates $P$ and~$Q$.
 
-Similarly, define $\Struct{N}_n$, $\Struct{N}$ and $\Struct{N}^*$. Now
-let $\Struct{M}$ be the !!{structure} whose !!{domain} comprises the
+Similarly, using the same paired subsequence, define $\Struct{N}_n$,
+$\Struct{N}$ and $\Struct{N}^*$. As in the preceding proof, use
+disjoint tagged copies for the element, sequence, and index sorts;
+components are substructures of the corresponding signature reducts,
+renamed back when compared. Now
+let $\Struct{A}$ be the !!{structure} whose !!{domain} comprises the
 !!{domain}s of $\Struct{M}^*$ and $\Struct{N}^*$ as well as the natural
 numbers~$\Nat$ along with their natural ordering~$\le$, in the
-!!{language} with extra predicates representing the !!{domain}s
+!!{language} formed from disjoint renamed copies of~$\Lang{L}$
+on the two sides, with extra predicates representing the !!{domain}s
 $\Domain{M}$, $\Domain{N}$, $\Domain{M}^{<\omega}$ and
 $\Domain{N}^{<\omega}$ as well as predicates coding the domains of
 $\Struct{M}_n$ and $\Struct{N}_n$ in the sense that:
@@ -95,7 +100,7 @@ $\Struct{M}_n$ and $\Struct{N}_n$ in the sense that:
   \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
   \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
 \end{align*}
-The !!{structure}~$\Struct{M}$ also has a $4$-place relation $J$ such
+The !!{structure}~$\Struct{A}$ also has a $4$-place relation $J$ such
 that $J(m, n, \mathbf{a}, \mathbf{b})$ holds if and only if
 $\mathbf{a}$ and $\mathbf{b}$ are sequences of !!{element}s
 of~$\Domain{M_m}$ and~$\Domain{N_m}$, respectively, and
@@ -103,14 +108,17 @@ $I_n(\mathbf{a}, \mathbf{b})$ holds for $\Struct{M}_m$ and~$\Struct{N}_m$.
 
 Now there is !!a{sentence}~$!D$ in the !!{language}~$\Lang{L}$ augmented
 by $R$, $S$, $J$, etc., saying that $\le$ is a discrete linear ordering
-with first but no last element and such that $\Struct{M}_n \models
-!E$, $\Struct{N}_n \not\models !E$, and for each $n$ in the
-ordering and each $m$, $J(m, n, \mathbf{a}, \mathbf{b})$ holds if and only if
-$I_n(\mathbf{a}, \mathbf{b})$ holds for $\Struct{M}_m$ and~$\Struct{N}_m$.
+with first but no last element, with
+$J(m,m,\emptyseq,\emptyseq)$ for every index~$m$, and such that $\Struct{M}_n \models_L
+!E$, $\Struct{N}_n \not\models_L !E$, and for each $n$ in the
+ordering and each $m$, $J(m,n,\mathbf{a},\mathbf{b})$ codes the
+clauses at the first rank and at successor ranks for the fixed pair
+$\Struct{M}_m$ and~$\Struct{N}_m$. Require the tuples to satisfy
+the same atomic !!{formula}s in that pair at every rank.
 
-Using the Compactness Property, we can find a model $\Struct{M}^*$ of
+Using the Compactness Property, we can find a model $\Struct{A}^*$ of
 $!D$ in which the ordering contains a non-standard element~$n^*$. In
-particular then $\Struct{M^*}$ will contain sub!!{structure}s
+particular then $\Struct{A}^*$ will contain component reducts
 $\Struct{M_{n^*}}$ and $\Struct{N_{n^*}}$ such that $\Struct{M_{n^*}}
 \models_L !E$ and $\Struct{N_{n^*}} \not\models_L !E$. But now we can
 define a set $\mathcal{I}$ of pairs of $k$-tuples from

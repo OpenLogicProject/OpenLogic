@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: ls-property
 
@@ -51,7 +51,11 @@ Suppose $\Struct{M} \simeq_p \Struct{N}$, but for some $!E$ also
 $\Struct{M} \models_L !E$ while $\Struct{N} \not\models_L !E$. By the
 Isomorphism Property we can assume that $\Domain{M}$ and $\Domain{N}$
 are disjoint, and by the Expansion Property we can assume that $!E \in
-L(\Lang{L})$ for a finite !!{language}~$\Lang{L}$. Let $\mathcal{I}$
+L(\Lang{L})$ for a finite !!{language}~$\Lang{L}$. Use disjoint
+renamed copies of this language for the two components, and take disjoint
+tagged copies of their element and sequence domains. Component
+structures below mean reducts to their respective copied languages,
+renamed back when compared. Let $\mathcal{I}$
 be a set of partial isomorphisms between $\Struct{M}$ and
 $\Struct{N}$, and with no loss of generality also assume that if $p
 \in \mathcal{I}$ and $q \subseteq p$ then also $q \in \mathcal{I}$.
@@ -75,15 +79,16 @@ Define $\Domain{N}^{<\omega}$, $S'$, $T'$, $P'$, $Q'$ and
 $\Struct{N}^*$ analogously. Since by hypothesis $\Struct{M} \simeq_p
 \Struct{N}$, there is a relation $I$ between $\Domain{M}^{<\omega}$
 and $\Domain{N}^{<\omega}$ such that $I(\mathbf{a}, \mathbf{b})$
-holds if and only if $\mathbf{a}$ and $\mathbf{b}$ are isomorphic and
-satisfy the back-and-forth condition of
-\olref[bas][pis]{defn:partialisom}.  Now, let $\Struct{M}$ be the
+holds if and only if the map induced by the paired entries of
+$\mathbf{a}$ and $\mathbf{b}$ belongs to~$\mathcal{I}$. It is this
+family of maps that satisfies the back-and-forth condition of
+\olref[bas][pis]{defn:partialisom}.  Now, let $\Struct{A}$ be the
 !!{structure} whose !!{domain} is the union of the !!{domain}s of
 $\Struct{M}^*$ and $\Struct{N}^*$, having $\Struct{M}^*$ and
-$\Struct{N}^*$ as sub!!{structure}s, in the !!{language} with one extra
+$\Struct{N}^*$ as sub!!{structure}s of the corresponding reducts, in the !!{language} with one extra
 binary !!{predicate}~$R$ interpreted by the relation~$I$ and
 !!{predicate}s denoting the !!{domain}s $\Domain{M}^*$
-and~$\Domain{N}*$.
+and~$\Domain{N}^*$.
 
 \begin{figure}[h]
   \centering
@@ -93,7 +98,7 @@ and~$\Domain{N}*$.
     \draw (2,2) circle (1.25cm);
     \draw (6,2) circle (0.5cm);
     \draw (6,2) circle (1.25cm);
-    \path node at (0.75,3.5) {\large $\Struct{M}$};
+    \path node at (0.75,3.5) {\large $\Struct{A}$};
     \path node at (2,2) {\large $\Struct{M}$};
     \path node at (6,2) {\large $\Struct{N}$};
     \path node at (3.5,1) {\large $\Struct{M}^*$};
@@ -102,19 +107,19 @@ and~$\Domain{N}*$.
     \node (Irng) at (5.2,2) {};
     \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
   \end{tikzpicture} 
-  \caption{The !!{structure}~$\Struct{M}$ with the internal
+  \caption{The !!{structure}~$\Struct{A}$ with the internal
     partial isomorphism.}
 \end{figure}
 
 The crucial observation is that in the !!{language} of the
-!!{structure}~$\Struct{M}$ there is a !!{sentence} $!D_1$ of~$L$
-true in $\Struct{M}$ saying that $\Struct{M} \models_L !E$ and
+!!{structure}~$\Struct{A}$ there is a !!{sentence} $!D_1$ of~$L$
+true in $\Struct{A}$ saying that $\Struct{M} \models_L !E$ and
 $\Struct{N} \not\models_L !E$ (this requires the Relativization
 Property), as well as a \emph{first-order} !!{sentence} $!D_2$ true in
-$\Struct{M}$ saying that $\Struct{M} \simeq_p \Struct{N}$ via the
+$\Struct{A}$ saying that $\Struct{M} \simeq_p \Struct{N}$ via the
 partial isomorphism~$I$. By the L\"owenheim--Skolem Property, $!D_1$
-and $!D_2$ are jointly true in !!a{enumerable} model $\Struct{M}_0$
-containing partially isomorphic substructures $\Struct{M}_0$ and
+and $!D_2$ are jointly true in !!a{enumerable} model $\Struct{A}_0$
+containing partially isomorphic component reducts $\Struct{M}_0$ and
 $\Struct{N}_0$ such that $\Struct{M}_0 \models_L !E$ and $\Struct{N}_0
 \not\models_L !E$. But !!{enumerable} partially isomorphic !!{structure}s are
 in fact isomorphic by \olref[bas][pis]{thm:p-isom1}, contradicting the
