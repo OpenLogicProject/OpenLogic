@@ -15,9 +15,10 @@ rid of the infinitesimals. Here is how.
 
 We saw that, as $\beta$ gets smaller, we get better approximations of
 the gradient. Indeed, as $\beta$ gets arbitrarily close to $0$, the
-value of $f'(c)$ ``tends without limit'' to the gradient we want. So,
+value of the difference quotient
+$(f(c+\beta)-f(c))/\beta$ tends to the gradient we want. So,
 instead of considering what happens \emph{at} $\beta = 0$, we need
-only consider the \emph{trend} of $f'(c)$ as $\beta$ approaches $0$. 
+only consider the \emph{trend} of this quotient as $\beta$ approaches $0$. 
 
 Put like this, the general challenge is to make sense of claims of
 this shape:
@@ -44,7 +45,7 @@ when $x \geq 0$, and $|x| =-x$ when $x < 0$; you can depict
 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
 	
-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
+	\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
 	
 	\foreach \y/\ytext in {1/1, 2/2}
@@ -55,8 +56,8 @@ when $x \geq 0$, and $|x| =-x$ when $x < 0$; you can depict
 \end{center}
 So the definition says roughly this: you can make your ``error'' less
 than $\epsilon$ (i.e., $|g(x) - \ell| < \epsilon$) by choosing
-arguments which are no more than $\delta$ away from~$c$ (i.e., $|x -
-c| < \delta$). 
+arguments other than $c$ which are less than $\delta$ away from~$c$
+(i.e., $0<|x-c|<\delta$). 
 
 Having defined the notion of a limit, we can use it to avoid
 infinitesimals altogether, stipulating that the gradient of $f$ at $c$

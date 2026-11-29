@@ -6,7 +6,7 @@
 
 \olsection{Appendix: Hilbert's Space-filling Curves}
 
-In chapter \olref[pathology]{sec}, we mentioned that Cantor's proof that
+In section \olref[pathology]{sec}, we mentioned that Cantor's proof that
 a line and a square have exactly the same number of points
 (\olref[his][set][cantorplane]{thm:cantorplane}) prompted Peano to
 ask whether there might be a space-filling \emph{curve}. He obtained a
@@ -80,30 +80,70 @@ Now to $h_3$. Just as $h_2$ was made from four connected, scaled-down copies of 
 	\end{scope}
 	\end{tikzpicture}
 \end{center}
-And now we see the general pattern for defining $h_{n+1}$ from $h_n$.
-At last we define the curve $h$ \emph{itself} by considering the
-point-by-point limit of these successive functions $h_1$, $h_2$,
-\dots\@ That is, for each $x \in \unitline$:
-\begin{align*}
-	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
-\end{align*} 
+We make the parameterization precise. Number the $4^n$ closed
+grid cells in the order visited by the picture as
+$C_{n,0},\ldots,C_{n,4^n-1}$. This order can be defined recursively:
+start with the unit square at level $0$, and at each level concatenate
+the previous ordered list's four images, in order, under
+\[
+ S_0(u,v)=(v/2,u/2),\quad
+ S_1(u,v)=(u/2,(v+1)/2),\quad
+ S_2(u,v)=((u+1)/2,(v+1)/2),\quad
+ S_3(u,v)=(1-v/2,(1-u)/2).
+\]
+Thus each cell's four children occur consecutively, and consecutive
+cells share an edge.
+
+Assign $C_{n,j}$ the closed parameter interval
+$I_{n,j}=[j/4^n,(j+1)/4^n]$, and set
+$h_n((j+1/2)/4^n)$ equal to its center. At parameter $0$ use
+$(2^{-(n+1)},0)$ for odd $n$ and $(0,2^{-(n+1)})$ for even $n$;
+at $1$ use its reflection across the square's vertical midline.
+These are the outer endpoints of the two !!{colorC} segments in the picture.
+Interpolate linearly between these successive prescribed values.
+These choices define continuous polygonal maps $h_n$ with exactly
+the pictured traces.
+
+For every $m\geq n$, $h_m(I_{n,j})\subseteq C_{n,j}$.
+Indeed, the finer cell centers belonging to this interval all lie in
+$C_{n,j}$. At an endpoint shared with the next interval, the linear
+connector between consecutive finer centers meets their common edge
+at its midpoint, which lies on the boundary of $C_{n,j}$. At $0$
+and $1$ the !!{colorC} endpoints lie in the first and last cells.
+Convexity of the closed cells then gives the claimed containment.
+This also handles parameters on cell boundaries.
+
+Consequently, for all $x\in\unitline$ and $m\geq n$,
+\[
+ \|h_m(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}.
+\]
+The sequence is uniformly Cauchy, so completeness of $\Real^2$
+gives a limit $h(x)=\lim_n h_n(x)$, with
+$\sup_x\|h(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}$.
+Thus the limit exists and convergence is uniform.
+
 We now show that this curve fills space. When we draw the curve $h_n$,
 we impose a $2^n \times 2^n$ grid onto $\unitsquare$. By Pythagoras's
 Theorem, the diagonal of each grid-location is of length:
 \[
 \sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
 \]
-and evidently $h_n$ passes through every grid-location. So each point
-in $\unitsquare$ is \emph{at most} $2^{(\frac{1}{2}-n)}$ distance away
-from some point on $h_n$. Now, $h$ is defined as the limit of the
-functions $h_1$, $h_2$, $h_3$, \dots\@ So the maximum distance of any
-point from $h$ is given by:
+and $h_n$ passes through the center of every grid-location.
+For a target $p\in\unitsquare$, choose a cell containing it and let
+$x_n$ be that cell's center parameter. Then
+$\|h_n(x_n)-p\|\leq\sqrt{2}\,2^{-n}$.
+The continuity argument below shows that $h$ is continuous.
+By compactness of $\unitline$, some subsequence $x_{n_k}$ tends to
+$x\in\unitline$. Therefore
 \[
-\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \|h(x)-p\|\leq
+ \|h(x)-h(x_{n_k})\|+
+ \|h(x_{n_k})-h_{n_k}(x_{n_k})\|+
+ \|h_{n_k}(x_{n_k})-p\|\longrightarrow0.
 \]
-That is: every point in $\unitsquare$ is $0$ distance from~$h$. In
-other words, every point of $\unitsquare$ lies \emph{on} the curve. So $h$
-fills space!{}
+The first term tends to zero by continuity and the other two by the
+uniform and grid bounds. Hence $h(x)=p$, so every point of the
+square has a preimage: $h$ fills space.
 
 It remains to show that $h$ is, indeed, a \emph{curve}. To show this,
 we must define the notion. The modern definition builds on one given
@@ -114,37 +154,30 @@ space-filling curve was provided):
 A curve is a continuous map from $\unitline$ to $\Real^2$. 
 \end{defn}
 
-This is fairly intuitive: a curve is, intuitively, a ``smooth'' map
-which takes a canonical line onto the plane $\Real^2$. Our function,
+This is fairly intuitive: a curve is a continuous map from the
+unit interval into the plane $\Real^2$. Our function,
 $h$, is indeed a map from $\unitline$ to $\Real^2$. So, we just need
 to show that $h$ is continuous. We defined continuity in
 \olref[limits]{sec} using $\epsilon$/$\delta$ notation. In the
-vernacular, we want to establish the following: \emph{If you specify a
-point $p$ in $\unitsquare$, together with any desired level of
-precision $\epsilon$, we can find an open section of $\unitline$ such
-that, given any $x$ in that open section, $h(x)$ is within $\epsilon$
-of $p$.}
+vernacular, fix any $x_0\in\unitline$ and put $p=h(x_0)$.
+For every $\epsilon>0$, we must find $\delta>0$ such that every
+$x\in\unitline$ with $|x-x_0|<\delta$ satisfies
+$\|h(x)-p\|<\epsilon$.
 
-So: assume that you have specified $p$ and $\epsilon$. This is, in
-effect, to draw a circle with centre $p$ and radius $\epsilon$ on
-$\unitsquare$. (The circle might spill off the edge of $\unitsquare$,
-but that doesn't matter.) Now, recall that, when describing the
-function $h_n$, we drew a $2^n \times 2^n$ grid upon $\unitsquare$. It
-is obvious that, no matter how small $\epsilon$ is, there is some $n$
-such that some individual grid-location of the $2^n \times 2^n$ grid
-on $\unitsquare$ lies wholly within the circle with centre $p$ and
-radius $\epsilon$. 
-
-So, take that $n$, and let $I$ be the largest open part of $\unitline$
-which $h_n$ maps wholly into the relevant grid location. (It is clear
-that $(a,b)$ exists, since we already noted that $h_n$ passes through
-every grid-location in the $2^n\times 2^n$ grid.) It now suffices to
-show to show that, whenever $x \in I$ the point $h(x)$ lies in that
-same grid-location. And to do \emph{this}, it suffices to show that
-$h_m(x)$ lies in that same grid location, for any $m > n$. But this is
-obvious. If we consider what happens with $h_m$ for $m > n$, we see
-that exactly the ``same part'' of the unit interval is mapped
-into the same grid-location; we just map it into that region in an
-increasingly stretched-out, wiggly fashion. 
+Choose $n$ so large that $\sqrt{2}\,2^{-n}<\epsilon/3$.
+Since the polygonal map $h_n$ is continuous, choose $\delta>0$
+so that $|x-x_0|<\delta$ implies
+$\|h_n(x)-h_n(x_0)\|<\epsilon/3$.
+The uniform bound now gives
+\[
+ \|h(x)-h(x_0)\|
+ \leq\|h(x)-h_n(x)\|+\|h_n(x)-h_n(x_0)\|
+       +\|h_n(x_0)-h(x_0)\|<\epsilon.
+\]
+The neighborhood is relative to $\unitline$, so the same proof
+covers $x_0=0$ and $x_0=1$. Geometrically, the two uniform errors
+come from the small grid cells, and continuity of one polygonal
+approximation controls the middle error. Thus $h$ is a continuous
+curve.
 
 \end{document}
