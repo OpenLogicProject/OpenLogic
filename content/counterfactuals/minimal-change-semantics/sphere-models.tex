@@ -1,4 +1,4 @@
-% Part: conditional-logics
+% Part: counterfactuals
 % Chapter: minimal-change-semantics
 % Section: sphere-models
 
@@ -33,10 +33,10 @@ the subset relation.
 \end{defn}
 
 The intuition behind $O_w$ is that the worlds ``around'' $w$ are
-stratified according to how far away they are from~$w$. The innermost
+stratified according to how far away they are from~$w$. The innermost nonempty
 sphere is just $w$ by itself, i.e., the set~$\{w\}$: $w$ is closer
 to~$w$ than the worlds in any other sphere. If $S \subsetneq S'$, then
-the worlds in $S' \setminus S$ are further way from $w$ than the
+the worlds in $S' \setminus S$ are further away from $w$ than the
 worlds in~$S$: $S' \setminus S$ is the ``layer'' between the $S$ and
 the worlds outside of~$S'$. In particular, we have to think of the
 spheres as containing all the worlds within their outer surface; they
@@ -75,7 +75,7 @@ is~$S_3$.
 
 To define satisfaction of a formula~$!A$ at world~$w$ in a sphere
 model~$\mModel M$, $\mSat{M}{!A}[w]$, we expand the definition for
-modal !!{formula}s to include a clause for $!B \cif !C$:
+propositional !!{formula}s to include a clause for $!B \cif !C$:
 
 \begin{defn}
   $\mSat{M}{!B \cif !C}[w]$ iff either
@@ -99,14 +99,15 @@ sphere. Note that we didn't require in the definition that $S$ is the
 \emph{innermost} $!B$-admitting sphere, contrary to what one might
 expect from the intuitive explanation. But if the condition
 in~\olref{sphere-nonvac} is satisfied for some sphere~$S$, then it is
-also satisfied for all spheres~$S$ contains, and hence in particular
-for the innermost sphere.
+also satisfied for every $!B$-admitting sphere contained in~$S$, and
+hence for the innermost $!B$-admitting sphere, if one exists.
 
 Note also that the definition of sphere models does not require that
 there \emph{is} an innermost $!B$-admitting sphere: we may have an
 infinite sequence $S_1 \supsetneq S_2 \supsetneq \dots \supsetneq
-\{w\}$ of $!B$-admitting spheres, and hence no innermost
-$!B$-admitting spheres. In that case, $\mSat{M}{!B \cif !C}[w]$ iff
+\{w\}$ of $!B$-admitting spheres with intersection $\{w\}$, where
+$!B$ is false at~$w$. Then there is no innermost $!B$-admitting
+sphere. In that case, $\mSat{M}{!B \cif !C}[w]$ iff
 $!B \lif !C$ holds throughout the spheres $S_i$, $S_{i+1}$, \dots, for
 some~$i$.
 
