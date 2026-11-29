@@ -11,8 +11,7 @@
 
 Now we can show that definition by primitive recursion can be
 ``simulated'' by regular minimization using the beta function. Suppose
-we have $f(\vec x)$ and $g(\vec x, y, z)$. Then the function~$h(x,\vec
-z)$ defined from $f$ and~$g$ by primitive recursion is
+we have $f(\vec x)$ and $g(\vec x, y, z)$. Then the function~$h(\vec x,y)$ defined from $f$ and~$g$ by primitive recursion is
 \begin{align*}
 h(\vec x, 0) & =  f(\vec x) \\
 h(\vec x, y+1) & =  g(\vec x, y, h(\vec x, y)).
@@ -38,11 +37,11 @@ the least number~$d$ such that $d$ codes a sequence which satisfies
 \item for each $i < y$, $(d)_{i+1} = g(\vec x, i, (d)_i)$,
 \end{enumerate}
 where now $(d)_i$ is short for $\beta(d,i)$. In other words, $\hat h$
-returns the sequence $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec
+returns a code for the sequence $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec
 x, y)}$. We can write $\hat h$ as
 \[
 \hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
-  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i)})}.
+  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i))})}.
 \]
 Note: no primitive recursion is needed here, just minimization. The
 function we minimize is regular because of the beta function lemma
@@ -52,7 +51,7 @@ But now we have
 \[
 h(\vec x, y) = \beta(\hat h(\vec x, y), y),
 \]
-so $h$ can be defined from the basic functions using just composition
+so $h$ can be defined from $f$, $g$, and the basic functions using just composition
 and regular minimization.
 \end{proof}
 

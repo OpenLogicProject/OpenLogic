@@ -16,7 +16,7 @@ $!A_f(x_0,\dots,x_{k-1},y)$ that represents it.
 
 We will be able to represent zero, successor, plus, times, the
 characteristic function for equality, and projections. In each case,
-the appropriate representing function is entirely straightforward; for
+the appropriate representing formula is entirely straightforward; for
 example, zero is represented by the formula $y = \Obj 0$, successor is
 represented by the !!{formula} $x_0' = y$, and addition is represented
 by the !!{formula} $(x_0 + x_1) = y$. The work involves showing that
@@ -58,7 +58,7 @@ The characteristic function of~$=$,
 \Char{=}(x_0, x_1) =
 \begin{cases}
   1 & \text{if } x_0 =x_1\\
-  0 & otherwise
+  0 & \text{otherwise}
 \end{cases}
 \]
 is represented in~$\Th{Q}$ by
@@ -110,15 +110,15 @@ is induction \emph{outside} of $\Th{Q}$.
 \begin{proof}[Proof of \olref{prop:rep-id}]
 If $n = m$, then $\num{n}$ and $\num{m}$ are the same term, and
 $\Char{=}(n, m) = 1$. But $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
-\eq[\num{1}][\num{1}])$, so it proves $!A_=(\num{n}, \num{m},
+\eq[\num{1}][\num{1}])$, so it proves $!A_{\Char{=}}(\num{n}, \num{m},
 \num{1})$.  If $n \neq m$, then $\Char=(n, m) = 0$. By
 \olref{lem:q-proves-neq}, $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ and
 so also $(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$. Thus $\Th{Q}
-\Proves !A_=(\num{n}, \num{m}, \num{0})$.
+\Proves !A_{\Char{=}}(\num{n}, \num{m}, \num{0})$.
 
 For the second part, we also have two cases. If $n = m$, we have to
-show that $\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
-  \lif \eq[y][\num{1}])]$.  Arguing informally, suppose $!A_=(\num{n},
+show that $\Th{Q} \Proves \lforall[y][(!A_{\Char{=}}(\num{n}, \num{m}, y)
+  \lif \eq[y][\num{1}])]$.  Arguing informally, suppose $!A_{\Char{=}}(\num{n},
 \num{m}, y)$, i.e.,
 \[
 (\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
@@ -127,7 +127,7 @@ show that $\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
 The left disjunct implies $\eq[y][\num{1}]$ by logic; the right
 contradicts $\eq[\num{n}][\num{n}]$ which is provable by logic.
 
-Suppose, on the other hand, that $n \neq m$. Then $!A_=(\num{n},
+Suppose, on the other hand, that $n \neq m$. Then $!A_{\Char{=}}(\num{n},
 \num{m}, y)$ is
 \[
 (\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
