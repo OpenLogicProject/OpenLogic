@@ -10,7 +10,7 @@
 \olsection{Currying}
 
 A $\lambd$-abstract $\lambd[x][M]$ represents a function of one
-argument, which is quite a limitation when we want to define function
+argument, which is quite a limitation when we want to define a function
 accepting multiple arguments.  One way to do this would be by
 extending the $\lambd$-calculus to allow the formation of pairs,
 triples, etc., in which case, say, a three-place function
@@ -41,7 +41,8 @@ write $\lambd[x][\lambd[y][x]]$, which literally is a function that
 accepts an argument~$x$ and returns the function~$\lambd[y][x]$. The
 function $\lambd[y][x]$ accepts another argument~$y$, but drops it,
 and always returns~$x$.  Let's see what happens when we apply
-$\lambd[x][\lambd[y][x]]$ to two arguments:
+$\lambd[x][\lambd[y][x]]$ to two arguments, choosing $y$ not free
+in $M$ by renaming the bound variable first if necessary:
 \begin{align*}
   (\lambd[x][\lambd[y][x]])MN 
   \bredone & (\lambd[y][M])N \\
@@ -51,16 +52,17 @@ $\lambd[x][\lambd[y][x]]$ to two arguments:
 In general, to write a function with parameters $x_1$, \dots,~$x_n$
 defined by some term~$N$, we can write
 $\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$. If we apply $n$ arguments
-to it we get:
+to it, first choose the $x_i$ pairwise distinct and not free in any
+$M_j$, renaming bound variables as necessary. Then we get:
 \begin{multline*}
-  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n \bredone\\
+  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n\\
   \begin{aligned}
   \bredone {} & (\Subst{(\lambd[x_2][\ldots\lambd[x_n][N]])}{M_1}{x_1}) M_2
   \dots M_n\\
    \eqs {} & (\lambd[x_2][\ldots\lambd[x_n][\Subst{N}{M_1}{x_1}]]) M_2
             \dots M_n \\
   \vdots & \\
-  \bredone {} &\Subst{\Subst{P}{M_1}{x_1}\ldots}{M_n}{x_n}
+  \bredone {} &\Subst{\Subst{N}{M_1}{x_1}\ldots}{M_n}{x_n}
   \end{aligned}
 \end{multline*}
 The last line literally means substituting $M_i$ for $x_i$ in the body

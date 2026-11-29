@@ -18,6 +18,10 @@ Then $g$ is !!{lambda definable}.
 \end{lem}
 
 \begin{proof}
+First assume that $f$ is total; the arbitrary partial case is proved
+at the end. Choose its representative closed, replacing any free
+variables by closed terms; since every numeric input reduces to a
+closed numeral, this preserves all required values.
 The idea is roughly as follows. Given $x$, we will use the fixed-point
 lambda term $Y$ to define a function $h_x(n)$ which searches for a~$y$
 starting at~$n$; then $g(x)$ is just $h_x(0)$. The function~$h_x$ can
@@ -30,18 +34,19 @@ h_x(n+1) & \text{otherwise.}
 \end{cases}
 \]
 
-Here are the details. Since $f$ is primitive recursive, it is
+Here are the details. By hypothesis, $f$ is
 !!{lambda defined} by some term $F$. Remember that we also have a lambda
 term~$D$, such that $D(M, N, \bar{0}) \red M$ and $D(M, N, \bar{1})
 \red N$. Fixing $x$ for the moment, to !!{lambda define} $h_x$ we want to
 find a term~$H$ (depending on~$x$) satisfying
 \[
-H(\num{n}) \equiv D(\num{n}, H(S(\num{n})), F(x, \num{n})).
+H(\num{n}) \equiv D(\num{n}, H(\fn{Succ}(\num{n})), F(x, \num{n})).
 \]
-We can do this using the fixed-point term~$Y$. First, let $U$ be the
+Use Turing's fixed-point term~$Y$ from \olref[fix]{sec}, so that
+$YU\red U(YU)$. First, let $U$ be the
 term
 \[
-\lambd[h][\lambd[z][D(z,(h(Sz)),F(x,z))]],
+\lambd[h][\lambd[z][D(z,(h(\fn{Succ}(z))),F(x,z))]],
 \]
 and then let $H$ be the term~$YU$. Notice that the only free variable
 in~$H$ is~$x$. Let us show that $H$ satisfies the equation above.
@@ -53,17 +58,49 @@ H = YU \equiv U(YU) = U(H).
 In particular, for each natural number~$n$, we have
 \begin{align*}
 H(\num{n}) & \equiv U(H, \num{n}) \\
-& \red D(\num{n}, H(S(\num{n})), F(x, \num{n})),
+& \red D(\num{n}, H(\fn{Succ}(\num{n})), F(x, \num{n})),
 \end{align*}
 as required. Notice that if you substitute a numeral $\num{m}$ for~$x$
 in the last line, the expression reduces to $\num{n}$ if $F(\num{m},
-\num{n})$ reduces to $\num{0}$, and it reduces to $H(S(\num{n}))$ if
+\num{n})$ reduces to $\num{0}$, and it reduces to $H(\fn{Succ}(\num{n}))$ if
 $F(\num{m}, \num{n})$ reduces to any other numeral.
 
-To finish off the proof, let $G$ be $\lambd[x][H(\num 0)]$. Then $G$
-!!{lambda define}s~$g$; in other words, for every~$m$, $G(\num m)$
-reduces to~$\overline {g(m)}$, if $g(m)$ is defined, and has no normal
-form otherwise.
+To finish the total-input case, let $G$ be $\lambd[x][H(\num 0)]$.
+If the search first succeeds at $n$, finitely many unfoldings give
+$G(\num m)\red\num n$. If no candidate succeeds, leftmost-outermost
+reduction continually evaluates the next test and returns to the
+recursive call in head position. It never reaches a normal form.
+Here we use the normalization theorem: leftmost-outermost reduction
+reaches a $\beta$-normal form whenever one exists.\footnote{For a
+proof, see Andrew D. Ker, \emph{Lambda Calculus and Types} (2009),
+Theorem 3.2.3, pp.~35--36.} Thus an unsuccessful search has no normal
+form. Merely exhibiting some infinite reduction sequence would not
+suffice.
+
+We can now complete \olref[lrp]{thm:computable-lambda}, without using
+closure under arbitrary partial composition. Let the total
+primitive recursive $r$ and $u$ be as in its proof outline, and let
+closed terms $R$ and $U_0$ represent them. With fresh variables, put
+\[
+ Q=\lambd[h][\lambd[n][\lambd[\vec x][
+ D(U_0(n),h(\fn{Succ}(n),\vec x),R(\vec x,n))]]],
+ \qquad L=YQ.
+\]
+Then $\lambd[\vec x][L(\num 0,\vec x)]$ represents $f$. If the least
+successful test is $n$, the search selects $U_0(\num n)$, which
+reduces to the numeral for $u(n)$. If no test succeeds, the same
+leftmost-outermost argument gives no normal form. The decoder is
+inside the successful branch, so it cannot erase a failed search.
+
+Finally, for arbitrary partial lambda-definable component functions,
+\olref[cmp]{thm:lambda-computable} makes them partial computable.
+Strict composition computes every inner value before applying the
+outer function; strict primitive recursion computes the base and
+all earlier values; strict minimization tests candidates in order
+and is undefined if a required test is undefined. These are partial
+computable procedures, so the theorem just completed supplies
+lambda representatives. This proves the general partial versions
+of all three closure lemmas.
 \end{proof}
 
 \end{document}

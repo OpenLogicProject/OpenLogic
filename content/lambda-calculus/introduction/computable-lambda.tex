@@ -15,16 +15,21 @@ Every computable partial function is !!{lambda definable}.
 \end{thm}
 
 \begin{proof}
-We need to show that every partial computable function~$f$ is
-!!{lambda defined} by a lambda term~$F$. By Kleene's normal form
-theorem, it suffices to show that every primitive recursive function
-is !!{lambda defined} by a lambda term, and then that the functions
-!!{lambda definable} are closed under suitable compositions and
-unbounded search. To show that every primitive recursive function is
-!!{lambda defined} by a lambda term, it suffices to show that the
-initial functions are !!{lambda definable}, and that the partial
-functions that are !!{lambda definable} are closed under
-composition, primitive recursion, and unbounded search.
+By Kleene's normal form theorem, for every partial computable
+function~$f$ there are primitive recursive functions $r$ and $u$ such
+that $f(\vec x)\simeq u(\umin{t}{r(\vec x,t)})$. First we represent
+the initial functions and prove closure under composition and
+primitive recursion for \emph{total} functions. This supplies terms
+for $r$ and $u$. We then implement a search that returns the decoded
+value $u(t)$ only in its successful branch; the construction at the
+end of \olref[min]{sec} also proves that an unsuccessful search has
+no normal form. This proves the theorem without assuming that
+ordinary lambda application preserves undefinedness.
+
+After this construction, the general partial closure results follow
+from the computability of lambda-definable functions
+(\olref[cmp]{thm:lambda-computable}) and the corresponding strict
+closure operations on partial computable functions.
 \end{proof}
 
 We will use a more conventional notation to make the rest of the proof
