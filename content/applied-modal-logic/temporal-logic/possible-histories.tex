@@ -1,4 +1,4 @@
-% Part: applied-modal-logics
+% Part: applied-modal-logic
 % Chapter: temporal-logic
 % Section: possible-histories
 
@@ -41,13 +41,16 @@ knowledge over time.
   When $t \in V(p)$ we say $p$~is \emph{true at}~$t$.
 \end{defn}
 
+For the following semantics, assume that no history in~$C$ contains
+the same state more than once.
+
 The one relevant change is that when we evaluate the truth of
 !!a{formula} at a point in time~$t$ in a model~$\mModel M$, we do so
 relative to a history~$\sigma$, in which $t$ appears as a state. We do
-not need to change any of the semantics for !!{propositional
-variable}s or for truth-functional connectives, though. All of those
-are exactly as they were in \olref[sem]{defn:tmodels}, since none of
-those will make reference to~$\sigma$. However, we now redefine our
+not need to change the semantics for !!{propositional variable}s,
+which remains independent of~$\sigma$. The truth-functional clauses
+of \olref[sem]{defn:tmodels} keep the same truth functions, with each
+subformula evaluated at the same pair~$t, \sigma$. However, we now redefine our
 future operator~$\Ftemp$ and add our~$\Diamond$ operator with respect
 to these histories. 
 
@@ -66,8 +69,8 @@ to these histories.
 
 Other temporal and modal operators can be defined similarly. However,
 we can now represent claims that combine tense and modality. For
-example, we might symbolize ``$p$~will not occur, but it might have
-occurred'' using the formula $\lnot \Ftemp p \land \Diamond \Ftemp p$.
+example, we might symbolize ``$p$~will not occur on this history, but could occur
+on another possible history'' using the formula $\lnot \Ftemp p \land \Diamond \Ftemp p$.
 This would hold at a point and a history at which $p$ does not become
 true at a successor state, but there is an alternative history at
 which $p$ will become true. 
