@@ -12,25 +12,30 @@
 
 \olsection{Rules and \usetoken{P}{derivation}}
 
+In this chapter, $\ltrue$ abbreviates $(\lfalse \lif \lfalse)$ and
+$(!A \liff !B)$ abbreviates $((!A \lif !B) \land (!B \lif !A))$.
+Expand these abbreviations recursively before applying the rules.
+
 \begin{explain}
 Natural deduction systems are meant to closely parallel the informal
 reasoning used in mathematical proof (hence it is somewhat
 ``natural''). Natural deduction proofs begin with assumptions.
 Inference rules are then applied. Assumptions are ``!!{discharged}''
-by the \Intro{\lnot}, \Intro{\lif}, \iftag{FOL}{\Elim{\lor} and
+by the \Intro{\lnot}, \Intro{\lif}, \FalseCl, \iftag{FOL}{\Elim{\lor} and
   \Elim{\lexists}}{ and \Elim{\lor}} inference rules, and the label of
 the !!{discharged} assumption is placed beside the inference for
 clarity.
 \end{explain}
 
 \begin{defn}[Assumption]
-An \emph{assumption} is any !!{sentence}
-in the topmost position of any branch.
+An \emph{assumption} is a !!{sentence} in the topmost position of a
+branch that is not justified by an inference with no premises.
 \end{defn}
 
 !!^{derivation}s in natural deduction are certain trees of
-!!{sentence}s, where the topmost !!{sentence}s are assumptions, and if
-!!a{sentence} stands below one, two, or three other sequents, it must
+!!{sentence}s, where each topmost !!{sentence} is an assumption or
+the conclusion of an inference with no premises, and if
+!!a{sentence} stands below one, two, or three other !!{sentence}s, it must
 follow correctly by a rule of inference. The !!{sentence}s at the top
 of the inference are called the \emph{premises} and the !!{sentence}
 below the \emph{conclusion} of the inference.  The rules come in
@@ -42,10 +47,10 @@ indicate which assumption is !!{discharged} by which inference, we
 also assign labels to both the assumption and the inference.  This is
 indicated by writing the assumption as ``$\Discharge{!A}{n}$.''
 
-% Only include this sentence is on of \land, lor, lif or lnot is defined.
+% Only include this sentence if one of \land, lor, lif or lnot is defined.
 
-\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
-	{It is customary to consider rules for all the !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$, and $\lfalse$, even if some of those are defined.}
+\iftag{defNot,defAnd,defOr,defIf}%
+  {It is customary to consider rules for all the !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$, and $\lfalse$, even if some of those are defined.}{}
 
 
 

@@ -36,8 +36,9 @@ Since there is no obvious rule to apply to $\lnot \lforall[x][!A(x)]$,
 we will proceed by setting up the !!{derivation} so we can use the
 \Elim{\lexists} rule. Here we must pay attention to the eigenvariable
 condition, and choose a constant that does not appear in
-$\lexists[x][!A(x)]$ or any assumptions that it depends on.
-(Since no !!{constant}s appear, however, any choice will do fine.)
+$\lexists[x][\lnot !A(x)]$, the conclusion, or any other
+!!{undischarged} assumptions. Choose it fresh for the actual matrix
+$!A(x)$, which may contain !!{constant}s.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -89,7 +90,8 @@ It is important, especially when dealing with quantifiers, to double
 check at this point that the eigenvariable condition has not been
 violated. Since the only rule we applied that is subject to the
 eigenvariable condition was \Elim{\exists}, and the eigenvariable~$a$
-does not occur in any assumptions it depends on, this is a
+does not occur in the existential premise, the conclusion, or any
+assumptions left !!{undischarged} by this inference, this is a
 correct !!{derivation}.
 \end{ex}
 
@@ -112,8 +114,10 @@ bottom.
 We have two premises to work with. To use the first, i.e., try to find
 !!a{derivation} of $\lexists[x][!C(x, b)]$ from $\lexists[x][(!A(x)
   \land !B(x))]$ we would use the \Elim{\lexists} rule. Since it has
-an eigenvariable condition, we will apply that rule first. We get the
-following:
+an eigenvariable condition, we will apply that rule first. Choose a
+constant $a$ distinct from $b$ and absent from both original
+assumptions and from the conclusion $\lexists[x][!C(x,b)]$.
+We get the following:
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
