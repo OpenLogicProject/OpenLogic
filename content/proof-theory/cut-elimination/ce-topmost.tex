@@ -67,7 +67,10 @@ ends in a single~\CutCS{} which either has cut rank $= \cutrank{\pi}$
 and a cut !!{height} $< \cheight{\pi}$, or has cut rank~$<
 \cutrank{\pi}$. The case where $\cheight{\pi} = 0$ (both premises are
 axioms) are covered by cases~A and~B. The cases where $\cheight{\pi} >
-0$ are covered by cases C--D.
+0$ are covered by cases C--E.
+
+The first versions of cases A and B assume that the axioms are atomic
+identity axioms; the alternative versions below also cover falsity axioms.
 
 \paragraph{Case A:}
 Some $!B$ occurs in both $\Gamma$ and~$\Delta$. 
@@ -104,7 +107,7 @@ $\Gamma = \Gamma', !A$, or (if the right premise is an axiom) $!A \in
 \Delta$ and $\Delta = \Delta', !A$. In the first case, $\pi_2$ is
 !!a{proof} of $!A, !A, \Gamma' \Sequent \Delta$ and by admissibility
 of \LeftR{\Contraction} (\olref[seq][inv]{prop:G3c-cont-adm}) there is
-!!a{proof} of $\Gamma \Sequent \Delta$. In the second case, $\pi_2$ is
+!!a{proof} of $\Gamma \Sequent \Delta$. In the second case, $\pi_1$ is
 !!a{proof} of $\Gamma \Sequent \Delta', !A, !A$ and by admissibility
 of \RightR{\Contraction} we get !!a{proof} of $\Gamma \Sequent
 \Delta$.
@@ -164,7 +167,7 @@ where $R$ follows~\CutCS{}:
 \RightLabel{\CutCS}
 \BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
 \RightLabel{$R$}
-\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
 \DisplayProof
 \]
 We use !!{height}-preserving weakening to obtain $\pi_1'$ and $\pi_3'$
@@ -257,7 +260,7 @@ Now suppose $\pi$ ends in:
 \UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \RightSubproofLabel{$\pi_2$}
 \RightLabel{\CutCS}
-\BinaryInf$\Gamma' \fCenter \Delta$
+\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \DisplayProof
 \]
 We again apply the inductive hypothesis to
@@ -320,7 +323,7 @@ and
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
-\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
 \AxiomC{}
 \RightLabel{$\pi_4'$}
 \Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
@@ -349,7 +352,7 @@ rule~$\RightR{\land}$:
 \RightLabel{$\pi_6$}
 \Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
 \RightLabel{\RightR{\land}}
-\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
 \DisplayProof
 \]
 To get !!a{proof} of $\Gamma \Sequent \Delta$, i.e., $\Gamma \fCenter
@@ -362,7 +365,8 @@ end in inferences in which $!A$ is principal. There are six cases,
 one for each possible !!{main operator} of~$!A$.
 
 In each case, we turn a \CutCS{} with cut !!{formula}~$!A$ into one or more
-cuts on sub-!!{formula}s of~$!A$, namely on the active !!{formula}s of
+cuts on proper sub-!!{formula}s of~$!A$ or substitution instances of
+its quantified matrix, all of smaller depth, namely on the active !!{formula}s of
 the inferences of which~$!A$ is the principal !!{formula}. These cases
 are therefore often referred to as ``reduction'' or ``conversion'' of
 the cut inference.
@@ -481,8 +485,8 @@ The !!{proof} ending in \CutCS,
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -545,8 +549,10 @@ inference. So $c$~does not occur in~$!B(x)$, $\Gamma$, or~$\Delta$. We
 assume the !!{proof}~$\pi$ is regular, so $c$~is the eigenvariable of
 only the following~$\RightR{\lforall}$ inference and only occurs above
 it, i.e., only occurs in~$\pi_1'$ and is not an eigenvariable of an
-inference in~$\pi_1'$. Since $c$ does not occur in~$\pi_2$, it cannot
-occur in~$t$. By \olref[seq][qua]{lem:subst-regular}, the
+inference in~$\pi_1'$. If $x$ is not free in~$!B(x)$, choose $t$ to be a fresh constant;
+this does not change~$!B(t)$. Rename any eigenvariables of~$\pi_1'$
+that occur in~$t$ to fresh constants, without changing the end-sequent
+or height. By \olref[seq][qua]{lem:subst-regular}, the
 !!{proof}~$\Subst{\pi_1'}{t}{c}$ is !!a{proof} of $\Gamma \Sequent \Delta,
 !B(t)$. We now apply the inductive hypothesis to the !!{proof}
 \[
@@ -574,7 +580,7 @@ state what you have to prove, i.e., what form $\pi$ has in this case.)
 \end{prob}
 
 \begin{prob}
-Verify the sub-case of case~D in the proof of \olref{lem:cut-adm-G3c}
+Verify the sub-case of case~C in the proof of \olref{lem:cut-adm-G3c}
 where $!A$ is not principal in the last inference of~$\pi_1$, which
 ends in~$\LeftR{\lforall}$.
 \end{prob}
@@ -604,19 +610,20 @@ the cut !!{height} of the original proof. E.g., in the case where $!A
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
 \RightLabel{\CutCS}
-\BinaryInf$!B, \Gamma \fCenter \Delta$
+\BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
 The top \CutCS{} between $\pi_1'$ and $\pi_2''$ has both lower cut
 rank and lower cut !!{height} than~$\pi$. But the
-!!{proof}~$\pi_1''$---the result of applying the inductive
-hypothesis---no longer has lower cut !!{height} than~$\pi$. Since the
+!!{proof} obtained by eliminating the upper cut may have greater
+!!{height}, so the lower cut using it need not have lower cut
+!!{height} than~$\pi$. Since the
 cut !!{formula} of the lower \CutCS{} is $!B$, its cut \emph{rank},
 however, is lower than the cut rank of~$\pi$.
 

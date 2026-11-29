@@ -19,7 +19,7 @@ $S$ in~$\pi'$ are propositional and all inferences below~$S$ are
 quantifier inferences. (!!^a{formula}~$!A$ is \emph{prenex} (or in
 \emph{prenex form}) if it is of the form
 \[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\] where each
-$\mathsf{Q}_i$ is either $\lforall$ or~$\lexists$.) An important
+$\mathsf{Q}_i$ is either $\lforall$ or~$\lexists$, and $!B$ is quantifier-free.) An important
 consequence of the midsequent theorem is Herbrand's theorem. Its
 general case is a little hard to describe, but very generally it takes
 the form: for every !!{provable} !!{sentence}~$!A$ of first-order
@@ -45,10 +45,13 @@ disjunction exists for every !!{provable}
 !!{formula}~$\lexists[x][!B(x)]$. The converse, i.e., that if
 $\lexists[x][!B(x)]$ has a Herbrand disjunction, then it is provable,
 is easy. In fact, the Herbrand disjunction entails $\lexists[x][!B(x)]$.
-E.g., here is !!a{proof} in~$\Log{G3c}$ for the case where $n=2$:
+E.g., here is !!a{proof} in~$\Log{G3c}$ for the case where $n=2$,
+using \olref[seq][ex]{prop:G3c-axioms} for the two top sub-!!{proof}s:
 \[
-\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
-\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\RightR{\lexists}}
@@ -72,8 +75,8 @@ inferences in a cut-free !!{proof}~$\pi$ are at the end:
 \DisplayProof
 \]
 If these are all the $\RightR{\lexists}$ inferences in~$\pi$ with
-$\lexists[x][!B(x)]$ active, then there are no other quantifier
-inferences in~$\pi_1'$. That's because $!B(x)$ contains no other
+$\lexists[x][!B(x)]$ principal, then there are no other quantifier
+inferences in~$\pi_1$. That's because $!B(x)$ contains no other
 quantifiers, and the end-sequent doesn't contain any !!{formula}s on
 the left. In other words, $ \fCenter \lexists[x][!B(x)], !B(t_1),
 \dots, !B(t_n)$ is the mid-sequent of~$\pi$. Moreover, since there are
@@ -103,9 +106,10 @@ Hence, the need for the midsequent theorem.
   number of propositional inferences below it, and the order~$o(\pi)$
   of $\pi$ as the sum of the orders of all its quantifier inferences.
   If $o(\pi) = 0$, then no quantifier inference has a propositional
-  inference below it, and we are done: Since all quantifier inferences
-  have one premise, there is a single topmost quantifier inference.
-  Its premise is the midsequent.
+  inference below it, and we are done. If there is no quantifier
+  inference, the end-sequent is a midsequent. Otherwise, since all
+  quantifier inferences have one premise, there is a single topmost
+  quantifier inference, whose premise is the midsequent.
 
   If $o(\pi) > 0$, pick a bottom-most quantifier inference with order
   $>0$. Since it has order $>0$, there must be a propositional
@@ -149,7 +153,7 @@ not occur outside~$\pi_3$; in particular, it does not occur in $!B
 \RightLabel{$\pi_2'$}
 \Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
 \AxiomC{}
-\RightLabel{$\pi_3$}
+\RightLabel{$\pi_3'$}
 \Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
 \RightLabel{\LeftR{\lif}}
 \BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
@@ -158,7 +162,8 @@ not occur outside~$\pi_3$; in particular, it does not occur in $!B
 \DisplayProof
 \]
 where $\pi_2'$ is obtained from~$\pi_2$ by weakening with~$!A(c)$ on
-the right. (This does not add any inferences, in particular, no
+the right, and $\pi_3'$ is obtained from~$\pi_3$ by weakening with
+$\lforall[x][!A(x)]$ on the right. (This does not add any inferences, in particular, no
 quantifier inferences which might affect the order. It also does not
 violate any eigenvariable conditions in~$\pi_2$, since no constants
 in~$!A(c)$ are used as eigenvariables in~$\pi_2$.) The eigenvariable
@@ -169,11 +174,11 @@ We invoke the admissibility of contraction to
 obtain !!a{proof}~$\pi_1''$ of $!B \lif !C, \Gamma' \fCenter \Delta',
 \lforall[x][!A(x)]$. The proof of the admissibility of
 $\RightR{\Contraction}$ for $\lforall[x][!A(x)]$ and the proof of
-invertibility of $\RightR{\lforall}$ used in that proof did not change
+invertibility of $\RightR{\lforall}$ used in that proof did not increase
 the order of any inference: it, at most, deleted inferences. Thus,
 there are no more quantifier inferences in~$\pi_1''$ than in~$\pi_1$,
-and each quantifier inference in~$\pi_1''$  has the same number of
-proposional inferences below it as its corresponding inference
+and each quantifier inference in~$\pi_1''$ has no more
+proposional inferences below it than its corresponding inference
 in~$\pi_1$---with the exception of the last \RightR{\lforall}: it had
 a \LeftR{\lif} below it in~$\pi$, which we have moved above it
 in~$\pi_1''$. Replace $\pi_1$ in $\pi$ by $\pi_1''$. The resulting
@@ -191,7 +196,7 @@ relevant sub-!!{proof} is $\pi_1$:
 \RightLabel{$\pi_2$}
 \Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
 \RightLabel{\RightR{\lexists}}
-\UnaryInf$!\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
 \AxiomC{}
 \RightLabel{$\pi_3$}
 \Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$

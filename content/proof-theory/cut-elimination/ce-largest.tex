@@ -26,9 +26,8 @@ rule~$R$ other than \RightR{\lexists} or \LeftR{\lforall} using !!a{proof}~$\pi$
 with !!{proof}~$\pi'$ (or !!{proof}s~$\pi'$, $\pi''$ depending on
 whether the rule has one or two premises). Moreover,
 (a)~$\pheight{\pi'}\le\pheight{\pi}$ (and
-$\pheight{\pi''}\le\pheight{\pi}$) and (b)~the number of \CutCS{}
-inferences as well as their ranks is the same in~$\pi'$ (and $\pi''$)
-as in~$\pi$.
+$\pheight{\pi''}\le\pheight{\pi}$) and (b)~for each rank, the number of \CutCS{}
+inferences in~$\pi'$ (and in~$\pi''$) is no greater than in~$\pi$.
 \end{lem}
 
 \begin{proof}
@@ -40,8 +39,8 @@ trivially satisfied. If the last rule of~$\pi$ was~$R$, its immediate
 sub-!!{proof}s are the !!{proof}s~$\pi_i$ we want, and (a) and~(b) are
 both satisfied. In all other cases, we applied the inductive
 hypothesis to the immediate sub-!!{proof}s of~$\pi$, i.e., those
-leading to the premise(s) of the last inference~$R$, and then applied
-that same rule $R$ to the results. The conditions (a) and~(b) hold for
+leading to the premise(s) of the last inference~$S$, and then applied
+that same rule $S$ to the results. The conditions (a) and~(b) hold for
 the immediate sub-!!{proof}s of the new proof, and so (a) and~(b) hold
 for the entire proof. It remains to verify the case where the last
 inference is~\CutCS. We do this again for one example only: suppose
@@ -119,8 +118,8 @@ Suppose $!A$ is atomic. Observe that by the condition that all
 \CutCS{} inferences in~$\pi_1$ and $\pi_2$ must have rank $<
 \depth{!A} = 0$, there can be no \CutCS{} inferences in~$\pi_1$
 or~$\pi_2$. We show that $\Gamma \Sequent \Delta$ has a cut-free proof
-by induction on $\pheight{\pi_2}$. If $\pheight{\pi_2} = 0$, then $!A,
-\Gamma \Sequent \Delta$ is an axiom. If $!A$ is not principal, some
+by induction on $\pheight{\pi_2}$, uniformly for all such first-premise proofs and contexts. If $\pheight{\pi_2} = 0$, then $!A,
+\Gamma \Sequent \Delta$ is an axiom. If $!A$ is not principal, either $\lfalse$ occurs in~$\Gamma$ or some
 atomic $!C$ is !!a{element} of both~$\Gamma$ and $\Delta$, and $\Gamma
 \Sequent \Delta$ itself is an axiom. If $!A \ident \lfalse$ is principal, the axiom is an
 instance of \LeftR{\lfalse}; deleting the occurrences of~$\lfalse$ in
@@ -135,7 +134,7 @@ $\Delta = \Delta', !A$. In this case, $\pi_1$ ends in $\Gamma \Sequent
 rule~$R$. Take a premise of that rule: it has the form $!A, \Gamma',
 \Pi \Sequent \Delta', \Lambda$, where $\Pi$ and $\Lambda$ are the
 active !!{formula}s of~$R$. \olref[seq][adm]{prop:weak-G3c-adm}
-applied to~$\pi_1$ and $\pi_2$ yields !!{proof}s of $\Gamma, \Gamma',
+applied to~$\pi_1$ and the immediate sub-!!{proof} of~$\pi_2$ ending in that premise yields !!{proof}s of $\Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda, !A$ and $!A, \Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda$, to which the induction
 hypothesis applies. This gives us !!a{proof} of $\Gamma, \Gamma', \Pi
@@ -223,9 +222,15 @@ of \olref[top]{lem:cut-adm-G3c}.
   \]
   \item $!A \ident \lforall[x][!B(x)]$. The !!{proof}s $\pi_1$ and
   $\pi_2$ end in $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ and
-  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. By
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Choose $c$ fresh for both $\pi_1$ and~$\pi_2$. By
   \olref{lem:inv-G3c-cut}, there is !!a{proof}~$\pi_1'$ of $\Gamma
   \Sequent \Delta, !B(c)$.
+  Before using a copy of~$\pi_1'$ with an instance term~$t$, rename its
+  eigenvariables away from~$t$ and the contexts added by weakening.
+  The term~$t$ is closed. Uniform substitution and weakening preserve
+  \CutCS{} inferences and do not increase the depth of their cut
+  !!{formula}s, so the substitution and weakening arguments also apply
+  to these proofs with cuts of lower rank.
 
   Now consider the !!{proof}~$\pi_2$. It ends in $\lforall[x][!B(x)],
   \Gamma \Sequent \Delta$. Moving upward from the end-sequent
@@ -244,9 +249,7 @@ of \olref[top]{lem:cut-adm-G3c}.
   None of them are active in a rule other than \LeftR{\lforall} (only
   active !!{formula}s of \LeftR{\lforall} get marked). Delete all
   marked occurrences of $\lforall[x][!B(x)]$ in $\pi_2$.
-  If this is a correct !!{proof}, the marked occurrences of
-  $\lforall[x][!B(x)]$ were never active; they all came directly from
-  axioms. The !!{proof} ends in~$\Gamma \Sequent \Delta$ and we can
+  If this is a correct !!{proof}, it ends in~$\Gamma \Sequent \Delta$ and we can
   replace $\pi$ by it. We have a removed a cut of maximal rank.
 
   Otherwise, what we have is not a correct proof because we have
@@ -274,7 +277,10 @@ of \olref[top]{lem:cut-adm-G3c}.
   \DisplayProof
   \]
   and add $\Gamma$ to the left and $\Delta$ to the right of every
-  sequent below it. Repeat until all \LeftR{\lforall} ``inferences''
+  sequent below it. At each binary rule, also weaken its companion
+  premise proof by the same contexts, so that the shared contexts
+  still agree; rename eigenvariables away from added contexts first.
+  Repeat until all \LeftR{\lforall} ``inferences''
   with a marked $!B(t)$ in the premise have been replaced by a
   \CutCS{} inference on some~$!B(t)$. The end-sequent of the resulting
   !!{proof} (and it now is a correct !!{proof}) is of the form
@@ -283,8 +289,8 @@ of \olref[top]{lem:cut-adm-G3c}.
   $\Log{G3c} + \CutCS$, without introducing cuts of higher rank) to turn it into !!a{proof} of~$\Gamma
   \Sequent \Delta$ and replace $\pi$ with it. We have replaced one cut
   on $\lforall[x][!B(x)]$ with (possibly many) cuts on $!B(t)$, but
-  these are all of lower rank. Any cuts already occurring in $\pi_1$ or
-  $\pi_2$ remain present, but they are also all of lower rank.
+  these are all of lower rank. Any surviving copies of cuts already occurring in $\pi_1$ or
+  $\pi_2$ are also all of lower rank.
   \item $!A \ident \lexists[x][!B(x)]$. Dual to the previous case:
   apply \olref{lem:inv-G3c-cut} to~$\pi_2$, mark the occurrences
   of~$\lexists[x][!B(x)]$ in~$\pi_1$ from which the cut formula
@@ -295,7 +301,7 @@ of \olref[top]{lem:cut-adm-G3c}.
 
 \begin{prob}
 Verify the case where $!A \ident (!B \land !C)$ in the proof of
-\olref{lem:inv-G3c-cut}. That is, show that if there is
+\olref{lem:max-cut-red-G3c}. That is, show that if there is
 !!a{proof}~$\pi$ ending in 
 \[
 \AxiomC{}
@@ -319,7 +325,7 @@ containing only cuts of rank $<\depth{!B \land !C}$.
 % \end{prob}
 
 
-\olref[top]{lem:cut-adm-G3c} establishes that we can replace a \CutCS{}
+\olref{lem:max-cut-red-G3c} establishes that we can replace a \CutCS{}
 inference of highest rank in !!a{proof} by \CutCS{} inferences of
 lower rank. We can again use this lemma to show that we can eliminate
 any number of \CutCS{} inferences from !!a{proof} by successively
