@@ -21,21 +21,24 @@ While many !!{derivation} systems operate with arrangements of
 \]
 !!^a{tableau} consists of !!{signed formula}s arranged in a
 downward-branching tree. It begins with a number of \emph{assumptions}
-and continues with !!{signed formula}s which result from one of the
-!!{signed formula}s above it by applying one of the rules of
-inference. Each rule allows us to add one or more !!{signed formula}s
+and continues by complete applications of the inference rules to a
+branch, using the required !!{signed formula}s already on that branch
+(none for \Cut{}\iftag{FOL}{ or identity reflexivity, and two for
+identity substitution}{}). Each rule allows us to add one or more !!{signed formula}s
 to the end of a branch, or two !!{signed formula}s side by side---in
 this case a branch splits into two, with the two added !!{signed
   formula}s forming the ends of the two branches.
 
-A rule applied to a complex !!{signed formula} results in the addition
-of !!{signed formula}s which are immediate sub-!!{formula}s. They come
+A propositional connective rule adds signed versions of immediate
+sub-!!{formula}s of its principal !!{formula}.
+\iftag{FOL}{Quantifier rules add suitable substitution instances of
+their quantified matrices. }{} They come
 in pairs, one rule for each of the two signs.  For instance, the
 $\TRule{\True}{\land}$ rule applies to $\sFmla{\True}{!A \land !B}$,
 and allows the addition of both the two !!{signed formula}s
 $\sFmla{\True}{!A}$ and~$\sFmla{\True}{!B}$ to the end of any branch
 containing $\sFmla{\True}{!A \land !B}$, and the rule
-$\TRule{\False}{!A \land !B}$ allows a branch to be split by adding
+$\TRule{\False}{\land}$ allows a branch to be split by adding
 $\sFmla{\False}{!A}$ and $\sFmla{\False}{!B}$ side-by-side.
 !!^a{tableau} is closed if every one of its branches contains a
 matching pair of !!{signed formula}s $\sFmla{\True}{!A}$ and
@@ -54,8 +57,8 @@ For instance, here is a closed !!{tableau} that shows that $\Proves
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[2]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[2]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
         ]
       ]
     ]
@@ -74,13 +77,14 @@ Beth and Jaakko Hintikka, and simplified and popularized by Raymond
 Smullyan. They are very easy to use, since constructing !!a{tableau} is a
 very systematic procedure. Because of the systematic nature of
 !!{tableau}s, they also lend themselves to implementation by
-computer. However, !!a{tableau} is often hard to read and their
-connection to proofs are sometimes not easy to see. The approach is
+computer. However, !!a{tableau} is often hard to read and its
+connection to proofs is sometimes not easy to see. The approach is
 also quite general, and many different logics have !!{tableau}
-systems. !!^{tableau}s also help us to find !!{structure}s that
-satisfy given (sets of) !!{sentence}s: if the set is satisfiable, it
+systems. !!^{tableau}s also help us to find
+\iftag{FOL}{!!{structure}s}{!!{valuation}s} that satisfy given (sets of)
+!!{sentence}s: if the set is satisfiable, it
 won't have a closed !!{tableau}, i.e., any !!{tableau} will have an
-open branch. The satisfying !!{structure} can be ``read off'' an open
+open branch. The satisfying \iftag{FOL}{!!{structure}}{!!{valuation}} can be ``read off'' an open
 branch, provided every rule it is possible to apply has been applied
 on that branch.  There is also a very close connection to the sequent
 calculus: essentially, a closed !!{tableau} is a condensed
