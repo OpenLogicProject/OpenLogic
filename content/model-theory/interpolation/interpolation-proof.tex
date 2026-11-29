@@ -12,7 +12,7 @@
 
 \begin{thm}[Craig's Interpolation Theorem]
 \ollabel{thm:interpol} 
-If $\Entails !A \lif !B$, then there is !!a{sentence} $!C$ such that
+If $!A$ and $!B$ are !!{sentence}s and $\Entails !A \lif !B$, then there is !!a{sentence} $!C$ such that
 $\Entails !A \lif !C$ and $\Entails !C \lif !B$, and every
 !!{constant}, !!{function}, and !!{predicate} (other than $\eq$) in
 $!C$ occurs both in $!A$ and~$!B$. The !!{sentence} $!C$ is called an
@@ -85,21 +85,21 @@ part \olref{part-b}, we need to distinguish three cases:
 \end{enumerate}
 This completes the basis of the induction for \olref{part-a} and
 \olref{part-b} above. Now for the inductive step. For \olref{part-a}, if
-$\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$ then $\Gamma_{n+1}$ and
+$\Gamma_{n+1}$ and $\Delta_n \cup \{!B_n\}$ are inseparable, then $\Gamma_{n+1}$ and
 $\Delta_{n+1}$ are inseparable by construction (even when $!B_n$ is
 existential, by \olref[sep]{lem:sep2}); if $\Delta_{n+1} = \Delta_n$
 (because $\Gamma_{n+1}$ and $\Delta_n \cup \{!B_n\}$ are separable),
 then we use the induction hypothesis on \olref{part-b}. For the
-inductive step for \olref{part-b}, if $\Gamma_{n+2} = \Gamma_{n+1} \cup
-\{!A_{n+1} \}$ then $\Gamma_{n+2}$ and $\Delta_{n+1}$ are
+inductive step for \olref{part-b}, if $\Gamma_{n+1} \cup
+\{!A_{n+1} \}$ and $\Delta_{n+1}$ are inseparable, then $\Gamma_{n+2}$ and $\Delta_{n+1}$ are
 inseparable by construction (even when $!A_{n+1}$ is existential,
 by \olref[sep]{lem:sep2}); and if  $\Gamma_{n+2} = \Gamma_{n+1}$ then
 we use the inductive case for \olref{part-a} just proved. This
 concludes the induction on \olref{part-a} and \olref{part-b}. 
 
 It follows that $\Gamma^*$ and $\Delta^*$ are inseparable; if not, by
-compactness, there is $n \ge 0$ that separates $\Gamma_n$ and
-$\Delta_n$, against \olref{part-a}. In particular, $\Gamma^*$ and
+compactness, for some $n \ge 0$ the same !!{sentence} separates
+$\Gamma_n$ and $\Delta_n$, against \olref{part-a}. In particular, $\Gamma^*$ and
 $\Delta^*$ are consistent: for if the former or the latter is
 inconsistent, then they are separated by $\lexists[x][\eq/[x][x]]$ or
   $\lforall[x][\eq[x][x]]$, respectively.
@@ -122,7 +122,7 @@ Likewise, if $\lnot !A_n \notin \Gamma^*$, there is $!C' \in
 \end{align*}
 By propositional logic, $\Gamma^* \Entails !C \lor !C'$ and
 $\Delta^* \Entails \lnot (!C \lor !C')$, so $!C \lor
-!C'$ separates $\Gamma^*$and $\Delta^*$. A similar argument
+!C'$ separates $\Gamma^*$ and $\Delta^*$. A similar argument
 establishes that $\Delta^*$ is maximal. 
 
 Finally, we show that $\Gamma^* \cap \Delta^*$ is maximally consistent
@@ -163,7 +163,7 @@ $\Atom{P}{c} \in \Delta^*$ if and only if $\Assign{c}{M'_2} \in
 can be established similarly.
 
 Let us now define a model $\Struct{M}$ for the !!{language}
-$\Lang{L_1} \cup \Lang{L_2}$ as follows:
+$\Lang{L'_1} \cup \Lang{L'_2}$ as follows:
 \begin{enumerate}
 \item The !!{domain} $\Domain{M}$ is just $\Domain{M_2}$, i.e., the
   set of all elements $\Assign{c}{M'_2}$; 
@@ -177,7 +177,8 @@ $\Lang{L_1} \cup \Lang{L_2}$ as follows:
 \item If !!a{predicate} $P$ is in $\Lang{L}_0$ then $\Assign{P}{M} =
   \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$. 
 \item !!^{function}s of $\Lang{L}_1 \cup \Lang{L}_2$, including
-  !!{constant}s, are handled similarly.
+  !!{constant}s, are handled similarly; the new shared constants retain
+  their interpretations in~$\Struct{M'_2}$.
 \end{enumerate}
 
 Finally, one shows by induction on !!{formula}s that $\Struct{M}$ agrees
