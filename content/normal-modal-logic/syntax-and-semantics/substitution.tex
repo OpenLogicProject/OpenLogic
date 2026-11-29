@@ -11,8 +11,8 @@
 \olsection{Simultaneous Substitution}
 
 An \emph{instance} of !!a{formula}~$!A$ is the result of replacing all
-occurrences of !!a{propositional variable} in~$!A$ by some other
-!!{formula}. We will refer to instances of !!{formula}s often, both
+occurrences of one or more !!{propositional variable}s in~$!A$ by
+respective !!{formula}s, simultaneously. We will refer to instances of !!{formula}s often, both
 when discussing validity and when discussing !!{derivability}. It
 therefore is useful to define the notion precisely.
 
@@ -53,7 +53,7 @@ therefore is useful to define the notion precisely.
           \subst{!D_n}{p_n}}$ is
         \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lif
           \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
-    \tagitem{prvIf}{\indcase{!A}{(!B \liff
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
           !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}$ is
         \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \liff
@@ -86,12 +86,12 @@ therefore is useful to define the notion precisely.
       the same as iterated substitution, e.g., compare
       $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ above with
       $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$, which is:}
-    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ i.e.,}\\
+    & \Subst{(\Diamond(p_2 \lif p_3) \lif \Box(\Diamond(p_2 \lif p_3) \land p_2))}{\lnot\Box p_1}{p_2}, \text{ i.e.,}\\
     \Diamond(\lnot\Box p_1 \lif p_3) &
     \lif \Box(\Diamond(\lnot\Box p_1
     \lif p_3) \land \lnot\Box p_1)\\
     \intertext{and with $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$:}
-    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ i.e.,}\\
+    & \Subst{(p_1 \lif \Box(p_1 \land \lnot\Box p_1))}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ i.e.,}\\
     \Diamond(p_2 \lif p_3) &
     \lif \Box(\Diamond(p_2
     \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).
