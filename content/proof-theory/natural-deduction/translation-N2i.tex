@@ -11,7 +11,7 @@
 \olsection{Translating from \Log{N2} to \Log{G2}}
 
 \begin{prop}\ollabel{prop:N2-to-G2} If $\Log{N2c}\ (\Log{N2i}) \Proves
-\Gamma \Sequent !A$ then $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+\Gamma \Sequent !A$ then $\Log{G2c}\ (\Log{G2i}) + \Cut \Proves \Gamma'
 \Sequent \Delta$ where $\Gamma'$ is the multiset of !!{formula}s
 resulting from $\Gamma$ by removing labels, and $\Delta = \{!A\}$ if
 $!A$ is not~$\lfalse$, and $\Delta = \emptyset$ if it is.
@@ -52,8 +52,9 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \DisplayProof
   \]
   The inductive hypothesis yields !!a{proof}~$\pi_1$ of $\Gamma'
-  \Sequent !C$, from which we obtain $\pi$ by applying
-  \LeftR{\Weakening} with~$!B$, and then~\RightR{\lif}.
+  \Sequent !C$, or of $\Gamma'\Sequent\ $ if $!C\ident\lfalse$.
+  In the latter case first apply \RightR{\Weakening} with~$!C$.
+  Then apply \LeftR{\Weakening} with~$!B$ and \RightR{\lif} to obtain~$\pi$.
   \item If $R$ is \Elim{\lif}, $\delta$ ends in
   \[
   \AxiomC{}
@@ -68,7 +69,10 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \]
   where $\Gamma = \Gamma_1 \cup \Gamma_2$. The inductive hypothesis
   yields !!{proof}s $\pi_1$ of $\Gamma_1' \Sequent !B \lif !A$ and
-  $\pi_2$ of $\Gamma_2' \Sequent !B$. We obtain the !!{proof}~$\pi$ as
+  $\pi_2$ of $\Gamma_2' \Sequent !B$, except that the latter has
+  empty succedent when $!B\ident\lfalse$. In that case first add
+  \RightR{\Weakening} with~$!B$ to~$\pi_2$. If $!A\not\ident\lfalse$,
+  we obtain the !!{proof}~$\pi$ as
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -89,10 +93,18 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   $!C$ but $(\Gamma_1 \cup \Gamma_2)'$ contains only one copy. We can
   correct this by adding suitable \LeftR{\Contraction} inferences.
 
-  In the event that $!A \ident \lfalse$, the inductive hypothesis
-  applied to $\delta_2$ yields !!a{proof} of $\Gamma_2' \Sequent \ $,
-  from which we can obtain the !!{proof}~$\pi$ by adding suitable
-  \LeftR{\Weakening} inferences and a \RightR{\Weakening} with~$!A$.
+  If $!A\ident\lfalse$, use the axiom $\lfalse\Sequent\ $ in place
+  of $!A\Sequent !A$ in the same construction. Its \LeftR{\lif}
+  inference and subsequent \Cut$\,$ then both have empty succedent,
+  as required. Apply the same antecedent contractions.
+\item For the remaining rules, translate introductions by the corresponding
+  right rules and eliminations by the corresponding left rules followed
+  by \Cut. As in the implication cases, use empty succedents for bottom
+  conclusions, restore an intermediate bottom formula by right weakening
+  when required, and use left weakening for vacuous discharge. Translate
+  \FalseInt{} by right weakening. Contract repeated contexts, and in
+  \Log{G2c} the repeated common succedent from \LeftR{\lor}, as necessary.
+  The original eigenvariable conditions survive removal of labels.
 \item If $R$ is \FalseCl, $\delta$ ends in
   \[
   \AxiomC{}
@@ -110,15 +122,23 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \Deduce$\lnot !A, \Gamma' \fCenter $
   \RightLabel{\Cut}
   \BinaryInf$\Gamma' \fCenter !A$
   \DisplayProof
   \]
+  If $!A\ident\lfalse$, append a cut with the axiom
+  $\lfalse\Sequent\ $ to obtain the required empty succedent.
+  If the \FalseCl inference discharges no assumption, its premise
+  lacks $x:\lnot !A$. The induction hypothesis then already supplies
+  $\Gamma'\Sequent\ $; retain that proof when $!A\ident\lfalse$,
+  and otherwise apply \RightR{\Weakening} with~$!A$.
 \end{enumerate}
-Note that only the translation of \FalseCl{} results in
-!!a{proof}~$\pi$ with more than one !!{formula} on the right. That is,
-the translation of a~\Log{N2i} !!{proof} is a \Log{G2i}-!!{proof}.
+All nonclassical cases can be carried out directly in
+$\Log{G2i}+\Cut$, using its shared-succedent \LeftR{\lor} rule.
+The \FalseCl construction uses a classical sequent with two formulas
+on the right. Thus a~\Log{N2i} !!{proof} translates to a
+$\Log{G2i}+\Cut$ !!{proof}.
 \end{proof}
 
 \end{document}

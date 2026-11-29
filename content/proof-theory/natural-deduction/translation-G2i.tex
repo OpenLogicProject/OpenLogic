@@ -10,6 +10,19 @@
 
 \olsection{Translating from \Log{G2i} to \Log{N2i}}
 
+Here \Log{G2i} is the intuitionistic variant of \Log{G2c}: all
+sequents have at most one formula on the right. In addition, replace
+its \LeftR{\lor} rule by the shared-succedent rule
+\[
+\Axiom$!A,\Gamma_1 \fCenter \Delta$
+\Axiom$!B,\Gamma_2 \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A\lor !B,\Gamma_1,\Gamma_2 \fCenter \Delta$
+\DisplayProof
+\]
+where $\Delta$ is empty or a singleton. All other axioms and rules
+are those of \Log{G2c} subject to the same succedent restriction.
+
 The antecedents of sequents in \Log{G2i} are multisets~$\Gamma$ of
 !!{formula}s, while those of sequents in \Log{N2i} are sets~$\Gamma'$
 of labelled formulas with the property that every label occurs only
@@ -22,13 +35,13 @@ number of copies of~$!A$) in~$\Gamma$.
 \begin{prop}\ollabel{prop:G2i-to-N2i}
 If $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$ then $\Log{N2i}
 \Proves \Gamma' \Sequent !C$, where $!C \ident \lfalse$ if $\Delta$ is
-empty and $\Delta = \{!A\}$ otherwise, and $\Gamma'$ corresponds
+empty and $\Delta = \{!C\}$ otherwise, and $\Gamma'$ corresponds
 to~$\Gamma$.
 \end{prop}
 
 \begin{proof}
   We show that if $\pi$ is !!a{proof} of $\Gamma \Sequent \Delta$ in
-  \Log{G2ci}, then there is a~$\Gamma'$ corresponding to~$\Gamma$ and
+  $\Log{G2i}+\Cut$, then there is a~$\Gamma'$ corresponding to~$\Gamma$ and
   !!a{proof}~$\delta$ of~$\Gamma' \Sequent !C$ in~\Log{N2i}. We do
   this by induction on $n = \pheight{\pi}$.
 
@@ -39,7 +52,7 @@ to~$\Gamma$.
   
   If $n>0$, $\pi$ ends in a rule~$R$. The inductive hypothesis
   guarantees that there are !!{proof}s of sequents corresponding to
-  the premises of that rule in~\Log{N2c}. We can assume that all
+  the premises of that rule in~\Log{N2i}. We can assume that all
   discharge labels in those proofs are distinct, and that a label $x$
   only occurs above an inference that discharges it, if it is
   discharged at all (by relabelling if necessary). We then show how
@@ -64,7 +77,7 @@ to~$\Gamma$.
     \AxiomC{}
     \RightLabel{$\pi_1$}
     \Deduce$\Gamma \fCenter \Delta$
-    \RightLabel{\RightR{\Weakening}}
+    \RightLabel{\LeftR{\Weakening}}
     \UnaryInf$!A, \Gamma \fCenter \Delta$
     \DisplayProof
     \]
@@ -83,13 +96,13 @@ to~$\Gamma$.
     \UnaryInf$!A, \Gamma \fCenter \Delta$
     \DisplayProof
     \]
-    The induction hypothesis applied to $\pi_1$ yields !!a{proof}
+    The induction hypothesis applied to $\pi_1$ yields !!a{proof}~$\delta_1$
     of~$\Pi, \Gamma' \Sequent !C$, where $\Pi \subseteq \{x : !A,
     y:!A\}$. If $\Pi = \{x : !A, y:!A\}$, replace all labelled
-    !!{formula}s $y:!A$ in~$\pi_1$ by $x:!A$. Since $x$~occurs in the
-    context of the end-sequent of~$\pi_1$ we can assume that no
-    inference in~$\pi_1$ discharges !!a{formula} of the form~$x:!B$,
-    i.e., no $x:!B$ on the left side of a sequent in~$\pi_1$ is
+    !!{formula}s $y:!A$ in~$\delta_1$ by $x:!A$. Since $x$~occurs in the
+    context of the end-sequent of~$\delta_1$ we can assume that no
+    inference in~$\delta_1$ discharges !!a{formula} of the form~$x:!B$,
+    i.e., no $x:!B$ on the left side of a sequent in~$\delta_1$ is
     active. Consequently, the result is still !!a{proof} in~\Log{N2i}.
     \item If $R$ is $\RightR{\lif}$, $\pi$ ends in
     \[
@@ -102,8 +115,8 @@ to~$\Gamma$.
     \]
     By the inductive hypothesis, there is !!a{proof}~$\delta_1$ of $x:
     !A, \Gamma' \Sequent !B$ or $\Gamma' \Sequent !B$ where $\Gamma'$
-    corresponds to~$\Gamma$. We can take $\delta_1$
-    to be $\delta$ plus an application of \Intro{\lif}.
+    corresponds to~$\Gamma$. We can take $\delta$
+    to be $\delta_1$ plus an application of \Intro{\lif}.
     \item If $R$ is \LeftR{\lif}, $\pi$ ends in
     \[
     \AxiomC{}
@@ -120,7 +133,7 @@ to~$\Gamma$.
     \Sequent !A$ and $\delta_2$ of $x: !B, \Gamma_2' \Sequent !C$ or of
     of $\Gamma_2' \Sequent !C$. If $\delta_2$ is of the latter form,
     $\delta_2$ can serve as~$\delta$. Otherwise, we can relabel all
-    formulas and discharge labels in~$\pi_1$ to ensure that no label
+    formulas and discharge labels in~$\delta_1$ to ensure that no label
     occurs in both $\delta_1$ and~$\delta_2$. Then $\Gamma_1' \cup
     \Gamma_2'$ corresponds to $\Gamma_1 \cup \Gamma_2$. Since $x:!B$
     occurs in the end-sequent of~$\delta_2$, $x:!B$ cannot be active in
@@ -132,10 +145,15 @@ to~$\Gamma$.
     \RightLabel{$\delta_1$}
     \Deduce$\Gamma_1' \fCenter !A$
     \RightLabel{\Elim{\lif}}
-    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \BinaryInf$x: !A \lif !B, \Gamma_1' \fCenter !B$
     \DisplayProof
     \]
-    and every occurrence of $x:!B$ in~$\delta_2$ by $x:!A \lif !B$.
+    and replace $x:!B$ in each affected context of~$\delta_2$ by
+    $x:!A \lif !B,\Gamma_1'$, as in the grafting definition. Before
+    grafting, rename eigenvariables of~$\delta_2$ away from the
+    inserted open assumptions, and freshen internal discharged labels
+    and eigenvariables of inserted copies while preserving their
+    open-assumption labels.
     The result $\Subst{\delta_2}{\delta_3}{x:!B}$ is !!a{proof} of
     $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
     \item If $R$ is \RightR{\land}, $\pi$ ends in
@@ -151,8 +169,8 @@ to~$\Gamma$.
     \DisplayProof
     \]
     The inductive hypothesis yields proof $\delta_1$ of $\Gamma_1'
-    \Sequent !A$ and $\delta_2$ of $\Gamma_2' \Sequent !A$. By
-    relabelling all formulas and discharge labels in~$\pi_2$ we can
+    \Sequent !A$ and $\delta_2$ of $\Gamma_2' \Sequent !B$. By
+    relabelling all formulas and discharge labels in~$\delta_2$ we can
     ensure that no label occurs in both $\delta_1$ and $\delta_2$. Then
     $\Gamma_1' \cup \Gamma_2'$ corresponds to $\Gamma_1 \cup
     \Gamma_2$. We obtain !!a{proof}~$\delta$ by applying $\Intro{\land}$
@@ -201,6 +219,15 @@ to~$\Gamma$.
     $\delta_2$ by $\delta_1$ to obtain~$\delta$ as the !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$ of $\Gamma_1',
     \Gamma_2' \Sequent !C$.
   \end{enumerate}
+  The remaining right logical rules translate by the corresponding
+  introductions. For each remaining left rule, combine the induction
+  results with the corresponding elimination from a fresh assumption
+  of its principal formula, grafting at a used active assumption and
+  retaining an unchanged proof when that assumption is unused.
+  Discharge may be vacuous. The original eigenvariable conditions
+  hold for the smaller translated contexts. Before each graft,
+  freshen internal eigenvariables away from the inserted assumptions
+  and use the stated label convention.
 \end{proof}
 
 \end{document}

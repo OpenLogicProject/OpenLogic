@@ -10,7 +10,7 @@
 
 \olsection{Natural Deduction with Sequents: \Log{N2c} and~\Log{N2i}}
 
-!!^a{proof}~$\delta$ in \Log{G1c} or \Log{G1i} shows that its
+!!^a{proof}~$\delta$ in \Log{N1c} or \Log{N1i} shows that its
 end-!!{formula}~$!A$ follows from its open assumptions. If $\Gamma$ is
 the set of !!{formula}s~$!B$, where $!B^x$ occurs as an open
 assumptions in~$\delta$, we can write this as $\delta \Proves \Gamma
@@ -43,6 +43,8 @@ may, but need not actually discharge assumptions, we allow correct
 applications of the corresponding rules in \Log{N2c} and~\Log{N2i}
 also when the corresponding context !!{formula}s $!A$, $!B$, and
 $!A(a)$ are not present in the context of the relevant premise.
+The same convention applies to \FalseCl in~\Log{N2c}: its indicated
+negated assumption may be absent from the premise context.
 
 \begin{prop}
 If $\delta$ is !!a{proof} in~\Log{N1c} or \Log{N1i} of~$!A$, then
@@ -80,7 +82,7 @@ is an open assumption of~$\delta$.
   \[
   \AxiomC{}
   \RightLabel{$\delta_1'$}
-  \Deduce$x:B, \Gamma \fCenter !C$
+  \Deduce$x:!B, \Gamma \fCenter !C$
   \RightLabel{\Intro{\lif}}
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
@@ -134,14 +136,14 @@ every $x:!B \in \Gamma$.
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-  By inductive hypothesis, there is !!a{proof} in~\Log{N1c}
+  By inductive hypothesis, there is !!a{proof}~$\delta_1'$ in~\Log{N1c}
   (\Log{N1i}) of~$!C$. In the first case, $!B^x$ is an open
-  assumption of~$\delta'$; in the second case it is not. We can take
+  assumption of~$\delta_1'$; in the second case it is not. We can take
   the !!{proof}~$\delta'$ to be
   \[
   \bottomAlignProof
   \AxiomC{$\Discharge{!B}{x}$}
-  \RightLabel{$\delta_1$}
+  \RightLabel{$\delta_1\prime$}
   \DeduceC{$!C$}
   \DischargeRule{\Intro{\lif}}{x}
   \UnaryInfC{$!B \lif !C$}
@@ -149,7 +151,7 @@ every $x:!B \in \Gamma$.
   \quad\text{ or }\quad
   \bottomAlignProof
   \AxiomC{}
-  \RightLabel{$\delta_1$}
+  \RightLabel{$\delta_1\prime$}
   \DeduceC{$!C$}
   \RightLabel{\Intro{\lif}}
   \UnaryInfC{$!B \lif !C$}
