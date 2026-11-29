@@ -11,13 +11,13 @@
 \olsection{Parallel $\beta$-reduction}
 
 We introduce the notion of \emph{parallel $\beta$-reduction}, and
-prove the it has the Church--Rosser property.
+prove that it has the Church--Rosser property.
 
 \begin{defn}[parallel $\beta$-reduction, $\bredpar$] \ollabel{defn:bredpar}
   Parallel reduction ($\bredpar$) of terms is inductively defined as follows:
   \begin{enumerate}
     \item \ollabel{defn:bredpar1} $x \bredpar x$.
-    \item \ollabel{defn:bredpar2} If $N \xrightarrow{\beta} N'$ then $\lambd[x][N] \bredpar
+    \item \ollabel{defn:bredpar2} If $N \bredpar N'$ then $\lambd[x][N] \bredpar
       \lambd[x][N']$.
     \item \ollabel{defn:bredpar3} If $P \bredpar P'$ and $Q \bredpar Q'$ then $PQ \bredpar
       P'Q'$.
@@ -86,7 +86,7 @@ of $(\lambd[f][fx])(\lambd[y][y])$ is $(\lambd[y][y])x$, not itself.
       $\Subst{(\lambd[x][N])}{R}{y} \bredpar
       \Subst{(\lambd[x][N'])}{R'}{y}$, i.e.,
       $\lambd[x][\Subst{N}{R}{y}] \bredpar
-      \lambd[x][\Subst{N'}{R}{y}]$. This follows immediately by
+      \lambd[x][\Subst{N'}{R'}{y}]$. This follows immediately by
       \olref{defn:bredpar2} and the induction hypothesis.
     \item The last step is \olref{defn:bredpar3}: Exercise.
     \item The last step is \olref{defn:bredpar4}: $M$ is

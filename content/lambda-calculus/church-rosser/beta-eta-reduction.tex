@@ -11,17 +11,21 @@
 \olsection{$\beta\eta$-reduction}
 
 The Church--Rosser property holds for
-$\beta\eta$-reduction ($\bered$).
+$\beta\eta$-reduction ($\bered$). Write $M\beredone N$ when either
+$M\bredone N$ or $M\eredone N$; thus $\beredone$ is the union of the
+two compatible one-step contraction relations.
 
 \begin{lem}\ollabel{lem:one-par}
   If $M \beredone M'$, then $M \beredpar M'$.
 \end{lem}
 
 \begin{proof} 
-  By induction on the !!{derivation} of $M \beredone M'$. If $M \bredone
-  M'$ by $\eta$-conversion (i.e., \olref[syn][eta]{defn:beredone}), we
-  use \olref[pbe]{thm:refl}. The other cases are as in
-  \olref[b]{lem:one-par}.
+  Induct on the compatible one-step contraction derivation. For a
+  root $\eta$-contraction, $M=\lambd[x][Nx]$, $M'=N$, and
+  $x\notin\FV{N}$. Use $N\beredpar N$ from
+  \olref[pbe]{thm:refl}, followed by \olref[pbe]{defn:beredpar5}.
+  The root $\beta$ case and the abstraction and application contexts
+  are as in \olref[b]{lem:one-par}.
 \end{proof}
 
 
@@ -49,7 +53,7 @@ $\beta\eta$-reduction ($\bered$).
 \end{proof}
 
 \begin{thm}\ollabel{thm:cr}
-  $\bered$ satisfies Church--Rosser property.
+  $\bered$ satisfies the Church--Rosser property.
 \end{thm}
 
 \begin{proof}

@@ -13,11 +13,18 @@
 \begin{lem}\ollabel{lem:one-par}
   If $M \bredone M'$, then $M \bredpar M'$.
 \end{lem}
-\begin{proof} If $M \bredone M'$, then $M$ is
+\begin{proof}
+Induct on the compatible one-step contraction derivation. In the
+root-redex case, $M$ is
     $(\lambd[x][N])Q$, $M'$ is $\Subst{N}{Q}{x}$, for some
     $x$, $N$, and~$Q$. Since $N \bredpar N$ and $Q \bredpar Q$ by
     \olref[pb]{thm:refl}, we immediately have $(\lambd[x][N])Q
     \bredpar \Subst{N}{Q}{x}$ by \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar4}.
+For a contraction inside an abstraction, lift the induction
+hypothesis by \olref[pb]{defn:bredpar2}. For a contraction in either
+child of an application, combine the induction hypothesis with
+\olref[pb]{thm:refl} on the unchanged child and use
+\olref[pb]{defn:bredpar3}.
 \end{proof}
 
 \begin{lem}\ollabel{lem:par-red}
@@ -40,7 +47,7 @@
     by the reduction $Q \bred Q'$.
   \item The last rule is \olref[pb]{defn:bredpar4}: $M$ is
     $(\lambd[x][N])Q$ and $M'$ is  $\Subst{N'}{Q'}{x}$ for some $x$,
-    $N$, $M'$, $Q$, $Q'$, where $N \bredpar N'$ and $Q \bredpar Q'$.
+    $N$, $N'$, $Q$, $Q'$, where $N \bredpar N'$ and $Q \bredpar Q'$.
     By induction hypothesis we get $Q \bred Q'$ and $N \bred N'$. So
     $(\lambd[x][N])Q \bred \Subst{N'}{Q'}{x}$ by $N \bred N'$ followed
     by $Q \bred Q'$ and finally contraction of $(\lambd[x][N'])Q'$ to
@@ -58,7 +65,7 @@
 
   $\bred \subseteq \xred$: Suppose $M \bred M'$, i.e., $M \ident M_1
   \bredone \dots \bredone M_k \ident M'$. By \olref{lem:one-par}, $M
-  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. Since is $\xred$
+  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. Since $\xred$
   contains $\bredpar$ and is transitive, $M \xred M'$.
 
   $\xred \subseteq \bred$: Suppose $M \xred M'$, i.e., $M
