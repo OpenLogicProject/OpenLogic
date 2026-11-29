@@ -66,9 +66,11 @@ This will prove the theorem: any closed !!{tableau} results by
 applying rules of inference to the !!{tableau} consisting only of
 assumptions from~$\Gamma$. So if $\Gamma$ were satisfiable, any
 !!{tableau} for it would be satisfiable. A closed !!{tableau},
-however, is clearly not satisfiable: every branch contains both
-$\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$, and no \iftag{FOL}{!!{structure}}{!!{valuation}} can
-both satisfy and not satisfy~$!A$.
+however, is clearly not satisfiable: no \iftag{FOL}{!!{structure}}{!!{valuation}}
+can satisfy both $\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$.
+\iftag{prvTrue}{Nor can it satisfy $\sFmla{\False}{\ltrue}$.}{}
+\iftag{prvFalse}{Nor can it satisfy $\sFmla{\True}{\lfalse}$.}{}
+Thus every closed branch is unsatisfiable.
 
 Suppose we have a satisfiable !!{tableau}, i.e., !!a{tableau} with at
 least one satisfiable branch. Applying a rule of inference either adds
@@ -80,7 +82,7 @@ only have to consider the case where a rule is applied to a
 satisfiable branch.
 
 Let $\Gamma$ be the set of !!{signed formula}s on that branch, and
-let $\sFmla{S}{!A} \in \Gamma$ be the !!{signed formula} to which the
+except for \Cut, let $\sFmla{S}{!A} \in \Gamma$ be the !!{signed formula} to which the
 rule is applied. If the rule does not result in a split branch, we
 have to show that the extended branch, i.e., $\Gamma$ together with
 the conclusions of the rule, is still satisfiable. If the rule results

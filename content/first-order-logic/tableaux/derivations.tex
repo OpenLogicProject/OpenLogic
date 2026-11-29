@@ -23,32 +23,37 @@ rules of inference on a branch.
 \begin{defn}[!!^{tableau}]
 !!^a{tableau} for assumptions $\sFmla{S_1}{!A_1}$, \dots,
 $\sFmla{S_n}{!A_n}$ (where each $S_i$ is either $\True$ or~$\False$) is
-a finite tree of !!{signed formula}s satisfying the following conditions:
+a finite tree obtained from the nonempty branch of these assumptions by
+finitely many complete rule applications to selected branches. A branching
+rule adds both resulting branches; a nonbranching rule adds all of its
+conclusions. In particular, the following conditions hold:
 \begin{enumerate}
 \item The $n$ topmost !!{signed formula}s of the tree are
   $\sFmla{S_i}{!A_i}$, one below the other.
 \item Every !!{signed formula} in the tree that is not one of the
   assumptions results from a correct application of an inference rule
-  to !!a{signed formula} in the branch above it.
+  using the required !!{signed formula}s on the branch above it
+  (none for \Cut{}\iftag{FOL}{ or identity reflexivity, and two for
+  identity substitution}{}).
 \end{enumerate}
 A branch of !!a{tableau} is \emph{closed} iff it contains both
-$\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$, and \emph{open}
-otherwise. !!^a{tableau} in which every branch is closed is a
+$\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$\iftag{prvTrue}{, or contains
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or contains
+$\sFmla{\True}{\lfalse}$}{}, and \emph{open} otherwise. !!^a{tableau} in which every branch is closed is a
 \emph{closed !!{tableau}} (for its set of assumptions). If !!a{tableau} is
 not closed, i.e., if it contains at least one open branch, it is
 \emph{open}.
 \end{defn}
 
 \begin{ex}
-  Every set of assumptions on its own is !!a{tableau}, but it will
-  generally not be closed. (Obviously, it is closed only if the
-  assumptions already contain a pair of !!{signed formula}s
-  $\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$.)
+  Every finite nonempty set of assumptions on its own is !!a{tableau}, but it will
+  generally not be closed. (It is closed exactly when the assumptions already contain one
+  of the closing configurations just specified.)
 
   From !!a{tableau} (open or closed) we can obtain a new, larger one by
-  applying one of the rules of inference to !!a{signed formula}~$!A$
+  applying one of the rules of inference to !!a{signed formula}~$\sFmla{S}{!A}$
   in it. The rule will append one or more !!{signed formula}s to the end of
-  any branch containing the occurrence of~$!A$ to which we apply the
+  any branch containing the occurrence of~$\sFmla{S}{!A}$ to which we apply the
   rule.
 
   For instance, consider the assumption $\sFmla{\True}{!A \land \lnot
@@ -77,8 +82,8 @@ not closed, i.e., if it contains at least one open branch, it is
   !!{signed formula} on that line is the result of applying the
   $\TRule{\True}{\land}$ rule to the !!{signed formula} on line~$1$).
   This new !!{tableau} now contains additional !!{signed formula}s,
-  but to only one ($\sFmla{\True}{\lnot !A}$) can we apply a rule (in
-  this case, the $\TRule{\True}{\lnot}$ rule). This results in the closed
+  and we can apply the $\TRule{\True}{\lnot}$ rule to
+  $\sFmla{\True}{\lnot !A}$. This results in the closed
   !!{tableau}
   \begin{center}
     \begin{tableau}{}

@@ -30,7 +30,12 @@ There are finite $\Gamma_0 = \{!B_1, \dots, !B_n\}$ and $\Gamma_1
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
-  have closed !!{tableau}s.  Using the \Cut{} rule on $!A$ we can
+  have closed !!{tableau}s.  \iftag{FOL}{Before attaching either tableau, uniformly rename
+its eigenconstants to new constants absent from the combined assumptions
+and the cut formula. The original assumptions contain none of those
+eigenconstants, so they are fixed; all rule applications and branch
+closures are preserved.}{}
+Using the \Cut{} rule on $!A$ we can
   combine these into a single closed !!{tableau} that shows $\Gamma_0
   \cup \Gamma_1$ is inconsistent.  Since $\Gamma_0
   \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$, $\Gamma_0 \cup
@@ -56,20 +61,16 @@ closed !!{tableau} for
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-On the other hand, if there is a closed !!{tableau} for the latter, we
-can turn it into a closed !!{tableau} of the former by removing every
-formula that results from \TRule{\True}{\lnot} applied to the first
-assumption~$\sFmla{\True}{\lnot !A}$ as well as that assumption, and
-adding the assumption $\sFmla{\False}{!A}$. For if a branch was closed
-before because it contained the conclusion of \TRule{\True}{\lnot}
-applied to $\sFmla{\True}{\lnot !A}$, i.e., $\sFmla{\False}{!A}$, the
-corresponding branch in the new !!{tableau} is also closed. If a
-branch in the old tableau was closed because it contained the
-assumption $\sFmla{\True}{\lnot !A}$ as well as $\sFmla{\False}{\lnot
-  !A}$ we can turn it into a closed branch by applying
-$\TRule{\False}{\lnot}$ to $\sFmla{\False}{\lnot !A}$ to obtain
-$\sFmla{\True}{!A}$. This closes the branch since we added
-$\sFmla{\False}{!A}$ as an assumption.
+On the other hand, suppose there is a closed !!{tableau} for the
+latter set. Begin with the former assumptions and apply \Cut{} to
+$\lnot !A$. On the branch containing $\sFmla{\True}{\lnot !A}$,
+all assumptions of the given closed !!{tableau} are available; append
+its part below those assumptions, retaining all its !!{signed formula}s
+and rule applications. Every resulting branch closes. On the branch
+containing $\sFmla{\False}{\lnot !A}$, apply $\TRule{\False}{\lnot}$
+to obtain $\sFmla{\True}{!A}$. This branch closes against the initial
+assumption $\sFmla{\False}{!A}$. Thus the former set also has a closed
+!!{tableau}.
 \end{proof}
 
 \begin{prob}
@@ -119,32 +120,27 @@ Prove that $\Gamma \Proves \lnot !A$ iff $\Gamma \cup \{!A\}$ is inconsistent.
   branches, one starting with $\sFmla{\True}{!A}$, the other with
   $\sFmla{\False}{!A}$.  
   
+\iftag{FOL}{Before attaching either tableau, uniformly rename
+its eigenconstants to new constants absent from the combined assumptions
+and the cut formula. The original assumptions contain none of those
+eigenconstants, so they are fixed; all rule applications and branch
+closures are preserved.}{}
+
   On the left side, add the part of the first
   !!{tableau} below its assumptions. Here, every rule application is still
   correct, since each of the assumptions of the first !!{tableau},
   including $\sFmla{\True}{!A}$, is available. Thus, every branch
   below $\sFmla{\True}{!A}$ closes. 
   
-  On the right side, add the part of the second !!{tableau} below its
-  assumption, with the results of any applications
-  of~$\TRule{\True}{\lnot}$ to $\sFmla{\True}{\lnot !A}$ removed.  The
-  conclusion of $\TRule{\True}{\lnot}$ to $\sFmla{\True}{\lnot !A}$ is
-  $\sFmla{\False}{!A}$, which is nevertheless available, as it is the
-  conclusion of the \Cut{} rule on the right side of the combined !!{tableau}.
-
-  If a branch in the second tableau was closed because it contained
-  the assumption $\sFmla{\True}{\lnot !A}$ (which no longer appears as
-  an assumption in the combined !!{tableau}) as well as
-  $\sFmla{\False}{\lnot !A}$, we can apply $\TRule{\False}{\lnot}$
-  to $\sFmla{\False}{\lnot !A}$ to obtain $\sFmla{\True}{!A}$. Now the
-  corresponding branch in the combined !!{tableau} also closes,
-  because it contains the right-hand conclusion of the \Cut{} rule,
-  $\sFmla{\False}{!A}$. If a branch in the second !!{tableau} closed
-  for any other reason, the corresponding branch in the combined
-  !!{tableau} also closes, since any !!{signed formula}s other than
-  $\sFmla{\True}{\lnot !A}$ occurring on the branch in the old, second
-  !!{tableau} also occur on the corresponding branch in the combined
-  !!{tableau}.
+  On the right side, where $\sFmla{\False}{!A}$ is available, apply
+  \Cut{} to $\lnot !A$. On its $\sFmla{\True}{\lnot !A}$ branch,
+  all assumptions of the second !!{tableau} are available. Append
+  the part of that !!{tableau} below its assumptions, retaining all
+  its !!{signed formula}s and rule applications; every resulting
+  branch closes. On the $\sFmla{\False}{\lnot !A}$ branch, apply
+  $\TRule{\False}{\lnot}$ to obtain $\sFmla{\True}{!A}$, which
+  closes against $\sFmla{\False}{!A}$. Hence both sides of the
+  original \Cut{} close, showing that $\Gamma$ is inconsistent.
   \end{proof}
 
 \end{document}
