@@ -38,7 +38,7 @@ configuration.  So, if $M$ halts on input~$w$, then for some~$n$, $M$
 will be in a halting configuration after $n$~steps. Hence, $!T(M, w)
 \Entails !C(M, w, n)$ where $!C(M, w, n)$ describes a halting
 configuration, and since in that case $!C(M, w, n) \Entails !E(M, w)$,
-we get that $T(M, w) \Entails !E(M, w)$, i.e., that $\Entails !T(M, w)
+we get that $!T(M, w) \Entails !E(M, w)$, i.e., that $\Entails !T(M, w)
 \lif !E(M, w)$.
 
 The strategy for the converse is very different. Here we assume that
@@ -49,7 +49,7 @@ w)$ is true. So we'll describe !!a{structure}~$\Struct{M}$ in which
 $!T(M, w)$ is true: its domain will be $\Nat$, and the interpretation
 of all the $\Obj Q_q$ and $\Obj S_\sigma$ will be given by the
 configurations of~$M$ during a run on input~$w$.  So, e.g.,
-$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ iff $T$, when run on input~$w$
+$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ iff $M$, when run on input~$w$
 for $n$ steps, is in state~$q$ and scanning square~$m$.  Now since
 $!T(M, w) \Entails !E(M, w)$ by hypothesis, and since $\Sat{M}{!T(M,
   w)}$ by construction, $\Sat{M}{!E(M, w)}$.  But $\Sat{M}{!E(M, w)}$
@@ -66,9 +66,9 @@ Let $!C(M, w, n)$ be the !!{sentence}
 \] 
 where $q$ is the state of $M$ at time~$n$, $M$ is scanning square~$m$
 at time~$n$, square~$i$ contains symbol~$\sigma_i$ at time~$n$ for $0
-\le i \le k$ and $k$ is the right-most non-blank square of the tape at
-time~$0$, or the right-most square the tape head has visited after $n$
-steps, whichever is greater.
+\le i \le k$ and $k$ is the greater of the length of the full input
+word~$w$ and the right-most square the tape head has visited up to time~$n$
+(including its initial position~$1$).
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -92,10 +92,10 @@ w)$:
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-since $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
-\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
-\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, as
-$\tuple{q',\sigma'} \in X$. 
+since $\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q', \sigma'} \in X} (\Obj Q_{q'}(\num{m},
+\num{n}) \land \Obj S_{\sigma'}(\num{m}, \num{n}))$, as
+$\tuple{q,\sigma} \in X$. 
 \end{proof}
 
 \begin{explain}
@@ -111,8 +111,13 @@ For each $n$, if $M$ has not halted before the $n$th step, $!T(M, w)
 \end{lem}
 
 \begin{proof}
-Induction basis: If $n = 0$, then the conjuncts of $!C(M, w, 0)$ are
-also conjuncts of $!T(M, w)$, so entailed by it.
+Induction basis: If $n = 0$ and $w$ is nonempty, the conjuncts of
+$!C(M, w, 0)$ are conjuncts of $!T(M, w)$. If $w$ is empty, then
+$k=1$. The input tail axiom and $\num{0}<\num{1}$ give
+$\Obj S_\TMblank(\num{1},\num{0})$. Transitivity gives
+$\num{1}<x\lif\num{0}<x$, so the same input tail axiom also gives
+the tail conjunct beyond~$\num{1}$. Thus $!T(M,w)$ entails all
+conjuncts in either case.
 
 Inductive hypothesis: If $M$ has not halted before the $n$th step,
 then $!T(M,w) \Entails !C(M, w, n)$. We have to show that (unless
@@ -162,13 +167,13 @@ We will consider each of these three cases in turn.
 \intertext{We now get}
 & \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
-  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad\bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 as follows: The first line comes directly from the consequent of the
 preceding conditional, by modus ponens. Each conjunct in the middle
-line---which excludes $S_{\sigma_m}(\num{m},\num{n}')$---follows from
+line---which excludes $\Obj S_{\sigma_m}(\num{m},\num{n}')$---follows from
 the corresponding conjunct in~$!C(M, w, n)$ together with $!A(\num{m},
 \num{n})$.
 
@@ -205,9 +210,9 @@ exercise.)
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
   S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
-& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
-& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{is a conjunct of $!T(M,w)$. If $m>0$, then let $l = m - 1$
   (i.e., $m = l+1$). The first conjunct of the above !!{sentence}
@@ -218,14 +223,14 @@ exercise.)
 \num{n}') \land !A(\num{l}', \num{n}))
 \intertext{Otherwise, let $l = m = 0$ and consider the following !!{sentence}
   entailed by the second conjunct:}
-& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n}))) 
 \intertext{Either sentence implies}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
-  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+&\qquad \bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
 & \qquad  \lforall[x][(\num{k} < x
   \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
@@ -245,8 +250,9 @@ Complete case~\olref[tur][und][ver]{stay} of the proof of
 
 \begin{prob}
 Give !!a{derivation} of $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ from
-$\Obj S_{\sigma_i}(\num{i}, \num{n})$ and $!A(m, n)$ (assuming $i \neq
-m$, i.e., either $i < m$ or $m < i$).
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$ and $!A(\num{m}, \num{n})$,
+together with the successor-growth and transitivity axioms for $<$ in
+$!T(M,w)$ (assuming $i \neq m$, i.e., either $i<m$ or $m<i$).
 \end{prob}
 
 \begin{prob}
@@ -254,7 +260,7 @@ Give !!a{derivation} of $\lforall[x][(\num{k}' < x \lif \Obj
   S_\TMblank(x, \num{n}'))]$ from $\lforall[x][(\num{k} < x \lif \Obj
   S_\TMblank(x, \num{n}'))]$, $\lforall[x][x < x']$, and
 $\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
-      z)]]]$.)
+      z)]]]$.
 \end{prob}
 
 

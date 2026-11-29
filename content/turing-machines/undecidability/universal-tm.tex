@@ -33,7 +33,7 @@ different descriptions will have different indices.
 
 Importantly, it is possible to give the enumeration of Turing machine
 descriptions in such a way that we can effectively compute the
-description of~$M$ from its index, and to effectively compute an index
+description of~$M$ from its index, and effectively compute an index
 of a machine~$M$ from its description.  By the Church--Turing thesis,
 it is then possible to find a Turing machine which recovers the
 description of the Turing machine with index~$e$ and writes the
@@ -50,7 +50,7 @@ by a Turing machine. Here's what such a Turing machine would do:
 started on a tape containing a single block of $e$~$\TMstroke$'s, it
 would first decode $e$ into its description. The description is now
 represented by a sequence of blocks of~$\TMstroke$'s on the tape.
-Since the first !!{element} in this sequence is the number of states.
+The first !!{element} in this sequence is the number of states.
 So all that has to be done now is to erase everything but the first
 block of $\TMstroke$'s and then halt.
 
@@ -84,7 +84,9 @@ A remarkable result is the following:
   symbol is~$3$, $1$ being the number of~$\TMendtape$ and $2$ being
   the number of~$\TMblank$). At the left end of this sequence of blocks
   (separated by $\TMblank$ symbols on the tape of~$U$), it writes a
-  single~$\TMstroke$, the code for~$\TMendtape$.
+  single~$\TMstroke$, the code for~$\TMendtape$. It also appends a
+  block of two strokes for an initial blank square; whenever the simulated
+  head moves beyond the represented tape, it appends another such block.
 
   $U$ now has on its tape: the index~$e$, the number~$n$, the code
   number of the start state (the ``current state''), the number of the
@@ -109,8 +111,9 @@ A remarkable result is the following:
     \item Move the head to where it records the current ``state'' and
     replace the number there with the number of the new state,
     \item Move to the place where it records the ``tape position'' and
-    erase a~$\TMstroke$ or add a~$\TMstroke$ (if the instruction says
-    to move left or right, respectively).
+    erase a~$\TMstroke$ if the instruction says to move left and the
+    counter is nonempty, or add a~$\TMstroke$ if it says to move right.
+    Leave the counter unchanged for a stay instruction or a left move at $0$.
     \item Repeat.\footnote{We're glossing over some subtle
     difficulties here. E.g., $U$~may need some extra space when it
     increases the counter where it keeps track of the ``current head
@@ -120,20 +123,16 @@ A remarkable result is the following:
   If $M_e$ started on input~$n$ never halts, then $U$ also never
   halts, so its output is undefined.
 
-  If in step~\olref{find-inst} it turns out that the description
-  of~$M_e$ contains no instruction for the current
-  ``state''/``symbol'' pair, then $M_e$ would halt. If this happens,
-  $U$ erases the part of its tape to the left of the ``tape.'' For
-  each block of three~$\TMstroke$'s (representing a~$\TMstroke$ on
-  $M_e$'s tape), it writes a $\TMstroke$ on the left end of its own
-  tape, and successively erases the ``tape.'' When this is done,
-  $U$'s~tape contains a single block of~$\TMstroke$'s of length~$m$.
-  
-  If $U$ encounters something other than a block of
-  three~$\TMstroke$'s on the ``tape,'' it immediately halts. Since
-  $U$'s~tape in this case does not contain a single block
-  of~$\TMstroke$'s, its output is not a natural number, i.e., $f(e,n)$
-  is undefined in this case.
+  If in step~\olref{find-inst} there is no instruction for the current
+  ``state''/``symbol'' pair, then $M_e$ would halt. Check whether the
+  encoded ``tape'' consists of the code for $\TMendtape$, followed by
+  $m$ codes for $\TMstroke$ and then zero or more codes for $\TMblank$.
+  In that case, $U$ erases its working data, preserving its own tape-end
+  marker, writes $m$ strokes immediately to its right, and halts.
+  This includes $m=0$, when the output is empty. Otherwise, $U$ erases
+  its working data and halts with output $\TMblank\TMstroke$, which is
+  not a single block of strokes. Thus $U$ halts whenever $M_e$ halts,
+  and its numerical output is defined exactly when $M_e$ has one.
 \end{proof}
 
 \end{document}
