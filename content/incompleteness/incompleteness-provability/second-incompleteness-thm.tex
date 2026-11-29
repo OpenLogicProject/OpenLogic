@@ -40,7 +40,7 @@ formalize this \emph{in} $\Th{PA}$, we have a proof of
 \OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
 Now suppose $\Th{PA}$ !!{derive}s $\OCon[\Th{PA}]$. Then it !!{derive}s $\lnot
-\Prov[\Th{PA}](\gn{!G_\Th{PA}})$. But since $!G_\Th{PA}$ is a G\"odel
+\OProv[\Th{PA}](\gn{!G_\Th{PA}})$. But since $!G_\Th{PA}$ is a G\"odel
 sentence, this is equivalent to $!G_\Th{PA}$. So $\Th{PA}$ !!{derive}s
 $!G_\Th{PA}$.
 
@@ -54,6 +54,9 @@ G\"odel sentence for~$\Th{PA}$ and use the !!{derivability} conditions
 !G_\Th{PA}$. This will show that $\Th{PA}$ doesn't !!{derive}
 $\OCon[\Th{PA}]$. Here is a sketch of the proof, in~$\Th{PA}$. (For
 simplicity, we drop the $\Th{PA}$ subscripts.)
+Since $\Th{PA}$ proves $\eq[0][1]\liff\lfalse$, conditions P1 and P2
+give the corresponding equivalence of their provability statements.
+Thus $\Th{PA}$ proves $\OCon\liff\lnot\OProv(\gn{\lfalse})$.
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ is a G\"odel sentence}\notag \\
@@ -66,7 +69,7 @@ simplicity, we drop the $\Th{PA}$ subscripts.)
     !G \lif
     (\OProv(\gn{!G}) \lif \lfalse)
   }) \ollabel{G2-4}\\
-  & \qquad\text{by from \olref{G2-3} by condition P1} \notag\\
+  & \qquad\text{from \olref{G2-3} by condition P1} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{
     (\OProv(\gn{!G}) \lif \lfalse)
@@ -80,18 +83,18 @@ simplicity, we drop the $\Th{PA}$ subscripts.)
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad \text{from \olref{G2-6} and \olref{G2-7} by logic}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{contraposition of \olref{G2-8} and $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+  & \qquad\text{contraposition of \olref{G2-8} and the provable equivalence $\OCon \liff \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
   & \qquad\text{from \olref{G2-1} and \olref{G2-9} by logic}\notag
 \end{align}
-The use of logic in the above just elementary facts from propositional
+The use of logic in the above involves just elementary facts from propositional
 logic, e.g., \olref{G2-3} uses $\Proves \lnot!A \liff (!A\lif
 \lfalse)$ and \olref{G2-8} uses $!A \lif (!B \lif !C), !A \lif !B
 \Proves !A \lif !C$. The use of condition~P2 in \olref{G2-5} and
 \olref{G2-6} relies on instances of~P2, $\OProv(\gn{!A \lif !B}) \lif
 (\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$. In the first one, $!A \ident
 !G$ and $!B \ident \OProv(\gn{!G}) \lif \lfalse$; in the second, $!A
-\ident \OProv(\gn{G})$ and $!B \ident \lfalse$.
+\ident \OProv(\gn{!G})$ and $!B \ident \lfalse$.
 
 The more abstract version of the second incompleteness theorem is as follows:
 
