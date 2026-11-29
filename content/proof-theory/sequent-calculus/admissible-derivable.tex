@@ -59,12 +59,12 @@ rule~$\LeftR{\Contraction}$:
 \RightLabel{$\LeftR{\land}_2$}
 \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
 \RightLabel{\LeftR{\Contraction}}
-\UnaryInf$!A \land !B \Gamma \fCenter \Delta$
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
 \end{ex}
 
-Simulating a inferences using one rule using other rules is one way to
+Simulating inferences using one rule using other rules is one way to
 show that a rule is admissible. But it is not the only way, and some
 rules are admissible but can't be so simulated. Rules that can be are
 called \emph{derivable}.
@@ -112,7 +112,7 @@ $(!A \lif !B) \land (!B \lif !A)$. Show that the rules
 \item \Axiom$\Gamma, !A, !B \fCenter \Delta$
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \RightLabel{\LeftR{\liff}}
-\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \item
 \Axiom$!A, \Gamma \fCenter \Delta, !B$
@@ -121,7 +121,8 @@ $(!A \lif !B) \land (!B \lif !A)$. Show that the rules
 \BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \end{enumerate}
-are derivable in (a)~\Log{G1c} and (b)~\Log{G3c}.
+are derivable in~\Log{G1c}. In~\Log{G3c}, show that the right
+rule is derivable and that both rules are admissible.
 \end{prob}
 
 
@@ -136,9 +137,10 @@ The rule $\RightR{\Weakening}$ of \Log{G1c},
 is admissible
 in~\Log{G3c}. The idea of the proof is simple: suppose there is
 !!a{proof}~$\pi$ of the premise $\Gamma \Sequent \Delta$ in~\Log{G3c}.
-Add the !!{formula}~$!A$ to the succedent of every sequent
+First rename the eigenvariables of~$\pi$ so that none occurs in~$!A$,
+without changing its height. Add the !!{formula}~$!A$ to the succedent of every sequent
 in~$\pi$. Axioms remain axioms; correct inferences are still correct
-inferences. The end-!!{formula} of the new !!{proof} is $\Gamma \Sequent
+inferences. The end-sequent of the new !!{proof} is $\Gamma \Sequent
 \Delta, !A$.
 
 The rule $\RightR{\Weakening}$ is, however, not derivable
@@ -189,7 +191,7 @@ h_n)$.
 \end{defn}
 
 Note that it is enough for a rule to be !!{height}-preserving
-admissable that, whenever the premises~$S_i$ have !!{proof}s~$\pi_i$
+admissible that, whenever the premises~$S_i$ have !!{proof}s~$\pi_i$
 with !!{height}~$h_i = \pheight{\pi_i}$, there is !!a{proof}~$\pi$ of
 the conclusion of !!{height}~$\pheight{\pi}$ no greater than the
 maximum of the~$h_i$. In particular, if there is only one
@@ -209,7 +211,8 @@ The rules $\RightR{\Weakening}$ and $\LeftR{\Weakening}$ of \Log{G1c} are
   is a \Log{G3c}-!!{proof} $\pi'$ of $\Gamma \Sequent \Delta, !A$ with
   $\pheight{\pi'} = n$. We prove this by induction on~$n$. If $n=0$,
   then $\pi$ is just the axiom $\Gamma \Sequent \Delta$ (i.e., some
-  atomic $!C$ occurs in both $\Gamma$ and~$\Delta$), and so is $\Gamma
+  atomic $!C$ occurs in both $\Gamma$ and~$\Delta$, or $\lfalse$ occurs
+  in~$\Gamma$), and so is $\Gamma
   \Sequent \Delta, !A$. If $n = \pheight{\pi} >0$, the !!{proof}~$\pi$
   has a last inference. We distinguish cases according to which rule
   was used. We give just one example: suppose the last inference was

@@ -21,9 +21,9 @@ A rule~$R$,
 \DisplayProof
 \]
 is \emph{invertible} in a system if, whenever $\Proves S$ then
-$\Proves[h_i] S_i$ for $i = 1$, \dots,~$n$. It is
+$\Proves S_i$ for $i = 1$, \dots,~$n$. It is
 \emph{!!{height}-preserving invertible} (or \emph{!!{hp}-invertible})
-in a system if, whenever $\Proves_n S$ then $\Proves[n] S_i$ for $i =
+in a system if, for every $h$, whenever $\Proves[h] S$ then $\Proves[h] S_i$ for $i =
 1$, \dots,~$n$.
 \end{defn}
 
@@ -71,7 +71,9 @@ $!A, !B, \Gamma \Sequent \Delta$ with $\pheight{\pi'} \le
 \pheight{\pi}$. We do this by induction on $n = \pheight{\pi}$.
 
 If $n = 0$, $\pi$ consists of just an axiom: $!A \land !B, \Gamma
-\Sequent \Delta$. In \Log{G3c}, axioms are of the form $!C, \Gamma
+\Sequent \Delta$. If $\lfalse$ occurs in~$\Gamma$, the sequent $!A, !B, \Gamma
+\Sequent \Delta$ is again a bottom-left axiom. Otherwise the axiom is
+of the form $!C, \Gamma
 \Sequent \Delta, !C$ with $!C$ atomic. In other words, $!C$ can't be
 $!A \land !B$. If $!A \land !B, \Gamma \Sequent \Delta$ is an axiom,
 then some atomic $!C$ must be !!a{element} of both $\Gamma$
@@ -115,7 +117,7 @@ proof~$\pi'$. For instance, suppose $\pi$ ends in~\LeftR{\lif}:
 Here $!C \lif !D$ on the left is principal, and the context on the
 left is $!A \land !B, \Gamma'$ (i.e., $\Gamma = \Gamma', !C \lif !D$).
 The inductive hypothesis yields !!{proof}s $\pi_1'$ and $\pi_2'$ of 
-$!A \land !B, \Gamma' \Sequent \Delta, !C$ and $!A \land !B, \Gamma',
+$!A, !B, \Gamma' \Sequent \Delta, !C$ and $!A, !B, \Gamma',
 !D \Sequent \Delta$, respectively. These two sequents can again
 serve as premises for the \LeftR{\lif} rule to get~$\pi'$:
 \[
@@ -169,7 +171,7 @@ or $\lexists[x][!A(x)]$, respectively.
   ending in it has $\pheight{\pi_1} < \pheight{\pi}$. Moreover, the
   eigenvariable condition gives us that $a$ does not occur in
   $\Gamma$, $\Delta$, or $\lforall[x][!A(x)]$. Since we may assume that
-  $\pi_1$ is regular, $\Subst{\pi_1}{c}{a}$ is !!a{proof} of the same
+  $\pi_1$ is regular and that its eigenvariables are distinct from $a$ and~$c$, $\Subst{\pi_1}{c}{a}$ is !!a{proof} of the same
   !!{height} of $\Gamma \Sequent \Delta, !A(c)$ by
   \olref[qua]{lem:subst-regular}.
 
@@ -230,10 +232,11 @@ $\Gamma \Sequent \Delta, !A, !A$ or of $!A, !A, \Gamma \Sequent
 
 If $n=0$, $\pi$ is just an axiom. But if $\Gamma \Sequent \Delta, !A,
 !A$ is an axiom of~\Log{G3c}, so is $\Gamma \Sequent \Delta, !A$:
-either some atomic~$!C$ is !!a{element} of both $\Gamma$ and~$\Delta$,
-or $!A$ is atomic and !!a{element} of~$\Gamma$. The same reasoning
-applies if the end-sequent is $!A, !A, \Gamma \Sequent
-\Delta$.
+either $\lfalse$ occurs in~$\Gamma$, some atomic~$!C$ is !!a{element}
+of both $\Gamma$ and~$\Delta$, or $!A$ is atomic and !!a{element}
+of~$\Gamma$. The same reasoning applies if the end-sequent is
+$!A, !A, \Gamma \Sequent \Delta$: contracting two left occurrences
+of~$\lfalse$ still leaves a bottom-left axiom.
 
 If $n>0$, $\pi$ ends in some rule~$R$. If $!A$ is not principal in
 this last inference, we can obtain !!a{proof}~$\pi'$ as in the proof
@@ -335,7 +338,7 @@ Suppose $!A \ident \lforall[x][!B(x)]$ is principal on the right. Then $\pi$ end
 By \olref{lem:invert-quant}, there is !!a{proof}~$\pi_1'$ with
 !!{height} $\le \pheight{\pi_1}$ of $\Gamma \fCenter \Delta, !B(c),
 !B(a)$ for any~$c$ not occuring in $\Gamma \fCenter \Delta,
-\lforall[x][!B(x)], !B(a)$. We may assume that $\pi_1'$ is regular; so
+\lforall[x][!B(x)], !B(a)$. We may assume that $\pi_1'$ is regular and has no eigenvariable equal to $a$ or~$c$; so
 by \olref[qua]{lem:subst-regular} the !!{proof} $\Subst{\pi_1'}{a}{c}$
 is !!a{proof} of $\Gamma \fCenter \Delta, !B(a),
 !B(a)$ also of !!{height} $\le \pheight{\pi_1}$. Now the inductive
@@ -363,7 +366,7 @@ and principal on the right. Then $\pi$ looks as follows:
 \DisplayProof
 \]
 The inductive hypothesis applies to~$\pi_1$ and there is
-!!a{proof}s~$\pi_1'$ of $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
+!!a{proof}~$\pi_1'$ of $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
 !B(t)$. (Note that no inversion lemma is needed here!) The
 !!{proof}~$\pi'$ then is:
 \[

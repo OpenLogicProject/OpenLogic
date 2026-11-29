@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: sequent-calculus
-% Section: rules-G3c
+% Section: rules-G3i
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -39,14 +39,14 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \DisplayProof
 &
 \begin{tabular}[t]{@{}r@{}}
-\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter !A$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+\UnaryInf$ \Gamma \fCenter !A \lor !B$
 \DisplayProof
 \\[3ex]
-\Axiom$ \Gamma \fCenter \Delta, !B$
+\Axiom$ \Gamma \fCenter !B$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+\UnaryInf$ \Gamma \fCenter !A \lor !B$
 \DisplayProof\\[3ex]
 \end{tabular}
 \\[4ex]
@@ -61,7 +61,7 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \UnaryInf$ \Gamma \fCenter !A \lif !B $
 \DisplayProof
 \\[4ex]
-\Axiom$ !A(t), \lforall[x][!A(x)]\Gamma \fCenter \Delta$
+\Axiom$ !A(t), \lforall[x][!A(x)], \Gamma \fCenter \Delta$
 \RightLabel{\LeftR{\lforall}}
 \UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
 \DisplayProof
@@ -86,8 +86,10 @@ $\RightR{\forall}$ and $\LeftR{\exists}$, the !!{constant}~$a$ must
 not occur in the conclusion sequent. $\Gamma$ is a multisets of
 !!{formula}s, and $\Delta$ may be empty or contain a single
 !!{formula}. In axioms, the !!{formula}~$!C$ must be atomic.
-\Log{G1m} is \Log{G1i} without axioms $\lfalse, \Gamma \Sequent
-\Delta$.}
+The minimal calculus \Log{G3m} uses the nonempty-succedent
+fragment of \Log{G3i}, treats $\lnot !A$ as $!A\lif\lfalse$,
+and omits the primitive negation rules and the falsity axioms
+$\lfalse,\Gamma\Sequent\Delta$.}
 \ollabel{tab:G3i}
 \end{table}
 

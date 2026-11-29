@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: sequent-calculus
-% Section: rules-G3c
+% Section: rules-mG3i
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -54,14 +54,14 @@ $!C, \Gamma \Sequent \Delta, !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
 \DisplayProof
 \\[4ex]
-\Axiom$ !A(t), \lforall[x][!A(x)]\Gamma \fCenter \Delta$
+\Axiom$ !A(t), \lforall[x][!A(x)], \Gamma \fCenter \Delta$
 \RightLabel{\LeftR{\lforall}}
 \UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
 \DisplayProof
 &
 \Axiom$ \Gamma \fCenter !A(a) $
 \RightLabel{\RightR{\lforall}}
-\UnaryInf$ \Gamma \fCenter \lforall[x][!A(x)]$
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
 \DisplayProof
 \\[4ex]
 \Axiom$ !A(a), \Gamma \fCenter \Delta $
@@ -78,10 +78,11 @@ $!C, \Gamma \Sequent \Delta, !C$ & $\lfalse, \Gamma \Sequent \Delta$
 logic. In $\RightR{\forall}$ and $\LeftR{\exists}$, the
 !!{constant}~$a$ must not occur in the conclusion sequent.
 $\Gamma$~and $\Delta$ are multisets of !!{formula}s. In axioms, the
-!!{formula}~$!C$ must be atomic. \Log{mG1m} is
-\Log{mG1i} without axioms $\lfalse,
-\Gamma \Sequent \Delta$.}
-\ollabel{tab:G3c}
+!!{formula}~$!C$ must be atomic. The minimal calculus \Log{mG3m} uses the fragment of
+\Log{mG3i} with nonempty succedent multisets, treats $\lnot !A$
+as $!A\lif\lfalse$, and omits the primitive negation rules and
+the falsity axioms $\lfalse,\Gamma\Sequent\Delta$.}
+\ollabel{tab:mG3i}
 \end{table}
 
 \end{document}

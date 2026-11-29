@@ -12,7 +12,7 @@
 
 To give !!{proof}s of sequents it is typically convenient to work your
 way upwards from the end-sequent by selecting !!a{formula} in it as
-the active !!{formula} and writing the premises of the corresponding
+the principal !!{formula} and writing the premises of the corresponding
 rule on top of the sequent, then repeating the process until it leads
 to axioms. For instance, suppose we want to prove the sequent
 \[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
@@ -23,14 +23,14 @@ the $\RightR{\lif}$ rule of \Log{G1c},
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
 \DisplayProof\]
-suggests we should take $\Gamma = \{!C \lif (!D \lif !E)\}$, $\Delta =
+suggests we should take $\Gamma = \{(!C \land !D) \lif !E\}$, $\Delta =
 \emptyset$, $!A \ident !C$ and $!B \ident !D \lif !E$. So the last
 inference of a proof could be
 \[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-If we repeat this idea, focusing on $!D \lif !E$ as active formula, we
+If we repeat this idea, focusing on $!D \lif !E$ as principal formula, we
 generate
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
@@ -62,7 +62,7 @@ principal and the $\RightR{\land}$ rule gives us
 \RightLabel{\RightR{\land}}
 \BinaryInf$!D, !C \fCenter !E, !C \land !D$
 \Axiom$!D, !C, !E \fCenter !E$
-\RightLabel{\RightR{\lif}}
+\RightLabel{\LeftR{\lif}}
 \BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -87,6 +87,7 @@ as follows:
 \UnaryInf$!D, !C \fCenter !C$
 \RightLabel{\RightR{\Weakening}}
 \UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
 \]
 Overall, we have !!a{proof} in \Log{G1c} which looks like this:
 \[
@@ -104,7 +105,7 @@ Overall, we have !!a{proof} in \Log{G1c} which looks like this:
 \BinaryInf$!D, !C \fCenter !E, !C \land !D$
 \Axiom$!E \fCenter !E$
 \RightLabel{\LeftR{\Weakening}}
-\UnaryInf$!C, !E \fCenter !C$
+\UnaryInf$!C, !E \fCenter !E$
 \RightLabel{\LeftR{\Weakening}}
 \UnaryInf$!D, !C, !E \fCenter !E$
 \RightLabel{\LeftR{\lif}}
@@ -124,12 +125,12 @@ is \emph{schematic}.
 In \Log{G3c}, axioms are sequents of the form $!A, \Gamma \Sequent
 \Delta, !A$ where $!A$ must be atomic. So although $!D, !C \Sequent
 !E, !C$ looks like an axiom of \Log{G3c} ($\Gamma = \{!D\}$; $\Delta =
-\{!E\}$), it is only \emph{really} an axiom if $!C$ in fact is atomic.
-Our proof fragment is only a complete proof in \Log{G3c} if $!C$,
+\{!E\}$), it is certainly an axiom if $!C$ in fact is atomic.
+Our proof fragment is a complete proof in \Log{G3c} if $!C$,
 $!D$, and $!E$ are atomic !!{formula}s.
 
 Although we haven't, strictly speaking, shown that
-\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+\[\Log{G3c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
 !E),\] in practice this is all we need to do (and can do). That's
 because every sequent of the form $!A, \Gamma \Sequent \Delta, !A$ is
 provable in \Log{G3c}, even if $!A$ itself is not atomic. We can show
@@ -139,17 +140,17 @@ this by induction on the depth~$\depth{!A}$ of~$!A$.
 The \emph{depth}~$\depth{!A}$ of !!a{formula} is defined as follows:
 \begin{enumerate}
   \item If $!A$ is atomic, $\depth{!A} = 0$.
-  \item If $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$, or 
-  $!A \ident \lexists[x][A]$, then $\depth{!A} = \depth{!B} + 1$.
+  \item If $!A \ident \lnot !B$, $!A \ident \lforall[x][!B]$, or 
+  $!A \ident \lexists[x][!B]$, then $\depth{!A} = \depth{!B} + 1$.
   \item If $!A \ident (!B \land !C)$, $(!B \lor !C)$, or $(!B \lif
   !C)$, then $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$.
 \end{enumerate}
 \end{defn}
 
 It is not hard to prove that $\depth{A(x)} = \depth{A(t)}$ for any
-term~$t$. The important fact for us is that in any rule, the depth of
-the principal !!{formula} is always greater than the depth of the
-active !!{formula}s. For instance, we have:
+term~$t$. The important fact for us is that in any logical rule, the depth of
+the principal !!{formula} is greater than the depth of the
+active !!{formula}s other than retained copies of the principal !!{formula}. For instance, we have:
 \begin{align*}
 \depth{P(x)} = \depth{P(a)} & = 0,\\
 \depth{\lforall[x][P(x)]} & = 1,\\
@@ -168,7 +169,7 @@ in which all axioms are atomic.
   atomic and $!A \Sequent !A$ already is a !!{proof} in~\Log{G1c} of
   the required form. If $\depth{!A} > 0$, $!A$ is constructed from
   !!{formula}s of lower depth, e.g, $!A \ident \lnot !B$, $!A \ident
-  (!B \land !C)$, or $!A \ident \lforall[x][A(x)]$. The inductive
+  (!B \land !C)$, or $!A \ident \lforall[x][!B(x)]$. The inductive
   hypothesis is that for all $!D$ with $\depth{!D} < \depth{!A}$,
   $\Log{G1c} \Proves !D \Sequent !D$ from atomic axioms.
 
@@ -197,26 +198,26 @@ in which all axioms are atomic.
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$!B, \fCenter !B$
+  \Deduce$!B \fCenter !B$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !B$
+  \UnaryInf$!B, !C \fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C\fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
   \AxiomC{}
   \RightLabel{$\pi_2$}
-  \Deduce$!C, \fCenter !C$
+  \Deduce$!C \fCenter !C$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !C$
+  \UnaryInf$!B, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
   \RightLabel{\RightR{\land}}
-  \BinaryInf$!B \land !C \fCenter !B \land !C$
+  \BinaryInf$!B \land !C, !B \land !C \fCenter !B \land !C$
   \RightLabel{\LeftR{\Contraction}}
-  \UnaryInf$!B \land !C \fCenter !B$
+  \UnaryInf$!B \land !C \fCenter !B \land !C$
   \DisplayProof
   \]
 
@@ -260,15 +261,16 @@ For our purposes, we could also have used the !!{proof}
 \]
 in the case where $!A \ident \lnot !B$. However, there are sequent
 systems in which this wouldn't have worked. The intuitionistic
-sequent calculus \Log{G1i} is like \Log{G1c}, except it restricts all
-sequents to at most one !!{formula} on the right side of a sequent. If
-$\Delta = \emptyset$, then the first !!{proof} would also be
-!!a{proof} in~\Log{G1i}, but the second would not be, since
+sequent calculus \Log{G1i} restricts all sequents to at most one
+!!{formula} on the right. It also changes the first premise of
+$\LeftR{\lif}$ to $\Gamma \Sequent !A$, without the side succedent. If
+the sub-!!{proof}~$\pi_1$ has at most one !!{formula} in every succedent,
+then the first !!{proof} would also be !!a{proof} in~\Log{G1i}, but the second would not be, since
 one sequent contains both $!B$ and~$\lnot !B$ on the right.
 
 Note that even in \Log{G1c} we could not have used an alternate order
 of rules in the case where $!A \ident \lforall[x][!B(x)]$. The
-following is \emph{not} !!a{proof}
+following is \emph{not} !!a{proof} when $x$ occurs free in~$!B(x)$
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -279,7 +281,7 @@ following is \emph{not} !!a{proof}
   \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
   \DisplayProof
 \]
-since the eigenvariable condition on~$\RightR{\lforall}$ is violated.
+since then the eigenvariable condition on~$\RightR{\lforall}$ is violated.
 
 \begin{prop}\ollabel{prop:G3c-axioms}
 Any sequent of the form $!A, \Gamma
@@ -294,12 +296,12 @@ we must be careful with the inductive hypothesis. The case where $n =
 \Gamma \Sequent \Delta, !A$ is an axiom of~\Log{G3c}.
 
 Now suppose $n>0$. Again we distinguish cases. The inductive
-hypothesis is: for all $D!$ with $\depth{!D} < n$, and all $\Pi$
+hypothesis is: for all $!D$ with $\depth{!D} < n$, and all $\Pi$
 and $\Lambda$, $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$. Here
 is the case for $!A \ident (!B \land !C)$. We use the inductive
 hypothesis twice: once for $!D = !B$, $\Pi = !C, \Gamma$, and $\Lambda
 = \Delta$ to get !!a{proof}~$\pi_1$ of $!B, !C, \Gamma \Sequent
-\Delta, !B$, and once for $!D = !C$, $\Pi = !B, \Lambda$, and $\Lambda
+\Delta, !B$, and once for $!D = !C$, $\Pi = !B, \Gamma$, and $\Lambda
 = \Delta$ to get !!a{proof}~$\pi_2$ of $!B, !C, \Gamma \Sequent
 \Delta, !C$. Here is the !!{proof} of~$!B \land !C, \Gamma \Sequent
 \Delta, !B \land !C$:
@@ -319,7 +321,7 @@ hypothesis twice: once for $!D = !B$, $\Pi = !C, \Gamma$, and $\Lambda
 \DisplayProof
 \]
 
-For $!A \ident \lforall[x][!B(x)]$, pick !!a{constant} not
+For $!A \ident \lforall[x][!B(x)]$, pick !!a{constant}~$c$ not
 in~$\lforall[x][!B(x)]$, $\Gamma$, or~$\Delta$. Apply the inductive
 hypothesis for $!D = !B(c)$, $\Pi = \lforall[x][!B(x)], \Gamma$
 and $\Lambda = \Delta$. This gives !!a{proof}~$\pi_1$ of $!B(c),
