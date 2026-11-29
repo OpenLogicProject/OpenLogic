@@ -15,7 +15,7 @@ Developing mathematics in this theory involves a number of things.
 First, it requires a set of axioms for the relation~$\in$.  A number
 of different axiom systems have been developed, sometimes with
 conflicting properties of~$\in$.  The axiom system known as
-$\Log{ZFC}$, Zermelo--Fraenkel set theory with the axiom of choice
+$\Log{ZFC}$, Zermelo--Fraenkel set theory with the axiom of choice,
 stands out: it is by far the most widely used and studied, because it
 turns out that its axioms suffice to prove almost all the things
 mathematicians expect to be able to prove.  But before that can be
@@ -84,8 +84,8 @@ either !!{element}s of~$X$ or !!{element}s of~$Y$, and the
 this doesn't allow us to use $x \cup y$ or $\Pow{x}$ as if they were
 terms: we can only use the entire !!{formula}s that define the
 relations $X \cup Y = Z$ and $\Pow{X} = Y$. In fact, we do not know
-that these relations are ever satisfied, i.e., we do not know that
-unions and power sets always exist. For instance, the !!{sentence}
+from these definitions alone that the relations have a satisfying
+output for every input, i.e., that unions and power sets always exist. For instance, the !!{sentence}
 $\lforall[x][\lexists[y][\Pow{x} = y]]$ is another axiom
 of~$\Log{ZFC}$ (the power set axiom).
 
@@ -100,7 +100,7 @@ relation $\tuple{x, y} = z$, i.e., $\{\{x\}, \{x, y\}\} = z$:
   \lforall[v][(v \in u \liff (v = x \lor v = y))]))]
 \]
 This says that the !!{element}s~$u$ of~$z$ are exactly those sets which
-either have $x$ as its only !!{element} or have $x$ and~$y$ as its
+either have $x$ as their only !!{element} or have $x$ and~$y$ as their
 only !!{element}s (in other words, those sets that are either identical
 to $\{x\}$ or identical to $\{x, y\}$).  Once we have this, we can say
 further things, e.g., that $X \times Y = Z$:
@@ -148,8 +148,9 @@ there is no !!{injective} function from $\Pow{X}$ to $X$:
 
 One might think that set theory requires another axiom that guarantees
 the existence of a set for every defining property. If $!A(x)$ is a
-formula of set theory with the variable~$x$ free, we can consider the
-!!{sentence}
+formula of set theory with the variable~$x$ free, choose $y$ not
+occurring in $!A(x)$. We can consider the universal closure, over any
+remaining free parameters, of the following !!{formula}
 \[
 \lexists[y][\lforall[x][(x \in y \liff !A(x))]].
 \]
@@ -164,7 +165,8 @@ comprehension principle states
 i.e., it states the existence of a set of all sets that are not
 !!{element}s of themselves. No such set can exist---this is Russell's
 Paradox.  $\Log{ZFC}$, in fact, contains a restricted---and
-consistent---version of this principle, the separation principle:
+consistent---version of this principle, the separation principle
+(again taking universal closure over any remaining free parameters):
 \[
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
       !A(x)))]]].
