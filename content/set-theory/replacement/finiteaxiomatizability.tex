@@ -6,30 +6,30 @@
 \olsection{Appendix: Finite axiomatizability}
 We close this chapter by extracting some results from Replacement. The first result is due to \citet{Montague1961}; note that it is not a proof \emph{within} $\ZF$, but a proof \emph{about} $\ZF$:
 \begin{thm}\ollabel{zfnotfinitely}
-	$\ZF$ is not finitely axiomatizable. More generally: if $\Th{T}$ is finite and $\Th{T} \Proves \ZF$, then $\Th{T}$ is inconsistent.
+	If $\ZF$ is consistent, it is not finitely axiomatizable. More generally: if $\Th{T}$ is finite and $\Th{T} \Proves \ZF$, then $\Th{T}$ is inconsistent.
 	
 	(Here, we tacitly restrict ourselves to first-order sentences whose only non-logical primitive is $\in$, and we write $\Th{T} \Proves \ZF$ to indicate that $\Th{T} \Proves \phi$ for all $\phi \in \ZF$.)
 \end{thm}
 \begin{proof}
-	Fix finite $\Th{T}$ such that $\Th{T} \Proves \ZF$. So, $\Th{T}$ proves Reflection, i.e.\ \olref[sth][replacement][ref]{reflectionschema}. Since $\Th{T}$ is finite, we can rewrite it as a single conjunction, $\theta$. Reflecting with this formula, $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$. Since trivially $\Th{T} \Proves \theta$, we find that $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$. 
+	Fix finite $\Th{T}$ such that $\Th{T} \Proves \ZF$. So, $\Th{T}$ proves Reflection, i.e.\ \olref[sth][replacement][ref]{reflectionschema}. Since $\Th{T}$ is finite, we can rewrite it as a single conjunction, $\theta$. Reflecting with this formula above stage $0$, $\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff \theta^{V_\beta}))$. Since trivially $\Th{T} \Proves \theta$, we find that $\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$. 
 	
 	Now, let $\psi(X)$ abbreviate:
 	\[
-		\theta^X \land X\text{ is transitive} \land (\forall Y \in X)(Y\text{ is transitive}\lif \lnot \theta^{Y})
+		\theta^X \land X\ne\emptyset \land X\text{ is transitive} \land (\forall Y \in X)((Y\ne\emptyset\land Y\text{ is transitive})\lif \lnot \theta^{Y})
 	\]
-	roughly this says: $X$ is a transitive model of $\theta$, and $\in$-minimal in this regard. Now, recalling that $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$, by basic facts about ranks within $\ZF$ and hence within $\Th{T}$, we have:
+	roughly this says: $X$ is a transitive model of $\theta$, and $\in$-minimal in this regard. Now, recalling that $\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$, by basic facts about ranks within $\ZF$ and hence within $\Th{T}$, we have:
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	Using the first conjunct of $\psi(X)$, whenever $\Th{T} \Proves \sigma$, we have that $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. So, by \eqref{Mpsi}:
+	Using the first two conjuncts of $\psi(X)$, whenever $\Th{T} \Proves \sigma$, we have that $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. So, by \eqref{Mpsi}:
 	\begin{align*}
 		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
 	\intertext{Using this, and \eqref{Mpsi} again:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{In particular, then:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ is transitive})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\ne\emptyset\land N\text{ is transitive})^M \land (\theta^N)^M))
 	\intertext{So, by elementary reasoning concerning transitivity:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ is transitive} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\ne\emptyset\land N\text{ is transitive} \land \theta^N))
 	\end{align*} 
 	So that $\Th{T}$ is inconsistent.\footnote{This ``elementary reasoning'' involves proving certain ``absoluteness facts'' for transitive sets.}
 \end{proof}
@@ -68,6 +68,6 @@ As remarked in \olref[sth][replacement][absinf]{sec}, this shows that Replacemen
 	%	\[
 	%		S = \Setabs{x \in A}{\phi^{V_\alpha}(x)}
 	%	\]
-	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A)$.
+	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A))$.
 
 \end{document}
