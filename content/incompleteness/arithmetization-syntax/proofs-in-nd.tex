@@ -22,7 +22,11 @@ number indicating the type of the last inference.
 \end{explain}
 
 \begin{defn}
-  If $\delta$ is !!a{derivation} in natural deduction, then $\Gn{\delta}$ is
+  Before coding a natural deduction !!{derivation}, rename positive
+  numerical labels so that distinct discharge inferences have distinct
+  labels. A label on an assumption refers to that inference, and occurs
+  only in the premises where that rule permits discharge. This renaming
+  changes no formula or discharge relation. Then $\Gn{\delta}$ is
   defined inductively as follows:
   \begin{enumerate}
   \item 
@@ -99,6 +103,16 @@ sketch how to do this.  The goal is to show that the relation
 recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
 \end{explain}
 
+Let $\fn{Node}(d)$ be the primitive recursive predicate
+\[
+\fn{Seq}(d)\land
+[((d)_0=0\land\len{d}=3)\lor
+ ((d)_0\leq3\land\len{d}=(d)_0+4)].
+\]
+It checks the exact tuple shape for an assumption or an inference.
+Each rule test below also requires $\fn{Node}(d)$ and
+$\fn{Node}((d)_i)$ for every immediate subderivation, $1\leq i\leq(d)_0$.
+
 \begin{prop}
   The following relations are primitive recursive:
   \begin{enumerate}
@@ -122,15 +136,16 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
     !!{derivation}s is a special case of the coding of trees introduced in
     \olref[cmp][rec][tre]{sec}, so the primitive recursive function
     $\fn{SubtreeSeq}(d)$ gives a sequence of G\"odel numbers of all
-    sub-!!{derivation}s of~$d$ (of length at most $d$). So we can
+    sub-!!{derivation}s of~$d$. This list may contain repetitions, so we can
     define
     \[
-    \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
+    \fn{Assum}(x, d, n) \defiff \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
     \]
   \item We want to show that $\fn{Discharge}(x, d, n)$, which holds if
     all assumptions with label~$n$ in the !!{derivation} with G\"odel
-    number~$d$ all are the !!{formula} with G\"odel number~$x$.  But
+    number~$d$ are the !!{formula} with G\"odel number~$x$, is primitive
+    recursive. But
     this relation holds iff $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
       = x)}$.
   \end{enumerate}
@@ -139,7 +154,7 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
 \begin{prop}
   \ollabel{prop:followsby}
   The property $\fn{Correct}(d)$ which holds iff the last inference in
-  the !!{derivation}~$\delta$ with G\"odel number~$d$ is correct, is
+  the !!{derivation}~$\delta$ with G\"odel number~$d$ is correct is
   primitive recursive.
 \end{prop}
 
@@ -181,7 +196,7 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   i.e., $n=0$.  However, $!A$ must be of the form $\eq[t][t]$, for a
   closed term~$t$. Here, a primitive recursive definition is
   \begin{multline*}
-    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=15 \land {}\\
     \bexists{t<d}{(\fn{ClTerm}(t) \land 
       \fn{EndFmla}(d) = {}\\
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
@@ -193,8 +208,11 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   assumption in~$\delta$ labelled~$n$ is of the form~$!A$.  We can
   express this primitive recursively by
   \begin{multline*}
-    (d)_0 = 1 \land {}\\
-    \bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\
+    (d)_0 = 1 \land \fn{LastRule}(d)=5 \land {}\\
+    \bexists{a<d}{((\fn{DischargeLabel}(d)=0 \lor
+      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d))) \land {}}\\
+      (\fn{DischargeLabel}(d)=0 \lor
+      \fn{Assum}(a,(d)_1,\fn{DischargeLabel}(d))) \land {}\\
       \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
       \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
@@ -207,7 +225,7 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   $\lexists[x][!A]$ is the conclusion of the last inference.  So,
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ holds iff
   \begin{multline*}
-    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=13 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
           (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
     \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
@@ -216,11 +234,11 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
 
   We then define $\fn{Correct}(d)$ as
   \begin{multline*}
-    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
-    (\fn{LastRule}(d) = 1 \land
+    \fn{Node}(d)\land\fn{Sent}(\fn{EndFmla}(d)) \land {}\\
+    [(\fn{LastRule}(d) = 1 \land
     \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
-    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
   \end{multline*}
   The first line ensures that the end-!!{formula} of~$d$ is a
   sentence. The last line covers the case where $d$ is just an
@@ -248,8 +266,8 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
 
 \begin{prop}
   \ollabel{prop:deriv}
-  The relation $\fn{Deriv}(d)$ which holds if $d$ is the G\"odel
-  number of a correct !!{derivation}~$\delta$, is primitive recursive.
+  The relation $\fn{Deriv}(d)$ which holds iff $d$ is the G\"odel
+  number of a correct !!{derivation}~$\delta$ is primitive recursive.
 \end{prop}
 
 \begin{proof}
@@ -258,20 +276,35 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
   iff
   \[
-  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
+  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
   \]
+
+  Here $\fn{Labels}(d)$ checks the labelling convention in the coding
+  definition. Positive inference labels must occur only on discharge
+  rules, and each such label belongs to just one inference occurrence.
+  Every assumption with that label must lie above that inference in a
+  premise from which the rule permits discharge: for $\Elim{\lor}$ these
+  are its second and third premises, and for $\Elim{\lexists}$ its second
+  premise. An assumption whose positive label has no matching inference
+  in the tree is still open in this subderivation.
+  This is a primitive recursive test: enumerate node occurrences by
+  paths of child indices of length at most $d$, and compare their labels
+  and ancestor paths. Genuine child codes are smaller than parent codes,
+  so this bound includes every occurrence. Unlike the cumulative
+  subtree list, occurrence paths distinguish separate copies of a
+  subtree.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:openassum} The relation $\fn{OpenAssum}(z, d)$ that
-  holds if $z$ is the G\"odel number of !!a{undischarged} assumption~$!A$
-  of the !!{derivation}~$\delta$ with G\"odel number~$d$, is primitive
+  holds iff $z$ is the G\"odel number of !!a{undischarged} assumption~$!A$
+  of the !!{derivation}~$\delta$ with G\"odel number~$d$ is primitive
   recursive.
 \end{prop}
 
 \begin{proof}
   An occurrence of an assumption is !!{discharged} if it occurs with
-  label~$n$ in a sub-!!{derivation} of~$\delta$ that ends in a rule
+  a positive label~$n$ in a sub-!!{derivation} of~$\delta$ that ends in a rule
   with discharge label~$n$. So $!A$ is !!a{undischarged} assumption
   of~$\delta$ if at least one of its occurrences is not !!{discharged}
   in~$\delta$. We must be careful: $\delta$ may contain both
@@ -281,25 +314,28 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   \delta$, $\delta_k$ is the assumption $\Discharge{!A}{n}$
   (for some~$n$), and $\delta_{i+1}$ is an immediate sub-!!{derivation}
   of~$\delta_i$. If such a sequence exists in which no $\delta_i$
-  ends in an inference with discharge label~$n$, then $!A$ is
+  ends in an inference with positive discharge label~$n$, then $!A$ is
   !!a{undischarged} assumption of~$\delta$.
 
   The primitive recursive function $\fn{SubtreeSeq}(d)$ provides us
   with a sequence of G\"odel numbers of all sub-!!{derivation}s
-  of~$\delta$. Any sequence of G\"odel numbers of sub-!!{derivation}s
-  of~$\delta$ is a subsequence of it. Being a subsequence of is a
-  primitive recursive relation: $\fn{Subseq}(s, s')$ holds iff
+  of~$\delta$. We can test primitive recursively whether every entry
+  of a sequence occurs in this list: $\fn{AllIn}(s, s')$ holds iff
   $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$. Being an
   immediate sub-!!{derivation} is as well: $\fn{Subderiv}(d, d')$ iff
-  $\bexists{j<(d')_0}{d = (d')_j}$. So we can define
+  $\bexists{j<(d')_0}{d = (d')_{j+1}}$. So we can define
   $\fn{OpenAssum}(z, d)$ by
   \begin{multline*}
-    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
+    \bexists{s\leq\fn{SubtreeSeq}(d)}{(\fn{Seq}(s)\land\len{s}>0\land\fn{AllIn}(s, \fn{SubtreeSeq}(d))
       \land (s)_0 = d \land {}} \\
     \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
       \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\
-      \fn{DischargeLabel}((s)_i) \neq n))).
+      (n=0\lor\fn{DischargeLabel}((s)_i) \neq n)))).
   \end{multline*}
+  The separate $\fn{Subderiv}$ tests impose the path order. The
+  bound is sufficient because every root-to-leaf path has an
+  order-preserving occurrence in the cumulative subtree list, so its
+  prime-power code is at most the code of that list.
 \end{proof}
 
 \begin{prop}

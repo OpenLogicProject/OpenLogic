@@ -11,13 +11,14 @@
 
 \begin{explain}
 It is often useful to define a function as the least number satisfying
-some property or relation~$P$. If $P$ is decidable, we can compute
-this function simply by trying out all the possible numbers, $0$, $1$,
-$2$, \dots, until we find the least one satisfying~$P$.  This kind of
-unbounded search takes us out of the realm of primitive recursive
-functions. However, if we're only interested in the least number
-\emph{less than some independently given bound}, we stay primitive
-recursive. In other words, and a bit more generally, suppose we have a
+some property or relation~$P$. If $P$ is decidable, we can search for such a number by trying
+$0$, $1$, $2$, \dots, and return the least one satisfying~$P$ if one
+exists; otherwise the search does not terminate. This kind of
+unbounded search can take us out of the realm of primitive recursive
+functions. If $P$ is primitive recursive and we are only interested
+in the least number \emph{less than some independently given bound},
+with a specified default when no witness exists, the resulting
+function is primitive recursive. In other words, and a bit more generally, suppose we have a
 primitive recursive relation~$R(x,z)$. Consider the function that maps
 $x$ and~$y$ to the least $z < y$ such that $R(x, z)$. It, too, can be
 computed, by testing whether $R(x, 0)$, $R(x, 1)$, \dots, $R(x, y-1)$.
@@ -47,7 +48,7 @@ $m_R(\vec{x}, y+1) = y$.
 \item There is no $z < y+1$ such that $R(\vec{x}, z)$, then
 $m_R(\vec{x}, y+1) = y+1$.
 \end{enumerate}
-So we can define $m_R(\vec x, 0)$ by primitive recursion as follows:
+So we can define $m_R$ by primitive recursion as follows:
 \begin{align*}
 m_R(\vec{x}, 0) & = 0\\
 m_R(\vec{x}, y+1) & =

@@ -10,7 +10,7 @@
 \olsection{Sequences}
 
 The set of primitive recursive functions is remarkably robust. But we
-will be able to do even more once we have developed a adequate means
+will be able to do even more once we have developed an adequate means
 of handling \emph{sequences}. We will identify finite sequences of
 natural numbers with natural numbers in the following way: the
 sequence $\langle a_0, a_1, a_2, \dots, a_k \rangle$ corresponds to
@@ -116,6 +116,16 @@ $\fn{element}(s,i)$, and $\tuple{s_0, \dots, s_k}$ to abbreviate
 Note that if $s$ has length~$k$, the elements of $s$ are
 $(s)_0$, \dots,~$(s)_{k-1}$.
 
+Not every natural number is the code of a sequence. The primitive
+recursive predicate $\fn{Seq}(s)$ tests this:
+\[
+\fn{Seq}(s) \defiff s=0 \lor
+  s=\prod_{i<\len{s}} p_i^{(s)_i+1}.
+\]
+The empty product is $1$, so both codes for the empty sequence are
+included. The equality excludes extra prime factors and gaps in the
+initial sequence of primes.
+
 \begin{prop}
 The function $\fn{concat}(s,t)$, which concatenates two
 sequences, is primitive recursive.
@@ -148,7 +158,11 @@ to some number~$x$. Then $s$ has at most $k$ prime factors, each at
 most~$p_{k-1}$, and each raised to at most $x+1$ in the prime
 factorization of~$s$. In other words, if we define
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) =
+\begin{cases}
+1 & \text{if $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{if $k>0$}.
+\end{cases}
 \]
 then the numeric code of the sequence~$s$ described above is at
 most~$\fn{sequenceBound}(x,k)$.
@@ -158,7 +172,8 @@ functions using bounded search. For example, we can define
 $\fn{concat}$ using bounded search. All we need to do is write down a
 primitive recursive \emph{specification} of the object (number of the
 concatenated sequence) we are looking for, and a bound on how far to
-look. The following works:
+look. If $\len{t}=0$, set $\fn{concat}(s,t)=s$. For $\len{t}>0$,
+the following works:
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
@@ -188,8 +203,8 @@ with the property that
 \begin{prop}
   \ollabel{prop:subseq}
   The function $\fn{subseq}(s, i, n)$ which returns the subsequence
-  of $s$ of length~$n$ beginning at the $i$th element, is primitive
-  recursive.
+  of $s$ of length~$n$ beginning at the $i$th element when
+  $i+n\leq\len{s}$, and returns $0$ otherwise, is primitive recursive.
 \end{prop}
 
 \begin{proof}

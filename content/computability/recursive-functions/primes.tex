@@ -13,9 +13,9 @@ Bounded quantification and bounded minimization provide us with a good
 deal of machinery to show that natural functions and relations are
 primitive recursive. For example, consider the relation ``$x$
 divides $y$'', written $x \mid y$.  The relation $x \mid y$ holds if
-division of $y$ by~$x$ is possible without remainder, i.e., if $y$ is
-an integer multiple of~$x$.  (If it doesn't hold, i.e., the remainder
-when dividing $y$ by $x$ is $> 0$, we write $x \nmid y$.) In other
+$y$ is an integer multiple of~$x$. When $x>0$, this says that division
+of $y$ by~$x$ is possible without remainder. (If $x \mid y$ does not
+hold, we write $x \nmid y$.) In other
 words, $x \mid y$ iff for some~$z$, $x \cdot z = y$.  Obviously, if
 such a $z$ exists, there is one that is $\leq y$. So, we have that $x \mid y$
 iff for some $z \le y$, $x \cdot z = y$.  We can define the relation
@@ -41,7 +41,7 @@ and is thus primitive recursive.
 The primes are $2$, $3$, $5$, $7$, $11$, etc. Consider the function
 $p(x)$ which returns the $x$th prime in that sequence, i.e., $p(0) =
 2$, $p(1) = 3$, $p(2) = 5$, etc. (For convenience we will often write
-$p(x)$ as $p_x$ ($p_0=2$, $p_1=3$, etc.)
+$p(x)$ as $p_x$ ($p_0=2$, $p_1=3$, etc.))
 
 If we had a function
 $\fn{nextPrime(x)}$, which returns the first prime number larger
@@ -58,10 +58,11 @@ Euclid: there is always a prime number between $x$ and $\fact{x}+1$.
   \fn{nextPrime(x)} =
   \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
-This shows, that $\fn{nextPrime}(x)$ and hence $p(x)$ are (not just
+This shows that $\fn{nextPrime}(x)$ and hence $p(x)$ are (not just
 computable but) primitive recursive.
 
-(If you're curious, here's a quick proof of Euclid's theorem. Suppose
+(If you're curious, here's a quick proof of Euclid's theorem. For
+$x=0$ or $x=1$, the prime $2$ has the required property. Otherwise, suppose
 $p_n$ is the largest prime $\le x$ and consider the product $p =
 p_0\cdot p_1 \cdot \dots \cdot p_n$ of all primes~$\le x$. Either
 $p+1$ is prime or there is a prime between $x$ and~$p+1$.  Why?
