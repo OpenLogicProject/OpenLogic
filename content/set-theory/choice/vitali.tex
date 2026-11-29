@@ -26,8 +26,8 @@ set-theoretic aspects of the proof of Vitali's Paradox and the
 Banach-Tarski Paradox are very similar. The essential difference
 between the results is just that Banach-Tarski considers a
 \emph{finite} decomposition, whereas Vitali's Paradox considers a
-\emph{countably infinite} decomposition.  As \citet{Weston2003}
-puts it, Vitali's Paradox ``is certainly not nearly as striking as the
+\emph{countably infinite} decomposition.  Describing his circle-with-spokes example, \citet[p.~2]{Weston2003}
+observes that it ``is certainly not nearly as striking as the
 Banach--Tarski paradox, but it does illustrate that geometric
 paradoxes can  happen even in `simple' situations.'' 
 
@@ -196,9 +196,11 @@ points. Applying our division of $F$ to the surface of the sphere, as
 in \olref{pseudobanachtarski}, we split that surface (minus the countably many points fixed by some
 non-trivial rotation in~$F$, which need separate treatment) into four pieces,
 which we can ``move around'' to obtain two copies of the surface of
-the sphere. And this establishes \citep{Hausdorff1914}:
+the sphere with the exceptional points removed. This is Hausdorff's
+Paradox \citep{Hausdorff1914}. A separate argument absorbs those points,
+giving the following result \citep[Theorem 5.1]{Weston2003}:
 
-\begin{thm}[Hausdorff's Paradox (in $\ZFC$)] 
+\begin{thm}[Banach--Tarski Paradox for the sphere (in $\ZFC$)] 
 The surface of any sphere can be decomposed into finitely many pieces,
 which can be reassembled (by rotation and transportation) to form two
 disjoint copies of that sphere.
@@ -218,7 +220,7 @@ algebraic cake. Hence Weston writes:
 That is: whether we can offer a \emph{finite} decomposition (as in
 Banach--Tarski) or a \emph{countably infinite} decomposition (as in
 Vitali's Paradox) comes down to certain group-theoretic facts about
-working in two-dimension or three-dimensions.
+working in two dimensions or three dimensions.
 
 Admittedly, this last observation slightly spoils the joke at the end
 of \olref[banach]{sec}. Since it is  two dimensional,
@@ -228,10 +230,10 @@ Banach-Tarski''. To repair the joke, one must write in three
 dimensions. We leave this as an exercise for the reader.
 
 One final comment. In \olref[banach]{sec}, we mentioned that the
-``pieces'' of the sphere one obtains cannot be \emph{measurable}, but
-must be unpicturable ``infinite scatterings''. The same is true of our
-use of Choice in obtaining \olref{pseudobanachtarski}. And this is all
-worth explaining.
+pieces of the sphere one obtains cannot all be \emph{measurable}.
+For the particular Vitali pieces used in obtaining
+\olref{pseudobanachtarski}, each piece is nonmeasurable with respect
+to normalized rotation-invariant length measure. This is worth explaining.
 
 Again, we must sketch some background (but this is \emph{just} a
 sketch; you may want to consult a textbook entry on \emph{measure}).
@@ -241,13 +243,16 @@ are not essential, except that the function $\mu$ must obey the
 principle of countable additivity: the measure of a countable union of
 disjoint sets is the sum of their individual measures, i.e.,
 $\mu(\bigcup_{n < \omega} X_n) = \sum_{n < \omega}\mu(X_n)$ whenever
-the $X_n$s are disjoint. To say that a set is ``unmeasurable'' is to
-say that no measure can be suitably assigned. Now, using our
+the $X_n$s are disjoint. To say that a set is ``unmeasurable'' relative to a specified measure
+is to say that it lies outside that measure's domain of measurable
+sets. Now, using our
 $\rotationsgroup$ from before:
 
 \begin{cor}[Vitali]
-Let $\mu$ be a measure such that $\mu(\onesphere) = 1$, and such that
-$\mu(X) = \mu(Y)$ if $X$ and $Y$ are congruent. Then
+Let $\mu$ be a measure on a $\sigma$-algebra of subsets of
+$\onesphere$ that is closed under rotations, with $\mu(\onesphere)=1$
+and $\mu(\funimage{\rho}{X})=\mu(X)$ for every measurable $X$ and
+every rotation $\rho$. Then
 $\funimage{\rho}{C}$ is unmeasurable for all $\rho \in
 \rotationsgroup$. 
 \end{cor}
