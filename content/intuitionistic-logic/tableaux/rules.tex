@@ -16,7 +16,7 @@ In each case, the rule applied to a signed !!{formula}
 $\sFmla{S}{!A}[\sigma]$ produces new !!{formula}s that are also
 prefixed by~$\sigma$. This should be intuitively clear: e.g., if $!A
 \land !B$ is true at (a world named by)~$\sigma$, then $!A$ and $!B$
-are true at~$\sigma$ (and not at any other world). We collect the
+are true at~$\sigma$; this rule keeps the same prefix. We collect the
 rules for $\land$ and $\lor$ in \olref{tab:prop-rules}.
 
 \begin{table}
@@ -73,7 +73,7 @@ the branch is closed only if $*$ is the empty sequence.
 
 In addition, a branch is closed if it contains~$\sFmla{\True}{\bot}[\sigma]$.
 
-The rules for setting up assumptions is also as for ordinary
+The rules for setting up assumptions are also the same as for ordinary
 !!{tableau}s, except that for assumptions we always use the
 prefix~$1$. (It does not matter which prefix we use, as long as it's
 the same for all assumptions.) So, e.g., we say that
@@ -87,17 +87,17 @@ iff there is a closed tableau for the assumptions
 \]
 
 For the conditional~$\lif$, the rules differ from the classical and
-modal cases. The $\TRule{\lif}{\True}$ rule extends a branch
+modal cases. The $\TRule{\True}{\lif}$ rule extends a branch
 containing $\sFmla{\True}{!A \lif !B}[\sigma]$ by
-$\sFmla{\True}{!A}[\sigma.{*}]$ and $\sFmla{\False}{!B}[\sigma.{*}]$ on two
+$\sFmla{\False}{!A}[\sigma.{*}]$ and $\sFmla{\True}{!B}[\sigma.{*}]$ on two
 different branches. It can only be applied for a prefix~$\sigma.{*}$
 which \emph{already} occurs on the branch in which it is applied.
 Let's call such a prefix ``used'' (on the branch). (Since $\sigma.{*}$
 includes $\sigma$ itself, the rule can always be applied by adding the
-prefixed signed formulas $\sFmla{\True}{!A}[\sigma]$ and
-$\sFmla{\False}{!B}[\sigma]$ on separate branches.)
+prefixed signed formulas $\sFmla{\False}{!A}[\sigma]$ and
+$\sFmla{\True}{!B}[\sigma]$ on separate branches.)
 
-The $\TRule{\lif}{\False}$ rule extends a branch containing
+The $\TRule{\False}{\lif}$ rule extends a branch containing
 $\sFmla{\False}{!A \lif !B}[\sigma]$ by both
 $\sFmla{\True}{!A}[\sigma.n]$ and $\sFmla{\False}{!B}[\sigma.n]$ on
 the same branch, with $\sigma.n$ a prefix new to the branch. 
