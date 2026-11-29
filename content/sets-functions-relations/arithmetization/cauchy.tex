@@ -28,7 +28,7 @@ number, like $\sqrt{2}$, has a nice decimal expansion, beginning:
 It is very easy to model decimal expansions in set theory: simply
 consider them as functions $d \colon \Nat \to \Nat$, where $d(n)$ is
 the $n$th decimal place that we are interested in. We will then need a
-bit of tweak, to handle the bit of the real number that comes before
+bit of a tweak, to handle the bit of the real number that comes before
 the decimal point (here, just $1$). We will also need a further tweak
 (an equivalence relation) to guarantee that, for example, $0.999\ldots
 = 1$. But it is not difficult to offer a perfectly rigorous
@@ -53,7 +53,7 @@ these:
 	\item Every real can be written as a (perhaps infinite) decimal
 	expansion.
 	\item The information encoded by a (perhaps infinite) decimal
-	expansion can be equally be encoded by a sequence of rational
+	expansion can equally be encoded by a sequence of rational
 	numbers.
 	\item A sequence of rational numbers can be thought of as a
 	function from $\Nat$ to $\Rat$; just let $f(n)$ be the $n$th
@@ -98,7 +98,7 @@ The obvious thought, then, would be to say that a real number just
 \emph{is} any Cauchy sequence. But, as in the constructions of $\Int$
 and $\Rat$, this would be too na\"{i}ve: for any given real number,
 multiple different Cauchy sequences indicate that real number. A
-simple way to see this as follows. Given a Cauchy sequence~$f$, define
+simple way to see this is as follows. Given a Cauchy sequence~$f$, define
 $g$ to be exactly the same function as~$f$, except that $g(0)\neq
 f(0)$. Since the two sequences agree everywhere after the first
 number, we will (ultimately) want to say that they have the same
@@ -127,7 +127,7 @@ classes, under $\Realequiv$, of all Cauchy sequences from $\Nat \to
 \begin{prob}
 Let $f(n) = 0$ for every $n$. Let $g(n) = \frac{1}{(n+1)^2}$. Show
 that both are Cauchy sequences, and indeed that the limit of both
-functions is $0$, so that also $f \sim_\Real g$. 
+functions is $0$, so that also $f \Realequiv g$. 
 \end{prob}
 
 Having done this, we shall as usual write $\equivrep{f}{\Realequiv}$
@@ -143,7 +143,7 @@ basic relations and operations on the reals, e.g.:
 \end{align*}
 where $(f + g)(n) = f(n) + g(n)$ and $(f \times g)(n) = f(n) \times
 g(n)$. Of course, we also need to check that each of  $(f + g)$,
-$(f-g)$ and $(f\times g)$ are Cauchy sequences when $f$ and $g$ are;
+$(f-g)$ and $(f\times g)$ is a Cauchy sequence when $f$ and $g$ are;
 but they are, and we leave this to you.
 
 Finally, we define a notion of order. Say $\equivrep{f}{}$ is
@@ -181,13 +181,13 @@ least upper bound.
 \begin{proof}[Proof sketch] Let $S$ be any non-empty set of Cauchy
 sequences with an upper bound. So there is some $p \in \Rat$ such that
 $p_{\Real}$ is an upper bound for $S$. Let $r \in S$; then there is
-some $q \in \Rat$ such that $q_{\Real} < r$. So if a least upper bound
+some $q \in \Rat$ such that $q_{\Real} < \equivrep{r}{}$. So if a least upper bound
 on $S$ exists, it is between $q_\Real$ and $p_\Real$ (inclusive). 
 
 We will hone in on the l.u.b., by approaching it simultaneously from
 below and above. In particular, we define two functions, $f, g \colon
 \Nat \to \Rat$, with the aim that $f$ will hone in on the l.u.b.\ from
-above, and $g$ will hone on in it from below. We start by defining:
+above, and $g$ will hone in on it from below. We start by defining:
 \begin{align*}
 	f(0) &= p \\
 	g(0) &= q
@@ -209,7 +209,7 @@ think that recursive definitions are ok.}
 \end{align*}
 Both $f$ and $g$ are Cauchy sequences. (This can be checked fairly
 easily, but we leave it as an exercise.) Note that the function $(f-g)$
-tends to $0$, since the difference between $f$ and $g$ halves at each
+tends to $0$, since the difference between $f$ and $g$ is at most halved at each
 step. Hence $\equivrep{f}{} = \equivrep{g}{}$. 
 
 We first show that $\equivrep{f}{}$ is an upper bound on $S$, i.e.\ that $(\forall h \in S)\equivrep{h}{} \leq \equivrep{f}{}$.  
