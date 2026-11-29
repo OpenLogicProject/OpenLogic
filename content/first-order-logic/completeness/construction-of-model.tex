@@ -131,7 +131,7 @@ Let $\Struct M(\Gamma^*)$ be the term model of \olref{defn:termmodel}.
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ iff for at least one
     variable assignment~$s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. As
     $\Domain{M(\Gamma^*)}$ consists of the closed terms of~$\Lang{L}$,
-    this is the case iff there is at least one closed term~$t$ such
+    this is the case iff there are a variable assignment~$s$ and a closed term~$t$ such
     that $s(x) = t$ and $\Sat{M(\Gamma^*)}{!A(x)}[s]$.  By
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ iff $\Sat{M(\Gamma^*)}{!A(t)}[s]$,
@@ -143,8 +143,8 @@ Let $\Struct M(\Gamma^*)$ be the term model of \olref{defn:termmodel}.
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ iff for every variable
     assignment $s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Recall that
     $\Domain{M(\Gamma^*)}$ consists of the closed terms of~$\Lang{L}$,
-    so for every closed term~$t$, $s(x) = t$ is such a variable
-    assignment, and for any variable assignment, $s(x)$ is some closed
+    so for every closed term~$t$, there is a variable assignment~$s$
+    such that $s(x) = t$, and for any variable assignment, $s(x)$ is some closed
     term~$t$.  By \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ iff $\Sat{M(\Gamma^*)}{!A(t)}[s]$,
     where $s(x) = t$.  By \olref[fol][syn][ass]{prop:sentence-sat-true},
@@ -235,24 +235,38 @@ We prove both directions simultaneously, and by induction on $!A$.
     \lif !C) \in \Gamma^*$ (by
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
 
+\tagitem{prvIff}{%
+\iftag{probIff}{%
+  \indcase!{!A}{!B \liff !C}{}}{%
+  \indcase{!A}{!B \liff !C}
+    {By the propositional rules and
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, together with
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} for the two
+    implications, $(!B\liff !C)\in\Gamma^*$ iff either both
+    $!B$ and $!C$ belong to~$\Gamma^*$ or neither does.
+    By the induction hypotheses, this holds iff $!B$ and $!C$ have
+    the same truth value in
+    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$},
+    which is exactly the satisfaction condition for $!B\liff !C$.}}}{}
+
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ iff
-      $\Sat{M(\Gamma^*)}{!B(t)}$ for all terms~$t$
+      $\Sat{M(\Gamma^*)}{!B(t)}$ for all closed terms~$t$
       (\olref{prop:quant-termmodel}).  By induction hypothesis, this
-      is the case iff $!B(t) \in \Gamma^*$ for all terms~$t$, by
+      is the case iff $!B(t) \in \Gamma^*$ for all closed terms~$t$, by
       \olref[hen]{prop:saturated-instances}, this in turn is the case
-      iff $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}
+      iff $\lforall[x][!B(x)] \in \Gamma^*$.}}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ iff
-      $\Sat{M(\Gamma^*)}{!B(t)}$ for at least one term~$t$
+      $\Sat{M(\Gamma^*)}{!B(t)}$ for at least one closed term~$t$
       (\olref{prop:quant-termmodel}).  By induction hypothesis, this
-      is the case iff $!B(t) \in \Gamma^*$ for at least one term~$t$.
+      is the case iff $!B(t) \in \Gamma^*$ for at least one closed term~$t$.
       By \olref[hen]{prop:saturated-instances}, this in turn is the
       case iff $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
 }{}
@@ -260,7 +274,7 @@ We prove both directions simultaneously, and by induction on $!A$.
 \end{proof}
 
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 Complete the proof of \olref[fol][com][mod]{lem:truth}.
@@ -268,7 +282,7 @@ Complete the proof of \olref[fol][com][mod]{lem:truth}.
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 Complete the proof of \olref[pl][com][mod]{lem:truth}.
