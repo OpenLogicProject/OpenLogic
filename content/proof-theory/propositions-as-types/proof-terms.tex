@@ -1,4 +1,4 @@
-% part: intuitionistic-logic
+% part: proof-theory
 % chapter: propositions-as-types
 % section: proof-terms
 
@@ -10,9 +10,16 @@
 
 \olsection{Proof Terms}
 
+In this chapter the proof-term correspondence is restricted to the
+propositional fragment with $\lif$, $\land$, $\lor$, and $\lfalse$;
+negation is treated as the abbreviation $\lnot !A\equiv(!A\lif\lfalse)$.
+The term-labelled propositional systems in the tables are
+\Log{tN2ip} and \Log{tN3ip}; we abbreviate these names as
+\Log{tN2i} and \Log{tN3i} in the prose.
+
 We label assumptions in \Log{N1i} with variables (e.g., $!A^x$) as
 discharge labels. In \Log{N2i}, every sequent $\Gamma \Sequent !A$
-has a list of variable--!!{formula} pairs in the context~$\Gamma$ on
+has a compatible set of variable--!!{formula} pairs in the context~$\Gamma$ on
 the left. Thus, in \Log{N2i}, every sequent in !!a{proof} carries not
 only the information what the !!{proof} so far has !!{prove}d (i.e.,
 $!A$), but also which assumptions are open at each point (i.e.,
@@ -38,7 +45,7 @@ $d^\land_1$ (1-place). In \Log{tN2i} these rules then become
 \Axiom$\Gamma_1 \fCenter N: !A$
 \Axiom$\Gamma_2 \fCenter M: !B$
 \RightLabel{\Intro{\land}}
-\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N: !A \land !B$
@@ -75,7 +82,7 @@ e.g.,
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
-\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N:\lfalse$
@@ -110,7 +117,7 @@ of~$d^\land_i(N)$.
   \item If $N$ is a proof term, then $\proj{i}{N}$ is also a proof
     term, where $i$ is $1$ or~$2$~(\Elim\land[i]).
   \item If $N$ is a proof term, and $!A$ is a formula, then
-    $\inj[!A]{i}{!M}$ is a proof term, where $i$ is $1$ or~$2$~(\Intro\lor[i]).
+    $\inj[!A]{i}{N}$ is a proof term, where $i$ is $1$ or~$2$~(\Intro\lor[i]).
   \item If $M$, $N_1$, $N_2$ are proof terms, and $x_1$, $x_2$ are
     variables, then $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ is a proof
     term~(\Elim\lor).

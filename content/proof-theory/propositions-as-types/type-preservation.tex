@@ -14,11 +14,10 @@ The reduction and permutation conversions considered can also be
 defined directly for the systems \Log{tN2i} and \Log{tN3i}. The system
 \Log{tN3i} defines the type of a $\lambd$-term~$N$ relative to the
 context~$\Gamma$ as the !!{formula}~$!A$ such that $\Gamma \Sequent N
-: !A$ has !!a{proof} in \Log{tN3i}. The fact that the
-$\beta$-reduction rules for $\lambd$-terms exactly mirror the
-reduction and permutation conversions of !!{proof}s has an important
-consequence: the type of a $\lambd$-term relative to a
-context~$\Gamma$ remains the same after $\beta$-conversion. This
+: !A$ has !!a{proof} in \Log{tN3i}. The declared term-conversion relation mirrors the corresponding
+proof conversions. Consequently the type of a term relative to
+$\Gamma$ is preserved by those conversions, and in particular by its
+beta-reduction subrelation. This
 property is called \emph{type preservation}.
 
 \begin{prop}
@@ -87,10 +86,12 @@ to $\Gamma$ and $N \redone N'$, then $N'$ has type~$!A$ relative to~$\Gamma$.
   \end{multline*}
   Again the proof term of the !!{proof} on the right is exactly the
   result of $\beta$-reducing the proof term of the !!{proof} on the
-  left. Of course one would have to carefuly verify (by induction on
-  the height of~$\delta_2$) that if we replace all axioms of the form
-  $\Gamma' \Sequent x:!B_1$ in~$\delta_2$ by the !!{proof}~$\delta_3$
-  of $\Gamma \Sequent M:!B_1$ actually results in !!a{proof}
+  left. Of course one would have to carefully verify (by induction on
+  the height of~$\delta_2$) that, after renaming the abstraction's bound variable~$x$ and
+  the intervening binders fresh for~$\Gamma$ and~$M$, replacing each
+  axiom $\Gamma'\Sequent x:!B_1$ by a copy of~$\delta_3$ weakened
+  from~$\Gamma$ to $\Gamma'\setminus\{x:!B_1\}$, and deleting
+  $x:!B_1$ from every affected context, results in !!a{proof}
   $\Subst{\delta_2}{\delta_3}{x:!B_1}$ of $\Gamma \Sequent
   \Subst{N}{M}{x} : !B_2$.
 \end{proof}
@@ -103,11 +104,11 @@ $\Gamma \Sequent N : !A$ contains a sub-!!{proof} (ending in $\Gamma'
 \Sequent M: !B$) to which a conversion can be applied. If $N \redone
 N'$ by replacing $M$ by its reductum, the corresponding result of
 applying the reduction to~$\delta$ is !!a{proof} of $\Gamma \Sequent
-N' : !A$. Hence every $\lambd$-term not in normal form $\beta$-reduces
-to another. This property is called \emph{progress}.
+N' : !A$. Hence every $\lambd$-term not in normal form has a term-conversion
+step. This property is called \emph{progress}.
 
-Progress together with type preservation ensure that $\beta$-reduction
-of $\lambd$-terms never ``gets stuck'': if a term is well-typed and
+Progress together with type preservation ensure that the declared
+conversions of $\lambd$-terms never ``gets stuck'': if a term is well-typed and
 isn't in normal form, it reduces to another well-typed term (and that
 term is of the same type).
 
