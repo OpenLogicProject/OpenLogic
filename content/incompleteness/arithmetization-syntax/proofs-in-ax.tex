@@ -124,9 +124,9 @@ are primitive recursive.
   in the proof are less than~$d$. Thus $c<1+\Gn{\Obj c_d}$ suffices
   in both cases:
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{\bexists{x <
-        (d)_i}{\bexists{a < (d)_i}{\bexists{c < 1+\Gn{\Obj c_d}}{(}}}}
-    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{}\bexists{x <
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < 1+\Gn{\Obj c_d}}{(}
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
@@ -143,11 +143,11 @@ are primitive recursive.
   We leave the other version of \QR{} as an exercise.
 \item $d$ is the G\"odel number of a correct !!{derivation} iff every
   line in it is an axiom, or justified by modus ponens or~\QR. Hence:
-  \[
-  \fn{Deriv}(d) \defiff \fn{Seq}(d) \land \len{d}>0 \land {}
+  \begin{multline*}
+  \fn{Deriv}(d) \defiff \fn{Seq}(d) \land \len{d}>0 \land {}\\
   \bforall{i < \len{d}}{(\fn{Frm}((d)_i) \land
     (\fn{IsAx}((d)_i) \lor \fn{MP}(d,i) \lor \fn{QR}(d, i)))}
-  \]
+  \end{multline*}
 \end{enumerate}
 \end{proof}
 

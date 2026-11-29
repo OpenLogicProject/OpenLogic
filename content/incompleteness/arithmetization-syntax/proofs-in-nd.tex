@@ -138,10 +138,11 @@ $\fn{Node}((d)_i)$ for every immediate subderivation, $1\leq i\leq(d)_0$.
     $\fn{SubtreeSeq}(d)$ gives a sequence of G\"odel numbers of all
     sub-!!{derivation}s of~$d$. This list may contain repetitions, so we can
     define
-    \[
-    \fn{Assum}(x, d, n) \defiff \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
+    \begin{multline*}
+    \fn{Assum}(x, d, n) \defiff {}\\
+    \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
-    \]
+    \end{multline*}
   \item We want to show that $\fn{Discharge}(x, d, n)$, which holds if
     all assumptions with label~$n$ in the !!{derivation} with G\"odel
     number~$d$ are the !!{formula} with G\"odel number~$x$, is primitive
@@ -326,8 +327,8 @@ $\fn{Node}((d)_i)$ for every immediate subderivation, $1\leq i\leq(d)_0$.
   $\bexists{j<(d')_0}{d = (d')_{j+1}}$. So we can define
   $\fn{OpenAssum}(z, d)$ by
   \begin{multline*}
-    \bexists{s\leq\fn{SubtreeSeq}(d)}{(\fn{Seq}(s)\land\len{s}>0\land\fn{AllIn}(s, \fn{SubtreeSeq}(d))
-      \land (s)_0 = d \land {}} \\
+    \bexists{s\leq\fn{SubtreeSeq}(d)}{(\fn{Seq}(s)\land\len{s}>0\land {}} \\
+      \fn{AllIn}(s, \fn{SubtreeSeq}(d)) \land (s)_0 = d \land {} \\
     \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
       \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\
       (n=0\lor\fn{DischargeLabel}((s)_i) \neq n)))).
