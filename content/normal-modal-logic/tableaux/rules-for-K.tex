@@ -16,7 +16,7 @@ added. In each case, the rule applied to a signed !!{formula}
 $\sFmla{S}{!A}[\sigma]$ produces new !!{formula}s that are also
 prefixed by~$\sigma$. This should be intuitively clear: e.g., if $!A
 \land !B$ is true at (a world named by)~$\sigma$, then $!A$ and $!B$
-are true at~$\sigma$ (and not at any other world). We collect the
+are true at~$\sigma$ (the rule makes no claim about other worlds). We collect the
 propositional rules in \olref{tab:prop-rules}.
 
 \begin{table}
@@ -89,7 +89,7 @@ prefixes must match. So a branch is closed if it contains both
 \]
 for some prefix $\sigma$ and !!{formula}~$!A$.
 
-The rules for setting up assumptions is also as for ordinary
+The rules for setting up assumptions are also as for ordinary
 !!{tableau}s, except that for assumptions we always use the
 prefix~$1$. (It does not matter which prefix we use, as long as it's
 the same for all assumptions.) So, e.g., we say that
@@ -168,7 +168,7 @@ The rules are given in \olref{tab:rules-K}.
   \ollabel{tab:rules-K}
 \end{table}
 
-The requirement that the restriction that the prefix for
+The restriction that the prefix for
 \iftag{prvBox}{\TRule{\True}{\Box}}{\TRule{\False}{\Diamond}} must be
 used is necessary as otherwise we would count the following as a
 closed !!{tableau}:
@@ -200,7 +200,7 @@ closed !!{tableau}:
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
               just = {\TRule{\False}{\Diamond}[4]}
               [\pFmla{\True}{\formula{A}}{1.1},
-                  just ={\TRule{\True}{\lnot}[5]}, close]
+                  just ={\TRule{\False}{\lnot}[5]}, close]
             ]
           ]
         ]
@@ -228,7 +228,7 @@ new, this would be a closed tableau: \iftag{notprvBox,notprvDiamond}{%
   \begin{oltableau}
     [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
       [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
-        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Box}[2]}
           [\pFmla{\False}{\Box\lnot\formula{A}}{1},
             just ={\TRule{\True}{\lnot}[1]}
             [\pFmla{\False}{\lnot\formula{A}}{1.1},

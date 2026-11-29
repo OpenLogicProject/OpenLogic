@@ -21,7 +21,7 @@
   exhaustive way would close if a closed !!{tableau} exists. The
   single tableau will contain, among its open branches, all the
   information required to define a countermodel. The countermodel
-  given by an open branch in this tableau will contain the all the
+  given by an open branch in this tableau will contain all the
   prefixes used on that branch as the worlds, and !!a{propositional
     variable}~$p$ is true at $\sigma$ iff $\sFmla{\True}{p}[\sigma]$
   occurs on the branch.
@@ -48,21 +48,21 @@
 \begin{explain}
 For instance, a complete branch contains $\sFmla{\True}{!B}[\sigma]$
 and $\sFmla{\True}{!C}[\sigma]$ whenever it contains $\sFmla{\True}{!B
-  \land !C}$. If it contains $\sFmla{\True}{!B \lor !C}[\sigma]$ it
-contains at least one of $\sFmla{\False}{!B}[\sigma]$ and
+  \land !C}[\sigma]$. If it contains $\sFmla{\True}{!B \lor !C}[\sigma]$ it
+contains at least one of $\sFmla{\True}{!B}[\sigma]$ and
 $\sFmla{\True}{!C}[\sigma]$. If it contains \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
-it also contains \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} for at least one~$n$.  And
-whenever it contains \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$} it also contains \iftag{prvBox}
-{$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} for every~$n$ such that
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$}
+it also contains \iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} for at least one~$n$.  And
+whenever it contains \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$} it also contains \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} for every~$n$ such that
 $\sigma.n$ is used on the branch.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  Every finite $\Gamma$ has !!a{tableau} in which every branch is complete.
+  Every finite $\Gamma$ has !!a{tableau} in which every branch is closed or complete.
 \end{prop}
 
 \begin{proof}
@@ -77,8 +77,13 @@ $\sigma.n$ is used on the branch.
   finite, and the number of used prefixes on the branch is finite,
   this procedure eventually results in (possibly many) branches
   extending the original branch. Apply the procedure to each, and
-  repeat. But by construction, every branch is closed.
+  repeat. By construction, every branch that remains open is complete.
 \end{proof}
+
+As in \olref[rul]{sec}, initial assumptions all have prefix $1$.
+For an arbitrary set $\Gamma$ of such assumptions, a closed tableau
+means a closed finite tableau from some finite subset of $\Gamma$;
+freshness is tested on the actual finite branch.
 
 \begin{thm}[Completeness]
   \ollabel{thm:tableau-completeness}
@@ -86,9 +91,11 @@ $\sigma.n$ is used on the branch.
 \end{thm}
 
 \begin{proof}
-By the proposition, $\Gamma$ has !!a{tableau} in which every branch is
-complete. Since it has no closed !!{tableau}, it thas has !!a{tableau} in
-which at least one branch is open and complete. Let $\Delta$ be the
+First suppose that $\Gamma$ is finite. If it is empty, an arbitrary
+one-world model, with the empty prefix interpretation, satisfies it.
+Otherwise, by the proposition, $\Gamma$ has !!a{tableau} in which
+every branch is closed or complete. Since it has no closed
+!!{tableau}, at least one branch is open and complete. Let $\Delta$ be the
 set of prefixed !!{formula}s on the branch, and $P(\Delta)$ the set of
 prefixes occurring in it.
 
@@ -143,7 +150,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ since the branch is
       complete. By induction hypothesis, either
       $\mSat/{M(\Delta)}{!B}[\sigma]$ or
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Thus
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Thus
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Exercise.}{If
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, then either
@@ -159,7 +166,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ since the branch is
       complete. By induction hypothesis, both
       $\mSat/{M(\Delta)}{!B}[\sigma]$ and
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Thus
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Thus
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Exercise.}{If
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, then either
@@ -175,7 +182,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ since the branch is
       complete. By induction hypothesis, both
       $\mSat{M(\Delta)}{!B}[\sigma]$ and
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Thus
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Thus
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{Exercise.}{If
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, then, since the
@@ -211,6 +218,14 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
 \end{enumerate}
 Since $\Gamma \subseteq \Delta$, $\mSat{M(\Delta)}{\Gamma}$.
+For arbitrary $\Gamma$, every finite subset is satisfiable by the
+finite case. Replace each true-signed initial formula by its formula
+and each false-signed one by its negation. The resulting ordinary
+theory is $\Log{K}$-consistent by soundness and the finite-premise
+definition of derivability. By \olref[com][lin]{thm:lindenbaum} and
+\olref[com][tru]{prop:truthlemma}, it is satisfied at a canonical
+world; interpreting the common initial prefix $1$ as that world
+satisfies all of $\Gamma$.
 \end{proof}
 
 \begin{prob}

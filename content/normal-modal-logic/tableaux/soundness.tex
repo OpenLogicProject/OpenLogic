@@ -38,7 +38,7 @@
   !!{formula}s must have at least one open branch.
 
   In order to apply this strategy in the modal case, we have to extend
-  our definition of ``satisfiable'' to modal modals and prefixes. With
+  our definition of ``satisfiable'' to modal models and prefixes. With
   that in hand, however, the proof is straightforward.
 \end{explain}
 
@@ -114,10 +114,9 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ be the !!{signed formula} to which
 the rule is applied. If the rule does not result in a split branch, we
 have to show that the extended branch, i.e., $\Gamma$ together with
 the conclusions of the rule, is still satisfiable. If the rule results
-in split branch, we have to show that at least one of the two
+in a split branch, we have to show that at least one of the two
 resulting branches is satisfiable.
-\tagfalse{prvDiamond}
-First, we consider the possible inferences with only one premise.
+First, we consider the nonbranching rules.
 \begin{enumerate}
 \item The branch is expanded by applying $\TRule{\True}{\lnot}$ to
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Then the extended
@@ -138,7 +137,7 @@ First, we consider the possible inferences with only one premise.
   both $\sFmla{\True}{!B}[\sigma]$ and $\sFmla{\True}{!C}[\sigma]$
   with respect to~$f$.
 \item The branch is expanded by applying $\TRule{\False}{\lor}$ to
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: Exercise.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: Exercise.
 \item The branch is expanded by applying $\TRule{\False}{\lif}$ to
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: This results in two
   new !!{signed formula}s on the branch: $\sFmla{\True}{!B}[\sigma]$ and
@@ -165,10 +164,10 @@ First, we consider the possible inferences with only one premise.
 \item The branch is expanded by applying $\TRule{\False}{\Box}$ to
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$:
   \iftag{probBox}{Exercise.}{This results in a new !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$, where $\sigma.n$ is a
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$, where $\sigma.n$ is a
     new prefix on the branch, i.e., $\sigma.n \notin P(\Gamma)$.
-    Since $\Gamma$ is satisfiable, there is a $\Struct{M}$ and
-    interpretation~$f$ of $P(\Gamma)$ such that $\Sat{M}{\Gamma}[f]$,
+    Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
+    interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$,
     in particular $\mSat/{M}{\Box !B}[f(\sigma)]$. We have to show
     that $\Gamma \cup \{\sFmla{\False}{!B}[\sigma.n]\}$ is
     satisfiable. To do this, we define an interpretation of $P(\Gamma)
@@ -189,10 +188,10 @@ First, we consider the possible inferences with only one premise.
 \item The branch is expanded by applying $\TRule{\True}{\Diamond}$ to
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$:
   \iftag{probDiamond}{Exercise.}{This results in a new !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$, where $\sigma.n$ is a
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$, where $\sigma.n$ is a
     new prefix on the branch, i.e., $\sigma.n \notin P(\Gamma)$.
-    Since $\Gamma$ is satisfiable, there is a $\Struct{M}$ and
-    interpretation~$f$ of $P(\Gamma)$ such that $\Sat{M}{\Gamma}[f]$,
+    Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
+    interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$,
     in particular $\mSat{M}{\Diamond !B}[f(\sigma)]$. We have to show
     that $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n]\}$ is
     satisfiable. To do this, we define an interpretation of $P(\Gamma)
@@ -219,7 +218,7 @@ First, we consider the possible inferences with only one premise.
     i.e., $\mModel{M}, f$ satisfies $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Now let's consider the possible inferences with two premises.
+Now let's consider the branching rules.
 \begin{enumerate}
 \item The branch is expanded by applying $\TRule{\False}{\land}$ to
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, which results in
@@ -258,7 +257,7 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
   of~$P(\Delta)$ into~$\mModel{M}$, and $\mModel{M}$ satisfies~$\Delta$ with
   respect to~$f$. But by \olref{thm:tableau-soundness}, $\Delta$ is
   unsatisfiable since it has a closed !!{tableau}, a
-  contradiction. So we must have $\Gamma \Proves !A$ after all.
+  contradiction. So we must have $\Gamma \Entails !A$ after all.
 \end{proof}
 
 \begin{cor}
