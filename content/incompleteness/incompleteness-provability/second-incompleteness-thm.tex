@@ -40,7 +40,7 @@ formalize this \emph{in} $\Th{PA}$, we have a proof of
 \OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
 Now suppose $\Th{PA}$ !!{derive}s $\OCon[\Th{PA}]$. Then it !!{derive}s $\lnot
-\Prov[\Th{PA}](\gn{!G_\Th{PA}})$. But since $!G_\Th{PA}$ is a G\"odel
+\OProv[\Th{PA}](\gn{!G_\Th{PA}})$. But since $!G_\Th{PA}$ is a G\"odel
 sentence, this is equivalent to $!G_\Th{PA}$. So $\Th{PA}$ !!{derive}s
 $!G_\Th{PA}$.
 
@@ -54,6 +54,9 @@ G\"odel sentence for~$\Th{PA}$ and use the !!{derivability} conditions
 !G_\Th{PA}$. This will show that $\Th{PA}$ doesn't !!{derive}
 $\OCon[\Th{PA}]$. Here is a sketch of the proof, in~$\Th{PA}$. (For
 simplicity, we drop the $\Th{PA}$ subscripts.)
+Since $\Th{PA}$ proves $\eq[0][1]\liff\lfalse$, conditions P1 and P2
+give the corresponding equivalence of their provability statements.
+Thus $\Th{PA}$ proves $\OCon\liff\lnot\OProv(\gn{\lfalse})$.
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ is a G\"odel sentence}\notag \\
@@ -80,7 +83,8 @@ simplicity, we drop the $\Th{PA}$ subscripts.)
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad \text{from \olref{G2-6} and \olref{G2-7} by logic}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{contraposition of \olref{G2-8} and $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+  & \qquad\text{contraposition of \olref{G2-8} and the provable}\notag \\
+  & \qquad\text{equivalence $\OCon \liff \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
   & \qquad\text{from \olref{G2-1} and \olref{G2-9} by logic}\notag
 \end{align}
