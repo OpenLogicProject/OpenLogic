@@ -13,13 +13,13 @@
 The approach of \olref[acc]{sec} does not work in the case of models
 that are euclidean or serial and euclidean. Consider the model at the
 top of \olref{fig:ser-eucl}, which is both euclidean and serial. Let
-$\Gamma = \{p, \Box p \}$. When taking a filtration through $\Gamma$,
+$\Gamma$ be the subformula closure of $\{p, \Box p\}$, expanding defined connectives first. If $\Box$ is primitive this is just $\{p,\Box p\}$; otherwise the extra formulas $\lnot p$ and $\Diamond\lnot p$ do not change the equivalence classes. When taking a filtration through $\Gamma$,
 then $[w_1] = [w_3]$ since $w_1$ and $w_3$ are the only worlds that
 agree on~$\Gamma$. Any filtration will also have the arrow inherited
 from $\mModel{M}$, as depicted in \olref{fig:ser-eucl2}. That model
 isn't euclidean. Moreover, we cannot add arrows to that model in order
 to make it euclidean. We would have to add double arrows between
-$[w_2]$ and $[w_4]$, and then also between $w_2$ and~$w_5$. But $\Box
+$[w_2]$ and $[w_4]$, and then also between $[w_2]$ and~$[w_5]$. But $\Box
 p$ is supposed to be true at~$w_2$, while $p$ is false at~$w_5$.
 
 \begin{figure}[htpb]
@@ -67,6 +67,7 @@ p$ is supposed to be true at~$w_2$, while $p$ is false at~$w_5$.
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
@@ -89,8 +90,8 @@ p$ is supposed to be true at~$w_2$, while $p$ is false at~$w_5$.
 In particular, to obtain a euclidean filtration it is not enough to
 consider filtrations through arbitrary $\Gamma$'s closed under
 sub-!!{formula}s. Instead we need to consider sets $\Gamma$ that are
-\emph{modally closed} (see \olref[pre]{defn:modallyclosed}). Such sets
-of sentences are infinite, and therefore do not immediately yield a
+\emph{modally closed} (see \olref[pre]{defn:modallyclosed}). Nonempty such
+sets of sentences are infinite, and therefore do not immediately yield a
 finite model property or the decidability of the corresponding system.
 
 \begin{thm}\ollabel{thm:modal-closed-filt}

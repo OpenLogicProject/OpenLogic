@@ -11,9 +11,9 @@
 \olsection{Examples of Filtrations}
 
 We have not yet shown that there are any filtrations. But indeed, for
-any model $\mModel{M}$, there are many filtrations of $\mModel{M}$
-through $\Gamma$. We identify two, in particular: the finest and
-coarsest filtrations. Filtrations of the same models will differ in
+any model $\mModel{M}$, there is at least one filtration of $\mModel{M}$
+through $\Gamma$. We give two extremal constructions, the finest and
+coarsest filtrations, which may coincide. Filtrations of the same models will differ in
 their accessibility relation (as \olref[fil]{defn:filtration} stipulates
 directly what $W^*$ and~$V^*$ should be). The finest filtration
 will have as few related worlds as possible, whereas the coarsest will
@@ -100,7 +100,7 @@ have as many as possible.
 
 \begin{ex}
   Let $W = \PosInt$, $Rnm$ iff $m = n + 1$, and $V(p) = \Setabs{2n}{n \in
-    \Nat}$. The model $\mModel{M} = \tuple{W, R, V}$ is depicted in
+    \PosInt}$. The model $\mModel{M} = \tuple{W, R, V}$ is depicted in
   \olref{fig:ex-filtration}. The worlds are $1$, $2$, etc.; each
   world can access exactly one other world---its successor---and $p$ is
   true at all and only the even numbers.
@@ -136,7 +136,11 @@ have as many as possible.
   \end{figure}
   
   Now let $\Gamma$ be the set of sub-!!{formula}s of~$\Box p \lif p$,
-  i.e., $\{p, \Box p, \Box p \lif p\}$. $p$ is true at all and only
+  expanding defined connectives before taking subformulas. When $\Box$
+  and $\lif$ are primitive, this is $\{p, \Box p, \Box p \lif p\}$.
+  The additional subformulas of other presentations depend on the same
+  truth values of $p$ and $\Box p$, so the classes below are unchanged.
+  $p$ is true at all and only
   the even numbers, $\Box p$ is true at all and only the odd numbers,
   so $\Box p \lif p$ is true at all and only the even numbers. In
   other words, every odd number makes $\Box p$ true but $p$ and~$\Box
@@ -153,7 +157,9 @@ have as many as possible.
   since $R23$ we must have $R^*[2][3]$, and $[3]=[1]$. It cannot
   include $\tuple{[1],[1]}$: if it did, we'd have $R^*[1][1]$,
   $\mSat{M}{\Box p}[1]$ but $\mSat/{M}{p}[1]$, contradicting
-  \olref[fil]{defn:filtration-R2}. Nothing requires or rules out that
+  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}
+  applied to $\Diamond\lnot p$: $\lnot p$ is true at $1$ but
+  $\Diamond\lnot p$ is false there}. Nothing requires or rules out that
   $R^*[2][2]$. So, there are two possible filtrations of~$\mModel{M}$,
   corresponding to the two accessibility relations
   \[
@@ -170,8 +176,8 @@ have as many as possible.
   Consider the following model $\mModel{M} = \tuple{W, R, V}$ where $W
   = \Setabs{0\sigma}{\sigma \in \Bin^*}$, the set of sequences of $0$s
   and~$1$s starting with~$0$, with $R\sigma\sigma'$ iff $\sigma' =
-  \sigma 0$ or $\sigma' = \sigma 1$, and $V(p) = \Setabs{\sigma
-    0}{\sigma \in \Bin^*}$ and $V(q) = \Setabs{\sigma 1}{\sigma \in
+  \sigma 0$ or $\sigma' = \sigma 1$, and $V(p) = W \cap \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ and $V(q) = W \cap \Setabs{\sigma 1}{\sigma \in
     \Bin^* \setminus \{1\}}$. Here's a picture:
   \begin{center}
     \begin{tikzpicture}[modal,
