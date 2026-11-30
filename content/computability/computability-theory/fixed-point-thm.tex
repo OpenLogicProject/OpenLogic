@@ -78,16 +78,16 @@ The following statements are equivalent:
 $(1) \Rightarrow (2)$: Given $f$, define $g$ by $g(x,y) \simeq
 \fn{Un}(f(x),y)$. Use (1) to get an index~$e$ such that for every~$y$,
 \begin{align*}
-\cfind{e}(y) & = \fn{Un}(f(e),y) \\
-& = \cfind{f(e)}(y).
+\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
+& \simeq \cfind{f(e)}(y).
 \end{align*}
 
 $(2) \Rightarrow (1)$: Given $g$, use the $s$-$m$-$n$ theorem to get $f$ such
 that for every $x$ and~$y$, $\cfind{f(x)}(y) \simeq g(x,y)$. Use (2) to
 get an index~$e$ such that
 \begin{align*}
-\cfind{e}(y) & = \cfind{f(e)}(y) \\
-& = g(e,y).
+\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
+& \simeq g(e,y).
 \end{align*}
 This concludes the proof.
 \end{proof}
@@ -184,8 +184,7 @@ accepts a string $x$ and another numeric argument $y$, and prints the
 string $x$ repeatedly, $y$ times. Then the ``program''
 \begin{quote}
 \begin{verbatim}
-getinput(y);
-print(diag('getinput(y); print(diag(x), y)'), y)
+getinput(y); print(diag('getinput(y); print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
 prints itself out $y$ times, on input $y$. Replacing the
@@ -211,7 +210,8 @@ other ways of understanding why it works.
 \begin{digress}
 The same idea can be used to get a ``fixed point'' combinator. Suppose
 you have a lambda term $g$, and you want another term $k$ with the
-property that $k$ is $\beta$-equivalent to $gk$. Define terms
+property that $k$ is $\beta$-equivalent to $gk$. Choose $x$ not free in
+$g$, and define terms
 \[
 \fn{diag}(x) = xx
 \]
