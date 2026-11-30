@@ -28,8 +28,8 @@
   unsatisfiable, any !!{tableau} for a satisfiable set of prefixed
   !!{formula}s must have at least one open branch.
 
-  In order to apply this strategy in the modal case, we have to extend
-  our definition of ``satisfiable'' to relational and prefixes. With
+  In order to apply this strategy in the intuitionistic case, we have to
+  extend our definition of ``satisfiable'' to relational models and prefixes. With
   that in hand, however, the proof is straightforward.
 \end{explain}
 
@@ -37,8 +37,9 @@
   Let $P$ be some set of prefixes, i.e., $P \subseteq (\PosInt)^*
   \setminus \{\emptyseq\}$ and let $\mModel{M}$ be a model.  A
   function~$f\colon P \to W$ is an \emph{interpretation of}~$P$
-  in~$\mModel{M}$ if, whenever $\sigma$ and $\sigma.n$ are both
-  in~$P$, then $Rf(\sigma)f(\sigma.n)$.
+  in~$\mModel{M}$ if, whenever $\sigma$ and $\sigma'$ are both
+  in~$P$ and $\sigma'$ extends $\sigma$, then
+  $Rf(\sigma)f(\sigma')$.
 
   Relative to an interpretation of prefixes~$P$ we can define:
   \begin{enumerate}
@@ -49,9 +50,9 @@
   \end{enumerate}
 \end{defn}
 
-Note that since $R$ is reflexive and transitive and $\sigma.{*}$
-denotes, $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots, we also have
-that $Rf(\sigma)f(\sigma.{*})$. 
+Thus, whenever $\sigma$ and $\sigma.{*}$ belong to~$P$, we have
+$Rf(\sigma)f(\sigma.{*})$; the case of an empty extension also
+follows from reflexivity of~$R$. 
 
 \begin{defn}
   Let $\Gamma$ be a set of prefixed !!{formula}s, and let $P(\Gamma)$
@@ -72,12 +73,12 @@ that $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{proof}
   Since always $\mSat/{M}{\lfalse}[f(\sigma)]$, a $\Gamma$ that
-  contains $\sFmla{\True}{\lfalse}$ is unsatisfiable.
+  contains $\sFmla{\True}{\lfalse}[\sigma]$ is unsatisfiable.
 
-  There also cannot be a model~$\mModel{M}$ and interpretation~$f$ of
-  $P(\Gamma)$ such that both If $\mSat{M}{!A}[f(\sigma)]$, then by
+  If a model~$\mModel{M}$ and interpretation~$f$ of $P(\Gamma)$ satisfy
+  $\mSat{M}{!A}[f(\sigma)]$, then by
   \olref[sem][rel]{prop:true-monotonic}, since
-  $Rf(\sigma)(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma)]$. So we cannot
+  $Rf(\sigma)f(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma.{*})]$. So we cannot
   have both $\mSat{M}{!A}[f(\sigma)]$ and
   $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
@@ -138,7 +139,7 @@ resulting branches is satisfiable.
   both $\sFmla{\True}{!B}[\sigma]$ and $\sFmla{\True}{!C}[\sigma]$
   with respect to~$f$.
 \item The branch is expanded by applying $\TRule{\False}{\lor}$ to
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: Exercise.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: Exercise.
 \item The branch is expanded by applying $\TRule{\False}{\lif}$ to
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: This results in two
   new !!{signed formula}s on the branch: $\sFmla{\True}{!B}[\sigma.n]$ and
@@ -148,7 +149,8 @@ resulting branches is satisfiable.
   Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
   interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$, in
   particular $\mSat/{M}{!B \lif !C}[f(\sigma)]$. We have to show that
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ is
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$ is
   satisfiable. To do this, we define an interpretation of $P(\Gamma)
   \cup \{\sigma.n\}$ as follows:
   
@@ -156,14 +158,19 @@ resulting branches is satisfiable.
   that $Rf(\sigma)w$ such that $\mSat{M}{!B}[w]$ and
   $\mSat/{M}{!C}[w]$. Let $f'$ be like $f$, except that $f'(\sigma.n)
   = w$. Since $f'(\sigma) = f(\sigma)$ and $Rf(\sigma)w$, we have
-  $Rf'(\sigma)f'(\sigma.n)$, so $f'$ is an interpretation of
+  $Rf'(\sigma)f'(\sigma.n)$. On a branch generated from its common
+  initial prefix, every intermediate prefix occurs. Since $\sigma.n$
+  is new, none of its extensions occurs in $P(\Gamma)$; its old
+  predecessors are predecessors of~$\sigma$. Transitivity of~$R$
+  therefore shows that $f'$ is an interpretation of
   $P(\Gamma) \cup \{\sigma.n\}$. Obviously
   $\mSat{M}{!B}[f'(\sigma.n)]$ and $\mSat/{M}{!C}[f'(\sigma.n)]$.
   Since $f(\sigma') = f'(\sigma')$ for all prefixes $\sigma' \in
   P(\Gamma)$, $\mSat{M}{\Gamma}[f']$.  So, $\mModel{M}, f'$ satisfies
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$.
 \end{enumerate}
-Now let's consider the possible inferences with two premises.
+Now let's consider the possible inferences that split a branch in two.
 \begin{enumerate}
 \item The branch is expanded by applying $\TRule{\False}{\land}$ to
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, which results in
@@ -202,7 +209,7 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
   of~$P(\Delta)$ into~$\mModel{M}$, and $\mModel{M}$ satisfies~$\Delta$ with
   respect to~$f$. But by \olref{thm:tableau-soundness}, $\Delta$ is
   unsatisfiable since it has a closed !!{tableau}, a
-  contradiction. So we must have $\Gamma \Proves !A$ after all.
+  contradiction. So we must have $\Gamma \Entails !A$ after all.
 \end{proof}
 
 \begin{cor}
