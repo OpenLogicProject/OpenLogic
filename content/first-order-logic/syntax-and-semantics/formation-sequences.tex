@@ -43,7 +43,7 @@ A finite sequence of $\Lang L$-strings $\tuple{t_0,\dotsc,t_n}$ is a
 \emph{formation sequence} for a term $t$ if $t \ident t_n$ and for all
 $i \leq n$, either $t_i$ is !!a{variable} or !!a{constant}, or $\Lang
 L$ contains a $k$-ary !!{function}~$f$ and there exist
-$m_0,\dotsc,m_k < i$ such that $t_i \ident f(t_{m_0},\dotsc,t_{m_k})$.
+$m_1,\dotsc,m_k < i$ such that $t_i \ident f(t_{m_1},\dotsc,t_{m_k})$.
 When it is necessary to distinguish, we will refer to formation
 sequences for terms as \emph{term formation sequences}.
 \end{defn}
@@ -182,7 +182,7 @@ we prove the converse.
 Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
 We prove that $!A \in \Frm[L]$ by strong induction on~$n$.
 Our induction hypothesis is that every string of symbols with a
-formation sequence of length $m < n$ is in $\Frm[L]$.
+formation sequence $\tuple{!B_0,\dotsc,!B_m}$ with $m < n$ is in $\Frm[L]$.
 By the definition of a formation sequence, either $!A \ident !A_n$ is
 atomic or there must exist $j,k < n$ such that one of the
 following is the case:
@@ -196,14 +196,14 @@ following is the case:
     \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
 \end{enumerate}
 Now we reason by cases. If $!A$ is atomic then
-$!A_n \in \Frm[L_0]$. Suppose instead that
-$!A \equiv (!A_j \land !A_k)$. By 
+$!A_n \in \Frm[L]$. Suppose instead that
+$!A \ident (!A_j \land !A_k)$. By 
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
 formation sequences for $!A_j$ and~$!A_k$, respectively. Since
 these are proper initial subsequences of the formation sequence
-for~$!A$, they both have length less than~$n$. Therefore by
-the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L_0]$,
+for~$!A$, they both end at an index less than~$n$. Therefore by
+the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L]$,
 and by the definition of !!a{formula}, so is
 $(!A_j \land !A_k)$. The other cases follow by parallel
 reasoning.
