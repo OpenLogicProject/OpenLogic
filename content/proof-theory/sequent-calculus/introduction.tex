@@ -49,7 +49,8 @@ Let $!G$~be the conjunction of the !!{formula}s in~$\Gamma$ (taking
 the empty conjunction to be~$\ltrue$) and $!D$~be the disjunction of
 the !!{formula}s in~$\Delta$ (taking the empty disjunction to
 be~$\lfalse$). Then the sequent $\Gamma \Sequent \Delta$ is true (in
-some structure~$\Struct{M}$) iff $!G \lif !D$ is true. In classical
+some structure~$\Struct{M}$ under a fixed variable assignment) iff
+$!G \lif !D$ is true. In classical
 logic, this amounts to the same as saying that either one of the
 !!{formula}s in~$\Gamma$ is false, or one of the !!{formula}s
 in~$\Delta$ is true.
@@ -57,7 +58,7 @@ in~$\Delta$ is true.
 If $\Gamma$ is a multiset of !!{formula}s, we write $\Gamma, !A$ (or
 $!A, \Gamma$) for the result of adding $!A$ to~$\Gamma$. If $\Delta$
 is also a multiset of !!{formula}s, then $\Gamma, \Delta$ is the
-multiset union of the two sequences---if $\Gamma$ contains $!A$ with
+multiset union of the two multisets---if $\Gamma$ contains $!A$ with
 \emph{multiplicity}~n (i.e., it contains $n$ copies of~$!A$) and
 $\Delta$ with multiplicity~$m$, then $\Gamma, \Delta$ contains $!A$
 with multiplicity~$n+m$. If the multiset on one side of a sequent is
@@ -88,8 +89,14 @@ has just one each. And \Log{G1c} has additional ``structural rules''
 called ``contraction'' (\LeftR{\Contraction}, \RightR{\Contraction})
 and ``weakening'' (\LeftR{\Weakening}, \RightR{\Weakening}).
 
+For the proof-theory calculi, $\ltrue$ abbreviates $\lnot\lfalse$
+and $!A\liff!B$ abbreviates $(!A\lif!B)\land(!B\lif!A)$.
+Expand these recursively before applying rules or computing syntactic
+measures or subformulas.
+
 The systems \Log{G1c} and \Log{G3c} happen to be sound and complete
-for classical logic. In other words, every sequent !!{provable} in
+for classical first-order logic without identity, restricted to sequents
+of !!{sentence}s. In other words, every such sequent !!{provable} in
 these systems is true in every !!{structure}, and every sequent that
 is true in every !!{structure} has !!a{proof}. So the question
 \emph{whether} a sequent has !!a{proof} can also be answered by other
