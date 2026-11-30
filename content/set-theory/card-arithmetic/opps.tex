@@ -61,6 +61,37 @@ $\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times
 Prove that $\cardplus$ and $\cardtimes$ are associative.
 \end{prob}
 
+\begin{prop}\ollabel{cardopsmonotone}
+Let $\cardfont{a}, \cardfont{b}, \cardfont{c}$ be cardinals.
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} If $\cardfont{b} \leq \cardfont{c}$,
+	then $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ and $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$.
+	\item\ollabel{cardopsmonotone2} If $2 \leq \cardfont{b} \leq
+	\cardfont{a}$, then $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For \olref{cardopsmonotone1}, suppose $\cardfont{b} \leq
+\cardfont{c}$. Since cardinals are ordinals, $\cardfont{b} \subseteq
+\cardfont{c}$, so that $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ and $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. The
+claim follows by
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+For \olref{cardopsmonotone2}, suppose $2 \leq \cardfont{b} \leq
+\cardfont{a}$. By \olref{cardopsmonotone1}, $\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$. Since
+$2 = \{0, 1\}$, we have $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$, so that $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$. Finally, $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$, by \olref{cardopsmonotone1} again.
+\end{proof}
+
 \begin{prop}
 $A$ is infinite iff $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$.
 \end{prop}
