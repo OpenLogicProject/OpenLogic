@@ -46,7 +46,7 @@ result in $\lambd[y][y]$, a term that stands for the function that
 accepts an argument and returns it directly. But the term
 $\lambd[y][x]$ stands for a function that always returns the term~$x$
 (or whatever $x$ refers to). So the result we actually want is a
-function that accepts an argument, drop it, and returns the
+function that accepts an argument, drops it, and returns the
 environment variable~$y$. To do this properly, we would first have to
 ``rename'' the bound variable~$y$.
 \end{explain}
@@ -75,7 +75,7 @@ environment variable~$y$. To do this properly, we would first have to
     $\lambd[y][\Subst{P}{N}{x}]$. Then $\Subst{P}{N}{x}$ has to be
     defined; also, $x \neq y$ and $x \notin \FV{Q}$. Then:
     \begin{multline*}
-      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{by \olref{defn:substitution-4}}\\
@@ -93,7 +93,7 @@ environment variable~$y$. To do this properly, we would first have to
 \end{prob}
 
 \begin{thm} \ollabel{thm:infv}
-  If $x \in \FV{M})$, then $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  If $x \in \FV{M}$, then $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
   \{x\}) \cup \FV{N}$, provided the left hand is defined.
 \end{thm}
 
@@ -112,7 +112,7 @@ environment variable~$y$. To do this properly, we would first have to
     defined, $x \neq y$ and $y \notin \FV{N}$; also, since $y \in
     \FV{\lambd[x][P]}$, we have $y \in \FV{P}$ too. Now:
     \begin{multline*}
-      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
