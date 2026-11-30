@@ -32,7 +32,7 @@ something, already a finite subset does.
 
 \begin{thm}[Compactness Theorem]
 \ollabel{thm:compactness}
-The following hold for any sentences $\Gamma$ and $!A$:
+The following hold for any set of sentences $\Gamma$ and sentence $!A$:
 \begin{enumerate}
   \item $\Gamma \Entails !A$ iff there is a finite $\Gamma_0
     \subseteq \Gamma$ such that $\Gamma_0 \Entails !A$.
@@ -89,18 +89,18 @@ Prove (1) of \olref[pl][com][com]{thm:compactness}.
 
 \iftag{FOL}{%
 \begin{ex}
-In every model~$\Struct{M}$ of a theory~$\Gamma$, each term~$t$ of
+In every model~$\Struct{M}$ of a theory~$\Gamma$, each closed term~$t$ of
 course picks out !!a{element} of~$\Domain{M}$. Can we guarantee that
 it is also true that every !!{element} of~$\Domain{M}$ is picked out
-by some term or other? In other words, are there theories~$\Gamma$ all
+by some closed term or other? In other words, are there theories~$\Gamma$ all
 models of which are covered?  The compactness theorem shows that this
 is not the case if $\Gamma$ has infinite models. Here's how to see
 this: Let $\Struct{M}$ be an infinite model of~$\Gamma$, and let $c$
 be !!a{constant} not in the language of~$\Gamma$. Let $\Delta$ be the
-set of all sentences $\eq/[c][t]$ for $t$ a term in the
+set of all sentences $\eq/[c][t]$ for $t$ a closed term in the
 language~$\Lang{L}$ of~$\Gamma$, i.e.,
   \[
-  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]\text{ is closed}}.
   \]
 A finite subset of $\Gamma \cup \Delta$ can be written as $\Gamma'
 \cup \Delta'$, with $\Gamma' \subseteq \Gamma$ and $\Delta' \subseteq
@@ -115,9 +115,9 @@ $\Sat{M'}{\Gamma'}$. Together, $\Sat{M'}{\Gamma' \cup \Delta'}$ for
 every finite subset $\Gamma' \cup \Delta'$ of $\Gamma \cup \Delta$. So
 every finite subset of $\Gamma \cup \Delta$ is satisfiable. By
 compactness, $\Gamma \cup \Delta$ itself is satisfiable. So there are
-models~$\Sat{M}{\Gamma \cup \Delta}$. Every such $\Struct{M}$ is a
+models~$\Sat{M}{\Gamma \cup \Delta}$. The reduct of every such $\Struct{M}$ to $\Lang{L}$ is a
 model of~$\Gamma$, but is not covered, since $\Value{c}{M} \neq
-\Value{t}{M}$ for all terms~$t$ of~$\Lang{L}$.
+\Value{t}{M}$ for all closed terms~$t$ of~$\Lang{L}$.
 \end{ex}
 
 \begin{ex}
@@ -142,7 +142,7 @@ $r \cdot k < 1$. Now let $c$ be a new !!{constant} and let $\Delta$ be
 \]
 (where $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
 \Obj{1})\dots))$ with $k$~$\Obj{1}$'s). For any finite
-subset~$\Delta_0$ of~$\Delta$ there is a~$K$ such that for all the
+subset~$\Delta_0$ of~$\Delta$ there is a positive integer~$K$ such that all the
 !!{sentence}s $c \times \num{k} < \Obj{1}$ in~$\Delta_0$ have $k < K$.
 If we expand $\Struct{Q}$ to~$\Struct{Q'}$ with $\Assign{c}{Q'} = 1/K$
 we have that $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$ for any finite
@@ -187,8 +187,8 @@ of sentences $\Lambda$ were satisfied in all and only finite
 !!{structure}s. Then $\Delta \cup \Lambda$ is finitely
 satisfiable. Why? Suppose $\Delta' \cup \Lambda' \subseteq \Delta \cup
 \Lambda$ is finite with $\Delta' \subseteq \Delta$ and $\Lambda'
-\subseteq \Lambda$. Let $n$ be the largest number such that $!A_{\ge n}
-\in \Delta'$. $\Lambda$, being satisfied in all finite structures, has
+\subseteq \Lambda$. If $\Delta'$ is empty, let $n=1$; otherwise let $n$ be the
+largest number such that $!A_{\ge n} \in \Delta'$. $\Lambda$, being satisfied in all finite structures, has
 a model~$\Struct{M}$ with finitely many but $\ge n$ !!{element}s. But
 then $\Sat{M}{\Delta' \cup \Lambda'}$.  By compactness, $\Delta \cup
 \Lambda$ has an infinite model, contradicting the assumption that
