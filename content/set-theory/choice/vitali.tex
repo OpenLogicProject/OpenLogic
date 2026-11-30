@@ -26,15 +26,15 @@ set-theoretic aspects of the proof of Vitali's Paradox and the
 Banach-Tarski Paradox are very similar. The essential difference
 between the results is just that Banach-Tarski considers a
 \emph{finite} decomposition, whereas Vitali's Paradox considers a
-\emph{countably infinite} decomposition.  As \citet{Weston2003}
-puts it, Vitali's Paradox ``is certainly not nearly as striking as the
+\emph{countably infinite} decomposition.  Describing his circle-with-spokes example, \citet[p.~2]{Weston2003}
+observes that it ``is certainly not nearly as striking as the
 Banach--Tarski paradox, but it does illustrate that geometric
 paradoxes can  happen even in `simple' situations.'' 
 
 Vitali's Paradox concerns a two-dimensional figure, a circle. So we
 will work on the plane, $\Real^2$. Let $\rotationsgroup$ be the set of
-(clockwise) rotations of points around the origin by \emph{rational}
-radian values between $[0,2\pi)$. Here are some algebraic facts about
+(clockwise) rotations of points around the origin by $2\pi q$
+radians, for \emph{rational} $q$ with $0 \leq q < 1$. Here are some algebraic facts about
 $\rotationsgroup$ (if you don't understand the statement of the
 result, the proof will make its meaning clear):
 
@@ -70,8 +70,8 @@ basis for $\rotationsgroup$.
 \end{lem}
 
 \begin{proof}
-Let $\rotationsgroup_{1}$ consist of the rotations by rational radian
-values in $[0, \pi)$; let $\rotationsgroup_{2} = \rotationsgroup
+Let $\rotationsgroup_{1}$ consist of the rotations by $2\pi q$
+radians for rational $q$ with $0 \leq q < \frac{1}{2}$; let $\rotationsgroup_{2} = \rotationsgroup
 \setminus \rotationsgroup_1$. By elementary algebra,
 $\Setabs{\comp{\rho}{\rho}}{\rho \in \rotationsgroup_1} =
 \rotationsgroup$. A similar result can be obtained for
@@ -156,7 +156,7 @@ Using $\rotationsgroup_{1}$ and $\rotationsgroup_{2}$ from \olref{disjointgroup}
 This is a partition of $\onesphere$, by \olref{vitalicover}, and $D_1$
 and $D_2$ are disjoint by \olref{vitalinooverlap}. By construction,
 $D_1$ can be partitioned into countably many sets,
-$\funimage{\rho}{C}$ for each $\rho \in R_1$. And these can be rotated
+$\funimage{\rho}{C}$ for each $\rho \in \rotationsgroup_1$. And these can be rotated
 to form a copy of $\onesphere$, since $\onesphere = \bigcup_{\rho \in
 \rotationsgroup}\funimage{\rho}{C} = \bigcup_{\rho \in
 \rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$ by
@@ -180,7 +180,7 @@ Vitali's Paradox. But those algebraic facts have nothing to do with
 Choice. We will summarise them quickly. 
 
 To prove Banach--Tarski, we start by establishing an analogue of
-\olref{disjointgroup}: any \emph{free group} can be split into four
+\olref{disjointgroup}: any \emph{free group} on two or more generators can be split into four
 pieces, which intuitively we can ``move around'' to recover two copies
 of the whole group.\footnote{The fact that we can use \emph{four}
 pieces is due to \cite{Robinson1947}. For a recent proof, see
@@ -193,11 +193,14 @@ on the surface of the sphere as ``similar'' iff one can be obtained
 from the other by a rotation in~$F$. We then \emph{use Choice} to
 select exactly one point from each equivalence class of ``similar''
 points. Applying our division of $F$ to the surface of the sphere, as
-in \olref{pseudobanachtarski}, we split that surface into four pieces,
+in \olref{pseudobanachtarski}, we split that surface (minus the countably many points fixed by some
+non-trivial rotation in~$F$, which need separate treatment) into four pieces,
 which we can ``move around'' to obtain two copies of the surface of
-the sphere. And this establishes \citep{Hausdorff1914}:
+the sphere with the exceptional points removed. This is Hausdorff's
+Paradox \citep{Hausdorff1914}. A separate argument absorbs those points,
+giving the following result \citep[Theorem 5.1]{Weston2003}:
 
-\begin{thm}[Hausdorff's Paradox (in $\ZFC$)] 
+\begin{thm}[Banach--Tarski Paradox for the sphere (in $\ZFC$)] 
 The surface of any sphere can be decomposed into finitely many pieces,
 which can be reassembled (by rotation and transportation) to form two
 disjoint copies of that sphere.
@@ -227,26 +230,29 @@ Banach-Tarski''. To repair the joke, one must write in three
 dimensions. We leave this as an exercise for the reader.
 
 One final comment. In \olref[banach]{sec}, we mentioned that the
-``pieces'' of the sphere one obtains cannot be \emph{measurable}, but
-must be unpicturable ``infinite scatterings''. The same is true of our
-use of Choice in obtaining \olref{pseudobanachtarski}. And this is all
-worth explaining.
+pieces of the sphere one obtains cannot all be \emph{measurable}.
+For the particular Vitali pieces used in obtaining
+\olref{pseudobanachtarski}, each piece is nonmeasurable with respect
+to normalized rotation-invariant length measure. This is worth explaining.
 
 Again, we must sketch some background (but this is \emph{just} a
 sketch; you may want to consult a textbook entry on \emph{measure}).
 To define a measure for a set $X$ is to assign a value $\mu(E) \in
-\Real$ for each $E$ in some ``$\sigma$-algebra'' on $X$. Details here
+\Real$, with $\mu(E) \geq 0$, for each $E$ in some ``$\sigma$-algebra'' on $X$. Details here
 are not essential, except that the function $\mu$ must obey the
 principle of countable additivity: the measure of a countable union of
 disjoint sets is the sum of their individual measures, i.e.,
 $\mu(\bigcup_{n < \omega} X_n) = \sum_{n < \omega}\mu(X_n)$ whenever
-the $X_n$s are disjoint. To say that a set is ``unmeasurable'' is to
-say that no measure can be suitably assigned. Now, using our
+the $X_n$s are disjoint. To say that a set is ``unmeasurable'' relative to a specified measure
+is to say that it lies outside that measure's domain of measurable
+sets. Now, using our
 $\rotationsgroup$ from before:
 
 \begin{cor}[Vitali]
-Let $\mu$ be a measure such that $\mu(\onesphere) = 1$, and such that
-$\mu(X) = \mu(Y)$ if $X$ and $Y$ are congruent. Then
+Let $\mu$ be a measure on a $\sigma$-algebra of subsets of
+$\onesphere$ that is closed under rotations, with $\mu(\onesphere)=1$
+and $\mu(\funimage{\rho}{X})=\mu(X)$ for every measurable $X$ and
+every rotation $\rho$. Then
 $\funimage{\rho}{C}$ is unmeasurable for all $\rho \in
 \rotationsgroup$. 
 \end{cor}
@@ -254,9 +260,9 @@ $\funimage{\rho}{C}$ is unmeasurable for all $\rho \in
 \begin{proof}
 For reductio, suppose otherwise. So let $\mu(\funimage{\sigma}{C}) =
 r$ for some $\sigma \in \rotationsgroup$ and some $r \in \Real$. For
-any $\rho \in C$, $\funimage{\rho}{C}$ and $\funimage{\sigma}{C}$ are
+any $\rho \in \rotationsgroup$, $\funimage{\rho}{C}$ and $\funimage{\sigma}{C}$ are
 congruent, and hence  $\mu(\funimage{\rho}{C}) = r$ for any $\rho \in
-C$. By \olref{vitalicover} and \olref{vitalinooverlap}, $\onesphere =
+\rotationsgroup$. By \olref{vitalicover} and \olref{vitalinooverlap}, $\onesphere =
 \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C}$ is a countable
 union of pairwise disjoint sets. So countable additivity dictates that
 $\mu(\onesphere) = 1$ is the sum of the measures of each
