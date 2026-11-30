@@ -48,23 +48,26 @@ $\Gamma \Proves !A$ iff $\Gamma \cup \{\lnot !A\}$ is inconsistent.
 \end{prop}
 
 \begin{proof}
-First suppose $\Gamma \Proves !A$, i.e., there is
-!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
-$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
-\Sequent \quad$, i.e., $\Gamma \cup \{\lnot !A\}$ is inconsistent.
+First suppose $\Gamma \Proves !A$. Choose a finite subset
+$\Gamma_0 \subseteq \Gamma$ and !!a{derivation}~$\pi_0$ of
+$\Gamma_0 \Sequent !A$. By adding a $\LeftR{\lnot}$ rule, we obtain
+!!a{derivation} of~$\lnot !A, \Gamma_0 \Sequent \quad$, so
+$\Gamma \cup \{\lnot !A\}$ is inconsistent.
 
-If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
-!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
-following is !!a{derivation} of $\Gamma \Sequent !A$:
+If $\Gamma \cup \{\lnot !A\}$ is inconsistent, choose a finite
+witness to this. By weakening and exchange if necessary, there is
+!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma_0 \Sequent \quad$ for a
+finite $\Gamma_0 \subseteq \Gamma$. The following is !!a{derivation}
+of $\Gamma_0 \Sequent !A$, and hence witnesses $\Gamma \Proves !A$:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 
