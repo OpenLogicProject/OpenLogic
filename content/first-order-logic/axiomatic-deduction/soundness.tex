@@ -77,9 +77,9 @@ hypothesis, $\Gamma \Entails !B$ and $\Gamma \Entails !B \lif
       {\olref[pl][syn][sem]{thm:sem-deduction}}.
 
 \iftag{FOL}{Now suppose the last step is justified by
-\QR. Then that step has the form $!C \lif \lforall[x][B(x)]$ and
+\QR. Then that step has the form $!C \lif \lforall[x][!B(x)]$ and
 there is a preceding step $!C \lif !B(c)$ with $c$ not in $\Gamma$,
-$!C$, or $\lforall[x][B(x)]$. By induction hypothesis, $\Gamma
+$!C$, or $\lforall[x][!B(x)]$. By induction hypothesis, $\Gamma
 \Entails !C \lif !B(c)$. By
 \olref[syn][sem]{thm:sem-deduction}, $\Gamma \cup \{!C\} \Entails
 !B(c)$.
@@ -90,11 +90,12 @@ $\lforall[x][!B(x)]$ is !!a{sentence}, this means we have to show that
 for every variable assignment~$s$, $\Sat{M}{!B(x)}[s]$
 (\olref[syn][ass]{prop:sat-quant}). Since $\Gamma \cup \{!C\}$
 consists entirely of sentences, $\Sat{M}{!D}[s]$ for all $!D \in
-\Gamma$ by \olref[syn][sat]{defn:satisfaction}.  Let $\Struct{M'}$ be
+\Gamma$ by \olref[syn][ass]{defn:sat} and
+\olref[syn][ass]{defn:satisfaction}.  Let $\Struct{M'}$ be
 like $\Struct{M}$ except that $\Assign{c}{M'} = s(x)$.  Since $c$ does
 not occur in~$\Gamma$ or~$!C$, $\Sat{M'}{\Gamma \cup \{!C\}}$ by
 \olref[syn][ext]{cor:extensionality-sent}. Since $\Gamma \cup \{!C\}
-\Entails !B(c)$, $\Sat{M'}{B(c)}$.  Since $!B(c)$ is !!a{sentence},
+\Entails !B(c)$, $\Sat{M'}{!B(c)}$.  Since $!B(c)$ is !!a{sentence},
 $\Sat{M'}{!B(c)}[s]$ by
 \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!B(x)}[s]$ iff
 $\Sat{M'}{!B(c)}[s]$ by \olref[syn][ext]{prop:ext-formulas} (recall that
