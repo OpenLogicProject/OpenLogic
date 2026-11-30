@@ -83,9 +83,9 @@ as follows:
     $\LeftR{\land}$ has one premise, the G\"odel number of the
     conclusion~$!A \land !B \Sequent !A$, and $9$ is the number coding
     $\LeftR{\land}$). The G\"odel number of the entire !!{derivation} then
-    is $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A)}, 14}$, i.e.,
+    is $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$, i.e.,
   \[
-  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A)}}, \Gn{!A \land !B \Sequent !A}, 9},
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
     \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
   \]
 \end{ex}
@@ -110,7 +110,7 @@ relation of the G\"odel numbers of $\pi$ and~$!A$.
 
 \begin{prop}\ollabel{prop:followsby}
   The property $\fn{Correct}(p)$ which holds iff the last inference in
-  the !!{derivation}~$\pi$ with G\"odel number~$p$ is correct, is
+  the !!{derivation}~$\pi$ with G\"odel number~$p$ is correct is
   primitive recursive.
 \end{prop}
 
@@ -207,7 +207,7 @@ We then define $\fn{Correct}(p)$ as
   [(\fn{LastRule}(p) = 1 \land 
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
-  (p)_0 = 0 \land \fn{InitialSeq}(\fn{EndSequent}(p))]
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
 The first line ensures that the end-sequent of~$d$ is actually a
 sequent consisting of !!{sentence}s. The last line covers the case
@@ -243,7 +243,7 @@ where $p$ is just an initial sequent.
   sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
   iff
   \[
-  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i}.
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
 \end{proof}
 
