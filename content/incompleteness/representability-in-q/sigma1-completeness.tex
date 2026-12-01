@@ -23,11 +23,11 @@ which is true in $\Struct{N}$, then $\Th{Q} \Proves !A$
 \begin{defn}
 \ollabel{defn:bd-quant}
 A \emph{bounded existential !!{formula}} is one of the form
-$\lexists[x][(x < t \land !A(x))]$ where $t$ is any term, which we
+$\lexists[x][(x < t \land !A(x))]$ where $t$ is a term not containing $x$, which we
 conventionally write as $\bexists{x < t}{!A(x)}$.
 %
 A \emph{bounded universal !!{formula}} is one of the form
-$\lforall[x][(x < t \lif !A(x))]$ where $t$ is any term, which we
+$\lforall[x][(x < t \lif !A(x))]$ where $t$ is a term not containing $x$, which we
 conventionally write as $\bforall{x < t}{!A(x)}$.
 \end{defn}
 
@@ -113,7 +113,7 @@ Given terms $t_1$ and $t_2$, we fix $n = \Value{t_1}{N}$ and
 $m = \Value{t_2}{N}$.
 
 Suppose $!A \ident t_1 = t_2$. By \olref{lem:q-proves-clterm-id},
-$\Th{Q} \Proves \eq[t_1][\num n]$ and $\Th{Q} \Proves \eq[t_2][\num n]$.
+$\Th{Q} \Proves \eq[t_1][\num n]$ and $\Th{Q} \Proves \eq[t_2][\num m]$.
 If $n = m$, then $\Th{Q} \Proves \eq[\num n][\num m]$ and hence
 $\Th{Q} \Proves \eq[t_1][t_2]$ by the transitivity of identity.
 If $n \neq m$ then $\Th{Q} \Proves \eq/[\num n][\num m]$,
@@ -128,7 +128,7 @@ Suppose $\Sat{N}{t_1 < t_2}$. Then there exists some $k \in \Nat$
 such that $n + k + 1 = m$. By \olref{lem:q-proves-clterm-id},
 $\Th{Q} \Proves \eq[t_1][\num n]$ and $\Th{Q} \Proves \eq[t_2][\num m]$,
 and by the first part of this lemma,
-$\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$.
+$\Th{Q} \Proves \eq[{\num k}' + \num n][\num m]$.
 By the transitivity of identity it follows that
 $\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$,
 so $\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$.
@@ -141,11 +141,11 @@ direction of~$!Q_8$, there is some~$z$ such that $\eq[z' + t_1][t_2]$.
 Since $\Th{Q} \Proves \eq[t_1][\num n]$ and
 $\Th{Q} \Proves \eq[t_2][\num m]$, $\eq[z' + \num n][\num m]$.
 %
-By an external induction on~$m$ using~$!Q_5$,
+By an external induction on~$m$ using~$!Q_5$ and~$!Q_1$,
 $\eq[z' + \num{n - m}][\Obj 0]$.
-If $m = n$ then $\eq/[z'][\Obj 0]$, giving a contradiction via~$!Q_3$.
+If $m = n$ then $\eq[z'][\Obj 0]$ by~$!Q_4$, giving a contradiction via~$!Q_2$.
 If $m < n$ then $\eq[(z' + \num{n - m - 1})'][\Obj 0]$ by~$!Q_5$ again,
-giving a contradiction via~$!Q_3$.
+giving a contradiction via~$!Q_2$.
 So $\Th{Q} \Proves \lnot(t_1 < t_2)$.
 \end{proof}
 
@@ -204,7 +204,10 @@ $\Struct{N}$, then $\Th{Q} \Proves !A$.
 \end{lem}
 
 \begin{proof}
-We prove this by induction on !!{formula} complexity.
+First replace the other propositional connectives by their usual
+expressions using $\lnot$, $\land$, and $\lor$; truth constants are
+handled by logic. We induct on the number of these connectives and
+bounded quantifiers. Substituting numerals does not change this number.
 %
 The base case is given by \olref{lem:atomic-completeness},
 so we move to the induction step. For simplicity we split
