@@ -91,15 +91,18 @@
   % Make sure standard packages are available
   \AtEndOfClass{
     \RequirePackage{xcolor}
-    \RequirePackage{mdframed}
+%    \RequirePackage{mdframed}
+    \RequirePackage{tcolorbox}
     \RequirePackage[full]{textcomp}
     \RequirePackage{gitinfo2}
-    \RequirePackage{amsmath}
+%    \RequirePackage{amsmath}
     % load ntheorem before newtxmath to avoid multiple definition of \openbox
-    \RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
+%    \RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
+    \RequirePackage[thmtools-compat,thmmarks]{keytheorems}
+
     % redefine proof-end symbol; ntheorem's \openbox gives a hacek-C
     % after a cases environment for some reason
-    \gdef\proofSymbol{\ensuremath{\Box}}
+%    \gdef\proofSymbol{\ensuremath{\Box}}
 
     % Set up fonts
 
@@ -127,8 +130,8 @@
     \def\captiontitlefont{\small\itfamily}
 
     % change cref references to appendix after \appendix 
-    \crefname{appendix}{\appendixname}{\appendicesname}
-    \apptocmd{\appendix}{\crefalias{chapter}{appendix}}{}{}
+    % \crefname{appendix}{\appendixname}{\appendicesname}
+    % \apptocmd{\appendix}{\crefalias{chapter}{appendix}}{}{}
   
     \def\figurename{Fig.}
 

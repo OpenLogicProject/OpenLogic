@@ -29,49 +29,74 @@
 
 % theorem styling
 
-\newlength{\thmwidth}
-\setlength{\thmwidth}{16pt}
-\addtolength{\thmwidth}{\textwidth}
+% \newlength{\thmwidth}
+% \setlength{\thmwidth}{16pt}
+% \addtolength{\thmwidth}{\textwidth}
 
-\mdfdefinestyle{thmstyle}{backgroundcolor=OLPltcolor,
-  innerleftmargin=8pt,
-  innerrightmargin=8pt,
-  userdefinedwidth=\thmwidth,
-  everyline=true,
-  needspace=1cm,
-  splittopskip=2\topsep,
-  hidealllines=true,
-  beforesingleframe={\hskip-8pt},
-  beforebreak={\hskip-8pt}
-} 
+% \mdfdefinestyle{thmstyle}{backgroundcolor=OLPltcolor,
+%   innerleftmargin=8pt,
+%   innerrightmargin=8pt,
+%   userdefinedwidth=\thmwidth,
+%   everyline=true,
+%   needspace=1cm,
+%   splittopskip=2\topsep,
+%   hidealllines=true,
+%   beforesingleframe={\hskip-8pt},
+%   beforebreak={\hskip-8pt}
+% } 
 
-\mdfdefinestyle{defstyle}{linecolor=OLPltcolor,
-  linewidth=2pt,
-  innerleftmargin=6pt,
-  innerrightmargin=6pt,
-  userdefinedwidth=\thmwidth,
-  everyline=true,
-  needspace=1cm,
-  beforesingleframe={\hskip-8pt},
-  beforebreak={\hskip-8pt}
-} 
+\tcbuselibrary{breakable}
+\tcbset{
+  thmstyle/.style={
+    grow to left by=8pt,
+    grow to right by=8pt,
+    left*=0pt,
+    right*=0pt,
+    boxrule=0pt,
+    colback=OLPltcolor,
+    parbox=false,
+    breakable=true
+  },
+  defstyle/.style={
+    grow to left by=8pt,
+    grow to right by=8pt,
+    left*=0pt,
+    right*=0pt,
+    boxrule=2pt,
+    colframe=OLPltcolor,
+    colback=white,
+    parbox=false,
+    breakable=true
+  }
+}
 
-\mdfdefinestyle{defishstyle}{linecolor=OLPltcolor,
-  linewidth=2pt,
-  innerleftmargin=6pt,
-  innertopmargin=6pt,
-  innerrightmargin=6pt,
-  userdefinedwidth=\thmwidth,
-  everyline=true,
-  needspace=1cm,
-  beforesingleframe={\hskip-8pt},
-  beforebreak={\hskip-8pt}
-} 
+% \mdfdefinestyle{defstyle}{linecolor=OLPltcolor,
+%   linewidth=2pt,
+%   innerleftmargin=6pt,
+%   innerrightmargin=6pt,
+%   userdefinedwidth=\thmwidth,
+%   everyline=true,
+%   needspace=1cm,
+%   beforesingleframe={\hskip-8pt},
+%   beforebreak={\hskip-8pt}
+% } 
+
+% \mdfdefinestyle{defishstyle}{linecolor=OLPltcolor,
+%   linewidth=2pt,
+%   innerleftmargin=6pt,
+%   innertopmargin=6pt,
+%   innerrightmargin=6pt,
+%   userdefinedwidth=\thmwidth,
+%   everyline=true,
+%   needspace=1cm,
+%   beforesingleframe={\hskip-8pt},
+%   beforebreak={\hskip-8pt}
+% } 
 
 \declaretheorem[
   style=plain,
   name=\theoremname,
-  mdframed={style=thmstyle},
+  tcolorbox-no-titlebar={thmstyle},
   numberwithin=chapter]{thm}
 
 \declaretheorem[
@@ -82,25 +107,25 @@
 \declaretheorem[
   style=plain,
   name=\lemmaname,
-  mdframed={style=thmstyle},
+  tcolorbox-no-titlebar={thmstyle},
   sibling=thm]{lem}
 
 \declaretheorem[
   style=plain,
   name=\propositionname,
-  mdframed={style=thmstyle},
+  tcolorbox-no-titlebar={thmstyle},
   sibling=thm]{prop}
 
 \declaretheorem[
   style=plain,
   name=\corollaryname,
-  mdframed={style=thmstyle},
+  tcolorbox-no-titlebar={thmstyle},
   sibling=thm]{cor}
 
 \declaretheorem[
   style=definition,
   name=\definitionname,
-  mdframed={style=defstyle},
+  tcolorbox-no-titlebar={defstyle},
   sibling=thm]{defn}
 
 \declaretheorem[
@@ -116,8 +141,8 @@
 \declaretheorem[
   style=definition,
   name=\axiomname,
-  mdframed={style=defstyle},
-  unnumbered]{axiom}
+  tcolorbox-no-titlebar={defstyle},
+  numbered=no]{axiom}
 
 \declaretheorem[
   style=remark,
@@ -134,7 +159,7 @@
 \declaretheorem[
   style=remark,
   name=\conventionname,
-  mdframed={style=defstyle},
+  tcolorbox-no-titlebar={defstyle},
   sibling=thm]{conv}
 
 % A wrapper to allow problems with tags, use \begin{probtag}{tags}
@@ -197,7 +222,9 @@
 
 % - `defish`: for definition-like material, e.g., rules
 
-\newenvironment{defish}{\begin{mdframed}[style=defishstyle]}{\end{mdframed}}
+%\newenvironment{defish}{\begin{mdframed}[style=defishstyle]}{\end{mdframed}}
+
+\newenvironment{defish}{\begin{tcolorbox}[defstyle]}{\end{tcolorbox}}
 
 % - `derivation`: for derivations, a tabular environment with three
 % colums for line number, formula, and justification.

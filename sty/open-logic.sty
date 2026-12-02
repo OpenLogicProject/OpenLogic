@@ -12,7 +12,7 @@
   \AtBeginDocument{\selectlanguage{english}}
 \fi
 
-\RequirePackage{amsmath}
+%\RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{extarrows}
 \RequirePackage{mathdots}
@@ -78,10 +78,11 @@
 % Load ntheorem as theorem backend thmmarks, amsmath options necessary
 % for proper placement of proof end markers. amsthm option provides
 % standard theorem styles. 
-\RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
+%\RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
 
 % Load thmtools for nice formatting of theorem environments
-\RequirePackage{thmtools}
+% \RequirePackage{thmtools}
+\RequirePackage[thmtools-compat,thmmarks]{keytheorems}
 
 % Load cleveref for automatic inclusion of theorem names in
 % references
@@ -92,11 +93,13 @@
 \ifdefined\ollanguage
   \providecommand*{\olreferencelanguage}{\ollanguage}
 \fi
-\ifdefined\olreferencelanguage
-  \RequirePackage[capitalize,nameinlink,english,\olreferencelanguage]{cleveref}
-\else
-  \RequirePackage[capitalize,nameinlink]{cleveref} 
-\fi
+% \ifdefined\olreferencelanguage
+%   \RequirePackage[capitalize,nameinlink,english,\olreferencelanguage]{cleveref}
+% \else
+%   \RequirePackage[capitalize,nameinlink]{cleveref} 
+% \fi
+\RequirePackage{zref-clever}
+\zcsetup{cap,nameinlink,hyperref=auto}
 
 % Load localization file for English
 \input{\olpath/open-logic-locale.sty}
@@ -330,11 +333,11 @@
       \ifdefined\ollangid
         \IfFileExists{\olpath/locale/\ollangid/photocredits/#2-credit.tex}{
           \CatchFileDef{\photocredit}{\olpath/locale/\ollangid/photocredits/#2-credit.tex}{}%
-          \addtocontents{pcr}{#3, \cpageref{photo-#2}: \photocredit\par}}{
+          \addtocontents{pcr}{#3, \zcpageref{photo-#2}: \photocredit\par}}{
           \PackageWarning{open-logic}{Photo credits \olpath/locale/\ollangid/photocredits/#2-credit.tex not found}}
       \else
         \CatchFileDef{\photocredit}{\olpath/assets/photos/#2/#2-credit.tex}{}%
-        \addtocontents{pcr}{#3, \cpageref{photo-#2}: \photocredit\par}
+        \addtocontents{pcr}{#3, \zcpageref{photo-#2}: \photocredit\par}
       \fi}{}
 \end{wrapfigure}}}{}}
 
