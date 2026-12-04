@@ -16,7 +16,8 @@
 We've said what an assumption is, and we've given the rules of
 inference.  !!^{derivation}s in natural deduction are inductively
 generated from these: each !!{derivation} either is an assumption
-on its own, or consists of one, two, or three !!{derivation}s followed
+on its own, is the conclusion of a correct inference with no
+premises, or consists of one, two, or three !!{derivation}s followed
 by a correct inference.
 \end{explain}
 
@@ -25,16 +26,17 @@ by a correct inference.
 assumptions~$\Gamma$ is a finite tree of !!{sentence}s satisfying the
 following conditions:
 \begin{enumerate}
-\item The topmost !!{sentence}s of the tree are either in $\Gamma$ or
-  are !!{discharged} by an inference in the tree.
+\item Each topmost !!{sentence} is either the conclusion of a correct
+  inference with no premises or an assumption. Every assumption is in
+  $\Gamma$ or is !!{discharged} by an inference on its branch.
 \item The bottommost !!{sentence} of the tree is~$!A$.
-\item Every !!{sentence} in the tree except the sentence~$!A$ at
-  the bottom is a premise of a correct application of an inference
-  rule whose conclusion stands directly below that !!{sentence} in the
-  tree.
+\item At every node with premises, the complete list of its immediate
+  predecessors and that node form one correct application of an
+  inference rule, including the rule's discharge and eigenvariable
+  conditions.
 \end{enumerate}
 We then say that $!A$ is the \emph{conclusion} of the !!{derivation}
-and $\Gamma$ its !!{undischarged} assumptions.
+and its !!{undischarged} assumptions belong to $\Gamma$.
 
 If !!a{derivation} of $!A$ from~$\Gamma$ exists, we say that $!A$ is
 \emph{!!{derivable}} from~$\Gamma$, or in symbols: $\Gamma \Proves
