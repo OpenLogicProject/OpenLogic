@@ -16,7 +16,7 @@ Define a well-ordering on $\text{finfun}(\alpha,\beta)$ by $f
 \sqsubset g$ iff $f \neq g$ and $f(\gamma_0) < g(\gamma_0)$, where
 $\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq
 g(\gamma)}$. Then we can define $\ordexpo{\alpha}{\beta}$ as
-$\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$. Potter employs
+$\ordtype{\text{finfun}(\beta, \alpha), \sqsubset}$. Potter employs
 this explicit definition, and then immediately explains:
 \begin{quote}
 	The choice of this ordering is determined purely by our desire to
@@ -36,7 +36,8 @@ recursion, i.e.:
 \begin{align*}
 	\ordexpo{\alpha}{0} &= 1\\
 	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
-	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{when $\beta$ is a limit ordinal}
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{when $\beta$ is a limit ordinal and $\alpha \neq 0$}\\
+	\ordexpo{0}{\beta} &= 0 & & \text{when $\beta$ is a limit ordinal}
 \end{align*}
 \end{defn}
 
@@ -51,7 +52,7 @@ with natural numbers: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$.
 
 \begin{prob}
 Using Transfinite Induction, prove that, if we define
-$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha, \beta),
+$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\beta, \alpha),
 \sqsubset}$, we obtain the recursion equations of
 \olref[sth][ord-arithmetic][expo]{ordexporecursion}.
 \end{prob}
