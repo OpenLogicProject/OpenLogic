@@ -24,7 +24,7 @@
     \Assign P M$ if and only if $\langle p(a_1), \dots, p(a_n) \rangle
     \in \Assign P N$;
   \item for every $n$-place !!{function} $f$: if $a_1$, \dots, $a_n$
-    are in the domain of $p$, then $p(\Assign f M (a_1, \dots,a_n))
+    and $\Assign f M (a_1, \dots,a_n)$ are in the domain of $p$, then $p(\Assign f M (a_1, \dots,a_n))
     = \Assign f N (p(a_1), \dots, p(a_n))$.
   \end{enumerate}
   That $p$ is finite means that $\dom{p}$ is finite.
@@ -67,7 +67,7 @@ isomorphism between any two !!{structure}s.
     and $a_r$ is in the domain of $p_{n+1}$;
   \item if $n+1$ is even, say $n+1 =2r$, then using the Back property
     find a $p_{n+1} \in I$ such that $p_n \subseteq p_{n+1}$
-    and $b_r$ is in the range of $p_{n+1}$.
+    and $b_{r-1}$ is in the range of $p_{n+1}$.
   \end{enumerate}
 If we now put:
 \[
@@ -92,9 +92,10 @@ $\Struct{N}$.
 
 \begin{proof}
   By induction on !!{formula}s, one shows that if $a_1$, \dots, $a_n$ and
-  $b_1$, \dots, $b_n$ are such that there is a partial isomorphism $p$
-  mapping each $a_i$ to $b_i$ and $s_1(x_i) =a_i$ and $s_2(x_i) =b_i$
-  (for $i =1$, \dots,~$n$), then $\Sat{M}{!A}[s_1]$ if
+  $b_1$, \dots, $b_n$ are such that there is a partial isomorphism $p \in I$, where $I$ is a
+  set as in \olref{defn:partialisom}, mapping each $a_i$ to $b_i$ and $s_1(x_i) =a_i$ and $s_2(x_i) =b_i$
+  (for $i =1$, \dots,~$n$), and all free !!{variable}s of~$!A$ are
+  among $x_1$, \dots,~$x_n$, then $\Sat{M}{!A}[s_1]$ if
   and only if $\Sat{N}{!A}[s_2]$. The case for $n=0$
   gives $\Struct{M} \elemequiv \Struct{N}$.
 \end{proof}
@@ -120,7 +121,7 @@ how many times the relevant partial isomorphisms can be extended.
 \end{defn}
 
 \begin{prop}\ollabel{prop:qr-finite}
-  Let $\Lang{L}$ be a finite purely relational !!{language}, i.e., a
+  Let $\Lang{L}$ be a finite !!{language}, i.e., a
   !!{language} containing finitely many !!{predicate}s and !!{constant}s,
   and no !!{function}s. Then for each $n \in \Nat$ there are
   only finitely many first-order !!{sentence}s in the !!{language}
@@ -129,7 +130,8 @@ how many times the relevant partial isomorphisms can be extended.
 \end{prop}
 
 \begin{proof}
-  By induction on $n$.
+  By induction on~$n$, for !!{formula}s whose free !!{variable}s are
+  among a fixed finite set of !!{variable}s.
 \end{proof}
 
 \begin{defn}
@@ -149,7 +151,8 @@ how many times the relevant partial isomorphisms can be extended.
      $\mathbf{b}$ satisfy the same atomic !!{formula}s in  $\Struct{M}$
      and  $\Struct{N}$; i.e., if $s_1(x_i) = a_i$ and $s_2(x_i) =
      b_i$ and $!A$ is atomic with all !!{variable}s among
-     $x_1$, \dots,~$x_n$, then $\Sat{M}{!A}[s_1]$ if and
+     $x_1$, \dots,~$x_k$, where $k$ is the length of $\mathbf{a}$
+     and~$\mathbf{b}$, then $\Sat{M}{!A}[s_1]$ if and
      only if~$\Sat{N}{!A}[s_2]$.
    \item $I_{n+1} (\mathbf{a},\mathbf{b})$ if and only if for every
      $a\in \Domain M$ there is a $b\in \Domain N$ such that $I_n
@@ -167,7 +170,8 @@ how many times the relevant partial isomorphisms can be extended.
 \begin{thm}\ollabel{thm:b-n-f}
   Let $\Lang{L}$ be a purely relational !!{language}. Then $I_n
   (\mathbf{a},\mathbf{b})$ implies that for every $!A$ such that
-  $\QuantRank{!A} \le n$, we have $\Sat{M}{!A}[\mathbf{a}]$ if and
+  $\QuantRank{!A} \le n$ and all free !!{variable}s of~$!A$ are among
+  $x_1$, \dots,~$x_k$, where $k$ is the length of the tuples, we have $\Sat{M}{!A}[\mathbf{a}]$ if and
   only if $\Sat{N}{!A}[\mathbf{b}]$ (where again $\mathbf{a}$
   satisfies $!A$ if any $s$ such that $s(x_i) = a_i$ satisfies
   $!A$). Moreover, if $\Lang{L}$ is finite, the converse also holds.
@@ -198,7 +202,8 @@ how many times the relevant partial isomorphisms can be extended.
 
   Given $a \in \Domain M$, let $!T^a_n$ be set of !!{formula}s
   $!B(x,\mathbf{y})$ of rank no greater than $n$ satisfied by
-  $\mathbf{a}a$ in $\Struct{M}$; $!T^a_n$ is finite, so we can
+  $\mathbf{a}a$ in $\Struct{M}$; $!T^a_n$ is finite up to logical equivalence
+  (\olref{prop:qr-finite}), so we can
   assume it is a single first-order !!{formula}. It follows that
   $\mathbf{a}$ satisfies $\lexists[x][!T^a_n(x,\mathbf{y})]$, which
   has quantifier rank no greater than $n+1$. By hypothesis
