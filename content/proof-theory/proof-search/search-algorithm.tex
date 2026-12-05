@@ -10,16 +10,17 @@
 
 \olsection{Search Algorithm for \Log{G3c}}
 
-We describe a search algorithm for \Log{G3c}. It is not the only
+We describe a search algorithm for \Log{G3c} on finite sequents of
+equality-free first-order sentences. It is not the only
 possible one, and not even the most efficient one. But it is correct:
 if a sequent $\Gamma \Sequent \Delta$ has !!a{proof}, it will
 eventually halt and find !!a{proof}. It is also fool-proof: if it
 halts without having found !!a{proof}, or never halts, then $\Gamma
 \Sequent \Delta$ is not valid to begin with.
 
-A key necessary feature of the algorithm is that it ensures that every
-!!{formula} in $\Gamma \Sequent \Delta$, or in a sequent produced in
-the proof search, is ``reduced,'' i.e., it is treated as the principal
+A key necessary feature of the algorithm is that every eligible
+non-atomic formula occurrence on a continuing open search branch is
+eventually ``reduced,'' i.e., it is treated as the principal
 formula of an inference rule applied backwards, and that this happens
 as often as necessary. We call this feature \emph{fairness}.
 

@@ -10,6 +10,11 @@
 
 \olsection{Introduction}
 
+For proof search, expand $\ltrue$ as $\lnot\lfalse$ and
+$!A\liff!B$ as $(!A\lif!B)\land(!B\lif!A)$ recursively before
+applying the algorithm or its complexity measures. These expansions
+preserve truth, so countermodels also falsify the original input.
+
 The axioms and inference rules of !!{proof} systems like \Log{G3c} or
 \Log{N1i} define what trees of sequents or !!{formula}s count as
 correct !!{proof}s. Given such a tree of sequents or !!{formula}s
@@ -100,8 +105,8 @@ supposed to be efficient and expend the minimum amount of effort.
 The key idea to showing that a proof search algorithm is fool-proof is
 to show that if the algorithm fails, we can show from the way it fails
 that the sequent can't possibly have !!a{proof}. And the way to show
-that is to show that it is not valid. In classical first-order logic,
-valid sequents $\Gamma \Sequent \Delta$ are those where every
+that is to show that it is not valid. In this chapter we work with finite sequents of equality-free
+first-order sentences. For these, valid sequents $\Gamma \Sequent \Delta$ are those where every
 !!{structure} makes at least one !!{formula} in $\Gamma$ is false or
 at least one !!{formula} in~$\Delta$ is true. \Log{G3c} is
 \emph{sound}, i.e., it !!{prove}s only valid sequents. This is
