@@ -19,7 +19,7 @@ $\beta\eta$-reduction.
   inductively defined as follows:
   \begin{enumerate}
     \item \ollabel{defn:beredpar1} $x \beredpar x$.
-    \item \ollabel{defn:beredpar2} If $N \xrightarrow{\beta} N'$ then $\lambd[x][N] \beredpar
+    \item \ollabel{defn:beredpar2} If $N \beredpar N'$ then $\lambd[x][N] \beredpar
       \lambd[x][N']$.
     \item \ollabel{defn:beredpar3} If $P \beredpar P'$ and $Q \beredpar Q'$ then $PQ \beredpar
       P'Q'$.
@@ -47,7 +47,9 @@ $\beta\eta$-reduction.
   as follows:
   \begin{align}
     \becd{x} &= x \ollabel{defn:becd1} \\
-    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}]
+      &&\text{if $\lambd[x][N]$ is not an $\eta$-redex}
+      \ollabel{defn:becd2}\\
     \becd{(PQ)} &= \becd{P}\becd{Q} && \text{if $P$ is not a $\lambd$-abstract} 
     \ollabel{defn:becd3} \\
     \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
@@ -67,7 +69,7 @@ $\beta\eta$-reduction.
 
   The first four cases are exactly like those in \olref[pb]{lem:comp}.
   If the last rule is \olref{defn:beredpar5}, then $M$ is
-  $\lambd[x][Nx]$, $M'$ is $N'$ for some $x$ and~$N'$ where $x \notin
+  $\lambd[x][Nx]$, $M'$ is $N'$ for some $x$, $N$, and~$N'$ where $x \notin
   FV(N)$, and $N \beredpar N'$. We want to show that
   $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, i.e.,
   $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. It
@@ -80,14 +82,52 @@ $\beta\eta$-reduction.
 \end{lem}
 
 \begin{proof}
-  By induction on the !!{derivation} of $M \beredpar M'$.
+Use strong induction on the size of $M$, with representatives chosen
+fresh whenever needed. Induction on parallel-reduction derivations
+first gives $\FV{A'}\subseteq\FV{A}$ whenever $A\beredpar A'$.
+Also $A\beredpar\becd{A}$ follows from the development clauses by
+structural induction. These facts preserve every freshness
+condition used below.
 
-  The first four cases are like those in \olref[pb]{lem:cont}. If the
-  last rule is \olref{defn:beredpar5}, then $M$ is $\lambd[x][Nx]$ and
-  $M'$ is $N'$ for some $x$, $N$, $N'$ where $x \notin FV(N)$ and $N
-  \beredpar N'$. We want to show that $N' \beredpar
-  \becd{(\lambd[x][Nx])}$, i.e., $N' \beredpar \becd{N}$, which is
-  immediate by induction hypothesis.
+The variable case is immediate. Suppose $M=\lambd[x][N]$ is not an
+$\eta$-redex. Its parallel reduct is $\lambd[x][N']$, where
+$N\beredpar N'$. The induction hypothesis and the abstraction rule
+give $\lambd[x][N']\beredpar\lambd[x][\becd{N}]=\becd{M}$.
+
+Now suppose $M=\lambd[x][Px]$ with $x\notin\FV{P}$, so that
+$\becd{M}=\becd{P}$. An outer $\eta$ step gives a reduct $P'$ of $P$,
+and induction gives $P'\beredpar\becd{P}$. An abstraction step gives
+$\lambd[x][N']$ where $Px\beredpar N'$. If this body step uses the
+application rule, $N'=P'x$, and induction followed by the $\eta$
+rule gives $\lambd[x][P'x]\beredpar\becd{P}$. If it uses the
+$\beta$ rule, write $P=\lambd[y][T]$ and
+$N'=\Subst{T'}{x}{y}$, where $T\beredpar T'$. Since $x$ is fresh,
+$\lambd[x][\Subst{T'}{x}{y}]\aeq\lambd[y][T']$.
+The latter is a parallel reduct of the smaller term $P$, so induction
+again gives a parallel reduction to $\becd{P}$.
+
+Suppose next that $M=PQ$ and $P$ is not an abstraction. Only the
+application rule can be last, and induction gives
+$P'Q'\beredpar\becd{P}\becd{Q}=\becd{M}$.
+
+Finally let $M=(\lambd[x][N])Q$. If the last rule is the $\beta$
+rule, induction and \olref{lem:comp} give
+$\Subst{N'}{Q'}{x}\beredpar\Subst{\becd{N}}{\becd{Q}}{x}
+=\becd{M}$. If the last rule is application, the reduct is $P'Q'$
+with $\lambd[x][N]\beredpar P'$ and $Q\beredpar Q'$.
+When the function reduction uses abstraction, $P'=\lambd[x][N']$;
+induction and the $\beta$ rule give the same target.
+
+The remaining function reduction uses $\eta$: then $N=Sx$,
+$x\notin\FV{S}$, and $S\beredpar P'$. If $S$ is not an abstraction,
+the target is $\becd{S}\becd{Q}$, reached from $P'Q'$ by induction
+and application. If $S=\lambd[y][T]$, the target is
+$\Subst{\becd{T}}{\becd{Q}}{y}$, by the capture-free substitution
+identity and freshness of $x$. But $P'Q'$ is a parallel reduct of
+$SQ$, a term strictly smaller than the original
+$(\lambd[x][Sx])Q$. The strong induction hypothesis for $SQ$ gives
+exactly that target. This covers both overlaps between $\beta$ and
+$\eta$.
 \end{proof}
 
 \begin{thm}\ollabel{thm:cr}
