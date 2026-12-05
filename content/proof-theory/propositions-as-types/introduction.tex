@@ -13,11 +13,13 @@
 The lambda calculus is a simple model of computation. It operates on
 terms built from variables. If $N$ and $M$ are terms, then $(NM)$ is
 also a term (``$N$ applied to~$M$''). If $N$ is a term, then
-$\lambd[x][N]$ is a term. If $N$ contains the variable~$x$, then the
-corresponding occurrences of~$x$ in $\lambd[x][N]$ are bound by the
+$\lambd[x][N]$ is a term. If $N$ contains free occurrences of the variable~$x$, then those
+occurrences of~$x$ become bound in $\lambd[x][N]$ by the outer
 $\lambd[x]$ operator, and so are no longer free. A term of the form
 $(\lambd[x][N]M)$ is said to $\beta$-contract to $\Subst{N}{M}{x}$
-(the result of replacing every free occurrence of $x$ in~$N$ by $M$).
+(the result of capture-avoiding replacement of every free occurrence
+of $x$ in~$N$ by $M$, first renaming bound variables of~$N$ when
+necessary).
 A term $N$ $\beta$-converts to~$N'$ if $N'$ results from $N$ by
 $\beta$-contracting a subterm, and we write $N \redone N'$. A
 computation in the $\lambd$-calculus is a sequence $N \redone N_1
@@ -36,8 +38,8 @@ $N$ tells us how to compute the value given~$x$. A term
 $(\lambd[x][N]M)$ then is applying the function $\lambd[x][N]$ to an
 argument~$M$, and $\beta$-contraction tells us how to evaluate it:
 replace $x$ in $N$ by~$M$ (and keep evaluating the resulting term).
-Now think of these as functions with a fixed domain and range. If the
-domain of $\lambd[x][N]$ is $A$ and its range~$B$, then we should
+Now think of these as functions with a fixed domain and codomain. If the
+domain of $\lambd[x][N]$ is $A$ and its codomain~$B$, then we should
 think of the variable~$x$ as only taking arguments from~$A$ and $N$ as
 producing values from~$B$. Consequently, $(\lambd[x][N]M)$ only should
 make sense if $\lambd[x][N]$ is a function $A \to B$, and $M \in A$.
@@ -54,7 +56,8 @@ $M_2$ has type~$A$; if so, then $(M_1M_2)$ has type~$B$.
 These typing rules now clearly correspond to !!{derivation}s in
 natural deduction, where the types are represented by !!{formula}s,
 and the !!{derivation}s themselves to $\lambd$-terms. For instance,
-!!a{derivation} of $!A \lif !B$ corresponds to a term
+!!a{derivation} of $!A \lif !B$ ending in \Intro{\lif}, with no
+remaining open assumptions, corresponds to a term
 $\lambd[\typeof{x}{!A}][N]$, which has the function type
 $!A \lif !B$. The inference rules of natural deduction correspond to
 typing rules in the typed lambda calculus, e.g.,
@@ -72,7 +75,7 @@ where the rule on the right means that if $x$ is of type~$!A$ and $N$
 is of type~$!B$, then $\lambd[\typeof{x}{!A}][N]$ is of type~$!A \lif
 !B$.
 
-The $\Elim\lif$ rule corresponds to the typing rule for composition
+The $\Elim\lif$ rule corresponds to the typing rule for application
 terms, i.e.,
 \[
   \AxiomC{$!A \lif !B$}

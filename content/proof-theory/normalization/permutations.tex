@@ -19,7 +19,7 @@ conclusion of (\Elim{\lor} or \Elim{\lexists}) and depending on the
 !!{elimination} inference it is the major premise of.
 
 For instance, if the inferences involved are \Elim{\lor} and
-\Elim{\land}, $!A \ident !B \lor !C$ and there is a
+\Elim{\land}, $!A \ident !B \land !C$ and there is a
 sub-!!{proof}~$\delta_1$ that ends in:
 \[
 \AxiomC{}
@@ -65,24 +65,25 @@ we replace the subproof~$\delta_1$ in~$\delta$ by the following:
 \]
 The cuts that ended in the premise of \Elim{\land} below \Elim{\lor}
 now end in the premise of one of the \Elim{\land} inferences above the
-minor premises of \Elim{\lor}, i.e., the length of each has decreased
-by~$1$.
+minor premises of \Elim{\lor}, i.e., each corresponding segment has shortened by~$1$.
+A segment that becomes a singleton assumption may cease to be a cut.
 
 Moreover, any cut that lies entirely within $\delta_2$, $\delta_3$, or
 $\delta_4$, or entirely outside~$\delta_1$ in~$\delta$ is unchanged:
 it still involves the same !!{formula}s, goes through the same
 inferences, so in particular has the same rank and length as the
-corresponding cut in~$\delta$. So the cut rank of the new !!{proof} has
-not increased, and the cut length of the new !!{proof} is less than that
-of the old !!{proof}.
+corresponding cut in~$\delta$. Thus the cut rank does not increase. If the converted cut is
+maximal, either the cut rank decreases or it stays the same and the
+cut length decreases.
 
 \begin{prob}
-After a permutation conversion, the length of at least one cut is
-reduced by~$1$. If we permute \Elim{\land} across an~\Elim{\lor},
-there are actually two cut segments the length of which decrease, so
-in this case the cut length of the !!{proof} decreases by at
-least~$2$. Can the cut length of !!a{proof} decrease by more than~$2$
-by a single such permutation? Can the cut \emph{rank} decrease?
+After a permutation conversion, at least one segment shortens
+by~$1$ and may cease to be a cut. Suppose we permute \Elim{\land}
+across an~\Elim{\lor} on a maximal cut, and the cut rank stays the
+same. At least two maximal segments shorten or disappear, so the cut
+length decreases by at least~$2$. Can it decrease by more than~$2$
+in this situation? Can such a permutation instead decrease the
+cut \emph{rank}?
 \end{prob}
 
 The process of moving !!a{elimination} rule above an \Elim{\lor} or
@@ -317,7 +318,7 @@ Give the permutation conversions for \Elim{\lor} followed by
 \begin{prob}
 Give the permutation conversions for \Elim{\lexists} followed by
 \Elim{\exists}. Explain why no eigenvariable condition is violated in
-the latter.
+this case.
 \end{prob}
 
 We should convince ourselves that when applying a permutation
@@ -342,7 +343,8 @@ Consider
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-If we replace this by
+Before the move, rename discharged-assumption labels away from
+all open labels that will be moved into their scopes. Replace this by
 \[
 \AxiomC{}
 \RightLabel{$\delta_2$}
@@ -350,23 +352,27 @@ If we replace this by
 \AxiomC{$\Discharge{!D}{x}$}
 \RightLabel{$\delta_3$}
 \DeduceC{$\lexists[x][!B(x)]$}
-\AxiomC{$\Discharge{!B(c)}{z}$}
-\RightLabel{$\delta_5$}
+\AxiomC{$\Discharge{!B(c_1)}{z_1}$}
+\RightLabel{$\delta_5^{(1)}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{z}
+\DischargeRule{\Elim{\lexists}}{z_1}
 \BinaryInfC{$!C$}
 \AxiomC{$\Discharge{!E}{y}$}
 \RightLabel{$\delta_4$}
 \DeduceC{$\lexists[x][!B(x)]$}
-\AxiomC{$\Discharge{!B(c)}{z}$}
-\RightLabel{$\delta_5$}
+\AxiomC{$\Discharge{!B(c_2)}{z_2}$}
+\RightLabel{$\delta_5^{(2)}$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{z}
+\DischargeRule{\Elim{\lexists}}{z_2}
 \BinaryInfC{$!C$}
 \DischargeRule{\Elim{\lor}}{x\,y}
 \TrinaryInfC{$!C$}
 \DisplayProof
 \]
+Here $\delta_5^{(1)}$ and $\delta_5^{(2)}$ are independently freshened
+copies: replace $c$ by distinct fresh constants $c_1,c_2$, and rename
+all internal discharged labels and eigenvariables consistently,
+while preserving the labels of open assumptions.
 we might worry that the eigenvariable~$c$ might occur in, say,~$!D$.
 After all, the assumption $!D$ is discharged above the
 original~$\Elim{\lexists}$ and so in the original !!{proof} it does not
@@ -380,15 +386,27 @@ inference and only occurs above the minor premise of \Elim{\lexists}
 in the !!{proof}. In particular, $c$~cannot occur in $\delta_3$
 or~$\delta_4$.
 
-This example shows something else: Note that the new !!{proof} has two
-copies of~$\delta_5$. This means that if $\delta_5$ contains a maximal
-cut, we have \emph{not} reduced the cut length! Thus we must take care
-that we apply a permutation conversion only when we know that there is
-no maximal cut in $\delta_5$. We will ensure this by always selecting
-a \emph{topmost} maximal cut, that is a maximal cut such that the
-sub-!!{proof} (in this case,~$\delta_1$) contains no maximal cut that
-ends above the last inference in the sub-!!{proof}. This rules out the
-possibility that there are other maximal cuts in~$\delta_5$ (or indeed
-in $\delta_2$, $\delta_3$, or~$\delta_4$).
+The new !!{proof} has two copies of~$\delta_5$. If a maximal cut
+starts in that sub-!!{proof}, even if it ends below it, duplication
+can prevent the cut length from decreasing. We therefore select cuts
+by their first occurrences, not only by their endpoints.
+
+Order formula occurrences by the following postorder traversal of the
+proof tree: visit every immediate sub-!!{proof} before its conclusion;
+at an !!{elimination} inference visit all minor-premise sub-!!{proof}s
+before the major-premise sub-!!{proof}; use a fixed order for other
+premises. Among maximal cuts choose one whose first occurrence comes
+earliest in this order.
+
+Every side sub-!!{proof} copied in the permutation is visited before
+the selected first occurrence. It therefore contains no first
+occurrence of a maximal cut, including a cut that continues outside
+that sub-!!{proof}. The selected segments shorten or disappear. A new
+segment along the conclusion of the moved elimination either has
+smaller rank (a component or matrix instance of the eliminated
+formula), or, for \Elim{\lor} and \Elim{\lexists}, starts in a copied
+minor sub-!!{proof} and so cannot have maximal rank. Thus cut rank
+decreases, or remains unchanged while cut length decreases. The same
+selection order will be used for reduction conversions.
 
 \end{document}
