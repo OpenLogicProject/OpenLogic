@@ -13,11 +13,11 @@ Bounded quantification and bounded minimization provide us with a good
 deal of machinery to show that natural functions and relations are
 primitive recursive. For example, consider the relation ``$x$
 divides $y$'', written $x \mid y$.  The relation $x \mid y$ holds if
-division of $y$ by~$x$ is possible without remainder, i.e., if $y$ is
-an integer multiple of~$x$.  (If it doesn't hold, i.e., the remainder
-when dividing $x$ by $y$ is $> 0$, we write $x \nmid y$.) In other
-words, $x \mid y$ iff for some~$z$, $x \cdot z = y$.  Obviously, any
-such $z$, if it exists, must be $\leq y$. So, we have that $x \mid y$
+$y$ is an integer multiple of~$x$. When $x>0$, this says that division
+of $y$ by~$x$ is possible without remainder. (If $x \mid y$ does not
+hold, we write $x \nmid y$.) In other
+words, $x \mid y$ iff for some~$z$, $x \cdot z = y$.  Obviously, if
+such a $z$ exists, there is one that is $\leq y$. So, we have that $x \mid y$
 iff for some $z \le y$, $x \cdot z = y$.  We can define the relation
 $x \mid y$ by bounded existential quantification from $=$ and
 multiplication by
@@ -61,7 +61,8 @@ Euclid: there is always a prime number between $x$ and $\fact{x}+1$.
 This shows that $\fn{nextPrime}(x)$ and hence $p(x)$ are (not just
 computable but) primitive recursive.
 
-(If you're curious, here's a quick proof of Euclid's theorem. Suppose
+(If you're curious, here's a quick proof of Euclid's theorem. For
+$x=0$ or $x=1$, the prime $2$ has the required property. Otherwise, suppose
 $p_n$ is the largest prime $\le x$ and consider the product $p =
 p_0\cdot p_1 \cdot \dots \cdot p_n$ of all primes~$\le x$. Either
 $p+1$ is prime or there is a prime between $x$ and~$p+1$.  Why?

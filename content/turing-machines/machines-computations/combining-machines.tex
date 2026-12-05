@@ -36,7 +36,7 @@ machine $M \frown M'$ that does this, do the following:
     \item The transition function is the function $\delta''$ given by:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{if $q \in Q$}\\
+      \delta(q,\sigma) & \text{if $q \in Q$ and $\delta(q,\sigma)$ is defined}\\
       \delta'(q,\sigma) & \text{if $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{if $q \in Q$ and
       $\delta(q,\sigma)$ is undefined}
@@ -152,14 +152,15 @@ final diagram should look as in \olref{fig:combined}.
 \begin{prop}
     If $M$ and $M'$ are disciplined and compute the functions $f\colon
     \Nat^k \to \Nat$ and $f'\colon \Nat \to \Nat$, respectively, then
-    $M \frown M'$ is disciplined and computes~$\comp{f}{f'}$.
+    $M \frown M'$ computes~$\comp{f}{f'}$. If $M$ and $M'$ have the
+    same tape alphabet, $M \frown M'$ is also disciplined.
 \end{prop}
 
 \begin{proof}
     Since $M$ is disciplined, when it halts with
     output~$f(n_1,\dots,n_k) = m$, the head is scanning square~$1$. If
     we now enter the start state of~$M'$, the machine will halt with
-    output $f'(m)$, again scanning square~$1$. The other conditions of
+    output $f'(m)$, again scanning square~$1$. If the tape alphabets agree, the other conditions of
     \olref[dis]{defn:disciplined} are also satisfied.
 \end{proof}
 
