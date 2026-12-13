@@ -28,7 +28,7 @@ variable in the other. This is called \emph{$\alpha$-conversion}.
 
 \begin{defn}[Compatibility of relation]
   A relation $R$ on terms is said to be \emph{compatible}
-  if it satisfies following conditions:
+  if it satisfies the following conditions:
   \begin{enumerate}
   \item If $R N N'$ then $R \lambd[x][N] \lambd[x][N']$
   \item If $R P P'$ then $R (PQ) (P'Q)$
@@ -39,7 +39,7 @@ variable in the other. This is called \emph{$\alpha$-conversion}.
 Thus let's rephrase the definition:
 \begin{defn}[Change of bound variable, $\aconvone$]
   \emph{Change of bound variable} ($\redone[\alpha]$) is 
-  the smallest compatible relation on terms satisfying following
+  the smallest compatible relation on terms satisfying the following
   condition:
   \begin{align*}
     &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{if
@@ -70,7 +70,7 @@ The definitions are equivalent, but we leave the proof as an
 exercise. From now on we will use the inductive definition.
 
 \begin{defn}[$\alpha$-conversion, $\aconv$]
-  \emph{$\alpha$-conversion} ($\aconv$) is the smallest reflexitive
+  \emph{$\alpha$-conversion} ($\aconv$) is the smallest reflexive
   and transitive relation on terms containing $\aconvone$.
 \end{defn}
 
@@ -92,7 +92,7 @@ equivalent definition:
   $\lambd[x][f x]$ $\alpha$-converts to $\lambd[y][f
   y]$, and conversely. Informally
   speaking, they are both functions that accept an argument and
-  return $f$ of that argument, refering to the environment variable~$f$.
+  return $f$ of that argument, referring to the environment variable~$f$.
 
   $\lambd[x][f x]$ does not $\alpha$-convert to $\lambd[x][g
     x]$. Informally speaking, they refer to the environment variables
@@ -134,7 +134,7 @@ equivalent definition:
     \item If $x \notin FV(N)$, then:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]}
-        & = FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
         & = \FV{N} \setminus \{x\}
          && \text{by \olref[sub]{thm:notinfv}} \\
         & = \FV{\lambd[x][N]}.
@@ -181,8 +181,8 @@ equivalent definition:
   \begin{enumerate}
   \item For each term $M$, $M$ can be changed to $M$ by
     \emph{zero} changes of bound variables.
-  \item If $P$ is $\alpha$-converts to $Q$ by a series of changes
-    of bound variables, then from $Q$ we can just inverse these
+  \item If $P$ $\alpha$-converts to $Q$ by a series of changes
+    of bound variables, then from $Q$ we can just reverse these
     changes (by \olref{lem:inv}) in
     opposite order to obtain~$P$.
   \item If $P$ $\alpha$-converts to $Q$ by a series of changes of

@@ -47,13 +47,13 @@ term for~$\delta_1$ and $N_2$ the one for~$\delta_2$, then we can say
 the proof term for the proof on the left reduces (in one step) to the
 proof term for the proof on the right:
 \[
-  \proj{i}{\pair{N_1, N_2}} \redone N_i
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
 \]
 In the typed lambda calculus, this is the \emph{beta reduction} rule for
 the product type.
 
 In natural deduction, a pair of inferences such as a \Intro{\land}
-folloed by \Elim{\land}, i.e., a pair that is subject to reduction, is
+followed by \Elim{\land}, i.e., a pair that is subject to reduction, is
 called a \emph{cut}. In the typed lambda calculus the term on the left
 of $\redone$ is called a \emph{redex}, and the term to the right is
 called the \emph{reductum}. Unlike untyped lambda calculus, where only
@@ -94,7 +94,7 @@ This corresponds to a reduction on proof terms:
   \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
 \end{gather*}
 where $M$ is the proof term of~$\delta$, and $N_i$ is the proof term
-of~$\delta_i$. This is the beta reduction rule of for sum types.
+of~$\delta_i$. This is the beta reduction rule for sum types.
 Here, $\Subst{M}{N_i}{x}$ means replacing all free occurrences of the
 variable~$x$ in $M$ by~$N_i$.
 

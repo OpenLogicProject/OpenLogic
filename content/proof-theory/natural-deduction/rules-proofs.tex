@@ -34,7 +34,7 @@ The \Elim{\lif} rule is simple enough. The !!{formula}s above the line
 are the \emph{premises}. The !!{formula} on the left is the
 \emph{principal} !!{formula}~$!A \lif !B$. All !!{elimination} rules
 have one such premise, always on the far left. It is called the
-\emph{major} premise of the inference. If there are others, such as an
+\emph{major} premise of the inference. If there are others, such as in
 this case, they are called \emph{minor} premises. The premise(s) of
 !!{introduction} rules are also called major premise(s). The
 !!{formula} below the line is the \emph{conclusion}.
@@ -133,13 +133,13 @@ that are inductively generated from axioms using the rules of
 inference. Each leaf is an assumption, possibly labelled with a
 discharge label, and every other !!{formula} follows from the
 !!{formula}s immediately above it by one of the inference rules of the
-system. If an occurence of a !!{formula} as an assumption in the tree
+system. If an occurrence of a !!{formula} as an assumption in the tree
 above an inference has not been discharged by an inference above it,
 it is called \emph{open} (at the inference).
 
 \begin{defn}\ollabel{defn:proof}
 \emph{!!^{proof}s} in \Log{N1c} and~\Log{N1i} are finite trees of
-!!{formula}s inductively as follows:
+!!{formula}s defined inductively as follows:
 \begin{enumerate}
   \item\ollabel{defn:prf:assumption} Every !!{formula} 
   labelled by a discharge label such as $x$ or $y$, by itself is
@@ -148,7 +148,7 @@ it is called \emph{open} (at the inference).
   \item\ollabel{defn:prf:one-prem} If $R$ is a rule with one, two, or
   three premises $!A_1$, $!A_2$, $!A_3$, conclusion~$!A$, and
   $\delta_1$, $\delta_2$, $\delta_3$ are !!{proof}s ending in $!A_1$,
-  $!A_2$, $!A_3$, respectively, the
+  $!A_2$, $!A_3$, respectively, then
   \[
   \AxiomC{}
   \RightLabel{$\delta_1$}
@@ -229,7 +229,7 @@ open assumption. So
 \]
 is !!a{proof}~$\delta_1$. Its height is~$0$.
 From $\delta_1$ we can obtain two !!{proof}s~$\delta_2$ and~$\delta_3$
-by applying one of the two version of~\Elim{\land}
+by applying one of the two versions of~\Elim{\land}
 \[
 \AxiomC{$!A \land !B^x$}
 \RightLabel{\Elim{\land}[2]}
@@ -242,7 +242,7 @@ by applying one of the two version of~\Elim{\land}
 \DisplayProof
 \]
 The immediate sub-!!{proof}s of the last inference in~$\delta_2$ and
-in~$\delta_3$ is the same: $!A \land !B$. Both !!{proof}s have the
+in~$\delta_3$ are the same: $!A \land !B$. Both !!{proof}s have the
 occurrence of $!A\land !B$ as an open assumption. We have
 $\pheight{\delta_1} = \pheight{\delta_2} = 1$.
 
@@ -263,7 +263,7 @@ is !!a{proof}~$\delta_4$:
 \DisplayProof
 \]
 Its height $\pheight{\delta_4} = \max(\pheight{\delta_2},
-\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$. It has two occurences of
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$. It has two occurrences of
 $!A \land !B$ as assumptions, both are open.
 
 Finally we can apply \Intro{\lif} to obtain $\delta_5$:
