@@ -1,5 +1,9 @@
 # Boxes and Diamonds
 
+**This textbook is now part of the main [Open Logic
+repository](https://github.com/OpenLogicProject/OpenLogic) in the
+`textbooks/` directory. The separate repository will be retired.**
+
 ![Book Cover](https://bd.openlogicproject.org/bd.png)
 
 A textbook for modal and other intensional logics based on the Open
