@@ -1,5 +1,9 @@
 # Incompleteness and Computability
 
+**This textbook is now part of the main [Open Logic
+repository](https://github.com/OpenLogicProject/OpenLogic) in the
+`textbooks/` directory. The separate repository will be retired.**
+
 ![Book Cover](https://ic.openlogicproject.org/ic.png)
 
 Textbook on Gödel's incompleteness theorems and computability
