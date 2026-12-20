@@ -88,3 +88,13 @@ _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_ by [Richard
 Zach](https://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](https://creativecommons.org/licenses/by/4.0/).
+
+---
+title: 'Sets, Logic, Computation: An Open Introduction to Logic'
+lang: en-US
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  Sets, Logic, Computation is an open textbook on metalogic, covering the proof and model theory of first-order logic, the completeness theorem, computability by Turing machines, and the undecidability of first-order logic
+---

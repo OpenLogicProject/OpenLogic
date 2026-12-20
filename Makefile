@@ -32,26 +32,13 @@ textbooks: FORCE_MAKE
 		make -C $$text all index.html;\
 	done
 
-branches: FORCE_MAKE
-	git checkout master
-	for branch in `git branch --list --no-column |grep -v master` ; do \
-		git checkout $$branch ;\
-		latexmk -pdf -dvi- -ps- open-logic-debug ;\
-		latexmk -pdf -dvi- -ps- open-logic-complete ;\
-		mkdir -p branches/$$branch ;\
-		cp open-logic-debug.pdf open-logic-complete.pdf branches/$$branch ;\
-	done 
-	git checkout master
-	latexmk -pdf -dvi- -ps- open-logic-debug
-	latexmk -pdf -dvi- -ps- open-logic-complete
-
 open-logic-config.pdf: open-logic-config.sty
 	grep -e "^%" -e "^$$" open-logic-config.sty | cut --bytes=3-|pandoc -f markdown -M date="`git log --format=format:"%ad %h" --date=short -1 open-logic-config.sty`" -o open-logic-config.pdf
 
 %.pdf : %.tex FORCE_MAKE
 	latexmk -pdf -dvi- -ps- -cd $<
 
-clean:	
+clean:
 	latexmk -c $(ALLTEXFILES)
 
 clean-all:
@@ -59,14 +46,12 @@ clean-all:
 
 index.html: FORCE_MAKE
 	git checkout master
-	cp misc/index.start.html index.html
-	for branch in `git branch --list --no-column |grep -v master` ; do \
-		echo "<li>$$branch: <a href=\"branches/$$branch/open-logic-debug.pdf\">debug</a> | <a href=\"branches/$$branch/open-logic-complete.pdf\">complete</a></li>" >> index.html ;\
-	done 
-	echo "</ol>" >> index.html
-	echo "<h2>Parts, Chapters, Sections</h2>" >> index.html
-	misc/htmltoc content content | sed "1d" >> index.html
-	echo "<p>Generated from Git revision <code>" >> index.html
-	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index.html
-	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index.html
-	echo "</code></p></div></div></div></body></html>" >> index.html
+	cp INDEX.md index.md
+	echo "<h2>Parts, Chapters, Sections</h2>" >> index.md
+	misc/htmltoc content content | sed "1d" >> index.md
+	echo "<p>Generated from Git revision <code>" >> index.md
+	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index.md
+	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index.md
+	echo "</code></p>" >> index.md
+	pandoc index.md --template misc/index-template.html -o index.html
+	pandoc locale/README.md --template misc/index-template.html -o locale/index.html

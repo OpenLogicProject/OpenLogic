@@ -11,14 +11,14 @@
 
 .PHONY : FORCE_MAKE
 
-all: slc-screen.pdf slc-print.pdf slc-print-cover.pdf
+all: slc-screen.pdf slc-print.pdf slc-print-cover.pdf index.html
 
 %.pdf: %.tex FORCE_MAKE
 	latexmk -pdf -dvi- -ps- $<
 
-index.html: README.md  webpage-template.html slc-screen.pdf
+index.html: README.md ../../misc/index-template.html slc-screen.pdf
 	convert slc-screen.pdf[0] slc.png
-	pandoc --template webpage-template.html -f markdown -t html -o index.html README.md
+	pandoc --template ../../misc/index-template.html -f markdown -t html -o index.html README.md
 
 clean:
 	latexmk -c slc-screen.tex slc-print.tex slc-print-cover.tex
