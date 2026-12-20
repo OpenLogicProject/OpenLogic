@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html$if(lang)$ lang="$lang$"$endif$>
+<head>
+
+  <!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta charset="utf-8">
+  $for(author-meta)$
+    <meta name="author" content="$author-meta$" />
+  $endfor$
+  $if(date-meta)$
+    <meta name="date" content="$date-meta$" />
+  $endif$
+  $if(keywords)$
+    <meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$" />
+  $endif$
+  $if(description-meta)$
+    <meta name="description" content="$description-meta$" />
+  $endif$
+    <title>$pagetitle$</title>
+  $for(css)$
+    <link rel="stylesheet" href="$css$" type="text/css" />
+  $endfor$
+
+  <!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans" rel="stylesheet" type="text/css">
+
+  <!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="stylesheet" href="https://builds.openlogicproject.org/normalize.css">
+  <link rel="stylesheet" href="https://builds.openlogicproject.org/skeleton.css">
+
+  <!-- Favicon
+  –––––––––––––––––––––––––––––––––––––––––––––––––– 
+  <link rel="icon" type="image/png" href="images/favicon.png"> -->
+
+  <!-- stlesheet for OLP fonts, color, decimalized ol items -->
+  <style>
+    body {font-family: "Noto Sans";}
+    a, a:hover, a:visited, a:focus, a:active {color: #0c1c8c; text-decoration: none; font-weight: bold ;}
+    ol { counter-reset: item }
+    ol li{ display: block }
+    ol li:before { content: counters(item, ".") " "; counter-increment: item }
+    img { float: right; width: 200px; border:1px solid black;}
+  </style>
+
+</head>
+<body>
+
+  <!-- Primary Page Layout
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <div class="container">
+    <div class="row">
+      <div class="nine columns" style="margin-top: 5%">
+$body$
+  </div></div></div>
+</body>
+</html>

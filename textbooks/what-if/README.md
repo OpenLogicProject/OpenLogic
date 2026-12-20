@@ -38,3 +38,14 @@ Yap](https://audreysh.wordpress.com/) and [Richard
 Zach](https://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/).
+
+---
+title: 'What If?: An Open Introduction to Non-Classical Logics'
+lang: en-US
+author:
+- Audrey Yap
+- Richard Zach
+- Open Logic Project
+description: |
+  What If? is a textbook on non-classical logics
+---

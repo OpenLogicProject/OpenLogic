@@ -51,3 +51,13 @@ _[Set Theory](https://st.openlogicproject.org/)_ by
 [Tim Button](http://nottub.com/) is licensed under a [Creative Commons
 Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/).
+
+---
+title:  'Set Theory: An Open Introduction'
+lang: en-US
+author:
+- Tim Button
+- Open Logic Project
+description: |
+  Set Theory is an open textbook on   set theory and its philosophy
+---

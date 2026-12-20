@@ -39,3 +39,14 @@ Hallett](https://www.mcgill.ca/philosophy/michael-frank-hallett) and
 [Richard Zach](https://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](https://creativecommons.org/licenses/by/4.0/).
+
+---
+title:  'Intermediate Logic: An Open Introduction'
+lang: en-US
+author:
+- Michael Hallett
+- Richard Zach
+- Open Logic Project
+description: |
+  Intermediate Logic is an open textbook on basic set theory, first-order logic, and Gödel’s incompleteness theorems
+---

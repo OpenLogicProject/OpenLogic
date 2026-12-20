@@ -44,3 +44,13 @@ _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ by [Richard
 Zach](http://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/).
+
+---
+title: 'Boxes and Diamonds: An Open Introduction to Modal Logic'
+lang: en-US
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  Boxes and Diamonds is an open textbook on modal logic and other intensional logics
+---
