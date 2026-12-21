@@ -1,0 +1,20 @@
+# latexmkrc for a localized OLP
+# place in locale/LANGID
+# refer to it using latexmk -r
+
+# Add '-LANGID' to names of output files
+$jobname = '%A-LANGID';
+
+# pdf_mode=1 uses PDFLaTeX. Change if you need to use a different
+engine, e.g., 4 for LuaLaTeX or 5 for XeLaTeX
+$pdf_mode=1;
+
+# alwasy change to directory of source file
+$do_cd = 1;
+
+# make any changes necessary to ensure latexmk works for your language
+add_cus_dep('glo', 'gls', 0, 'makeglossaries_from_glo');
+sub makeglossaries_from_glo {
+    my ($base) = fileparse( $_[0] );
+    system("makeglossaries", $base);
+}

@@ -131,6 +131,27 @@ Once you have the English code of the textbook (e.g., in
 - Translate English text in the driver files, metadata file, and any
   included files.
 
+If you want to use the Makefiles provided by the OLP, there are
+samples to adapt and use in the `locale/` directory:
+
+- a `latexmkrc` file and a `Makefile` for the complete PDFs
+- a sample `INDEX.md` file
+
+to be placed in `locale/LANGID/`, and 
+
+- a `Makefile` for textbooks
+
+to be placed in the `locale/LANGID/textbooks/*/` directories. A
+`latexmkrc` file in `locale/LANGID/` allows you to use different
+settings for your compilations (e.g., a different LaTeX engine or
+different configurations for `makeindex`). The `Makefiles` will all
+refer to this `latexmkrc`. The localized `latexmkrc` and `Makefile`s
+are also set up to produce `file-LANGID.pdf` instead of `file.pdf`, so
+different language versions of similarly named PDFs can be more easily
+distinguished. The `INDEX.md` file can be used to produce an index web
+page for the OLP builds site. You don't need it unless you want your
+translation to be included there.
+
 ## Tokens and grammatical agreement
 
 In English, only the indefinite article depends on a token: `!!a{formula}`
