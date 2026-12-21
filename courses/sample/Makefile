@@ -14,7 +14,7 @@
 all: open-logic-sample.pdf
 
 %.pdf : %.tex FORCE_MAKE
-	latexmk -pdf -dvi- -ps- -interaction=nonstopmode $<
+	latexmk -r ../../latexmkrc $<
 
 clean:	
 	latexmk -c open-logic-sample.tex
