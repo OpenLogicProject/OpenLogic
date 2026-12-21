@@ -141,10 +141,10 @@ proof theory. It includes the OLP material on sequent calculus,
 natural deduction, selections of the material on intuitionistic logic,
 and proofs-as-types.
 
-- [wi-screen.pdf](textbooks/what-if/wi-screen.pdf) for screen reading
+- [spt-screen.pdf](textbooks/sequents-proofs-types/spt-screen.pdf) for screen reading
   (color, smaller margins, low-res images)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic/tree/master/textbooks/what-if)
+  code](https://github.com/OpenLogicProject/OpenLogic/tree/master/textbooks/sequents-proofs-types)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
