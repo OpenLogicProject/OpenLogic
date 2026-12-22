@@ -111,13 +111,14 @@ For each $n$, if $M$ has not halted before the $n$th step, $!T(M, w)
 \end{lem}
 
 \begin{proof}
-Induction basis: If $n = 0$ and $w$ is nonempty, the conjuncts of
-$!C(M, w, 0)$ are conjuncts of $!T(M, w)$. If $w$ is empty, then
-$k=1$. The input tail axiom and $\num{0}<\num{1}$ give
-$\Obj S_\TMblank(\num{1},\num{0})$. Transitivity gives
-$\num{1}<x\lif\num{0}<x$, so the same input tail axiom also gives
-the tail conjunct beyond~$\num{1}$. Thus $!T(M,w)$ entails all
-conjuncts in either case.
+Induction basis: If $n = 0$ and $w$ is not empty, then the conjuncts of
+$!C(M, w, 0)$ are also conjuncts of $!T(M, w)$, so entailed by it. If
+$w$ is empty, then $!C(M, w, 0)$ contains $\Obj S_\TMblank(\num{1},
+\num{0})$ and $\lforall[x][(\num{1} < x \lif \Obj S_\TMblank(x,
+\num{0}))]$, while $!T(M, w)$ contains $\lforall[x][(\num{0} < x \lif
+\Obj S_\TMblank(x, \num{0}))]$. The latter entails the former two, since
+by the axioms for~$<$ we have $\num{0} < \num{1}$, and $\num{0} < x$
+whenever $\num{1} < x$.
 
 Inductive hypothesis: If $M$ has not halted before the $n$th step,
 then $!T(M,w) \Entails !C(M, w, n)$. We have to show that (unless
@@ -167,8 +168,8 @@ We will consider each of these three cases in turn.
 \intertext{We now get}
 & \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad\bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
-  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 as follows: The first line comes directly from the consequent of the
@@ -229,8 +230,8 @@ exercise.)
 \intertext{Either sentence implies}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-&\qquad \bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
-  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
 & \qquad  \lforall[x][(\num{k} < x
   \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
@@ -251,8 +252,8 @@ Complete case~\olref[tur][und][ver]{stay} of the proof of
 \begin{prob}
 Give !!a{derivation} of $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ from
 $\Obj S_{\sigma_i}(\num{i}, \num{n})$ and $!A(\num{m}, \num{n})$,
-together with the successor-growth and transitivity axioms for $<$ in
-$!T(M,w)$ (assuming $i \neq m$, i.e., either $i<m$ or $m<i$).
+together with the axioms for~$<$ in~$!T(M, w)$ (assuming $i \neq
+m$, i.e., either $i < m$ or $m < i$).
 \end{prob}
 
 \begin{prob}
