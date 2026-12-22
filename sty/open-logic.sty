@@ -378,6 +378,23 @@
 
 \makeatother
 
+% A displayed formula that opens a statement stands below the line of
+% the statement header. It gets the space of a display above it, as
+% after a full line of text. (TeX takes the header for a short line and
+% sets the formula directly below it.)
+\makeatletter
+\newif\ifol@displayafterhead
+\newcommand*{\ol@checkdisplayafterhead}{%
+  \ifvmode\if@inlabel\global\ol@displayafterheadtrue\fi\fi}
+\AddToHook{env/equation*/begin}{\ol@checkdisplayafterhead}
+\AddToHook{env/equation/begin}{\ol@checkdisplayafterhead}
+\everydisplay\expandafter{\the\everydisplay
+  \ifol@displayafterhead
+    \global\ol@displayafterheadfalse
+    \predisplaysize\maxdimen
+  \fi}
+\makeatother
+
 % Photos
 
 % Photo credits
