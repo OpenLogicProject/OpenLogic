@@ -46,6 +46,121 @@
 % } 
 
 \tcbuselibrary{breakable}
+
+% A frame that follows a heading: tcolorbox decides here whether the frame
+% can begin on the page of the heading or whether heading and frame move
+% to the next page together.
+% - The space left on the page is measured exactly (the heading and the
+%   space below it are first brought onto the page), instead of taking
+%   one and a half lines from it: a frame that fits below the heading
+%   stays there.
+% - A whole frame is set one \lineskip lower than tcolorbox counts. A
+%   frame that fits but for that is set without it. (As it is, such a
+%   frame does not fit, and the heading stays alone.)
+% - A frame that is taller than the space left by less than its own
+%   spaces can shrink stays whole below the heading, with those spaces
+%   shrunk. (As it is, tcolorbox sets such a frame whole at a height that
+%   does not fit, and the heading stays alone.)
+% - Otherwise the first lines of the frame stay below the heading
+%   whenever a first part can be split off in the space left, even a
+%   single line; only if no part can be split off does the heading move
+%   with the frame. (tcolorbox tests only whether two lines of space are
+%   left: with less, heading and frame move and the page ends short; with
+%   more, if the first lines of the frame cannot be split off, it breaks
+%   the page after the heading, which stays alone.)
+% - When the heading moves with the frame, the space that sends them to
+%   the next page is larger than what the page can shrink. (With less, on
+%   a page that can shrink by several lines, the heading stays alone.)
+% Nothing is changed when tcolorbox does not make this decision as it
+% does in v6.9.0.
+\makeatletter
+\newif\ifol@tcb@firstpart
+\def\ol@tcb@handle@nobreak{%
+  \tcb@enlbreak@init
+  \tcb@breakat@init
+  \ifvmode\nobreak\fi
+  \tcb@comp@h@page
+  \ifdim\pagegoal<\maxdimen
+    \tcbdimto\tcb@h@page{\tcb@h@page-\parskip-\lineskip}%
+  \fi
+  \tcb@comp@h@total@standalone
+  \tcb@check@for@final@box
+  \iftcb@final@box
+  \else
+    \@tempdimb\dimexpr\tcb@h@upper-\tcb@h@total+\tcb@h@page\relax
+    \ifdim\@tempdimb>\z@
+      \begingroup
+        \vfuzz\maxdimen \vbadness\@M
+        \setbox\z@\vbox to\dimexpr\@tempdimb-\dp\tcb@upperbox\relax{%
+          \unvcopy\tcb@upperbox}%
+        \ifnum\badness<101 \aftergroup\tcb@final@boxtrue \fi
+      \endgroup
+    \fi
+    \iftcb@final@box
+      \tcb@setbox@upper{\@tempdimb}{\tcb@upperbox}%
+      \tcb@comp@h@total@standalone
+    \fi
+  \fi
+  \iftcb@final@box
+    \ifdim\tcb@h@total>\dimexpr\tcb@h@page-\lineskip\relax
+      \ifvmode \prevdepth-\@m\p@ \fi
+    \fi
+  \else
+    \ol@tcb@firstpartfalse
+    \@tempdima\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle\relax
+    \ifdim\@tempdima>\z@
+      \begingroup
+        \vfuzz\maxdimen \vbadness\@M \splittopskip\z@ \splitmaxdepth\z@
+        \setbox\@tempboxa\copy\tcb@upperbox
+        \setbox\z@\vsplit\@tempboxa to\@tempdima
+        \ifnum\badness<1000000
+          \setbox\z@\vbox{\unvbox\z@}%
+          \ifdim\dimexpr\ht\z@+\dp\z@\relax>\z@
+            \ifvoid\@tempboxa
+            \else
+              \ifdim\wd\@tempboxa>\z@ \aftergroup\ol@tcb@firstparttrue \fi
+            \fi
+          \fi
+        \fi
+      \endgroup
+    \fi
+    \ifol@tcb@firstpart
+      \ifdim\@tempdima<\kvtcb@breakminlines\baselineskip
+        \def\kvtcb@breakminlines{0}%
+      \fi
+    \else
+      \ifdim\tcb@h@page<\z@ \let\tcb@h@page\tcb@zpt \fi
+      \tcbdimto\tcb@h@page{%
+        \tcb@h@page+2\baselineskip+\parskip+\lineskip+\pageshrink}%
+      \vspace{\tcb@h@page}%
+      {\parskip\z@\nointerlineskip\noindent}%
+      \vspace{-\tcb@h@page}%
+      \par
+    \fi
+  \fi}
+\def\ol@tcb@expected{%
+  \tcb@enlbreak@init
+  \tcb@breakat@init
+  \tcb@comp@h@page
+  \tcbdimto\tcb@h@page{\tcb@h@page-1.5\baselineskip-\parskip-\lineskip}%
+  \tcb@comp@h@total@standalone
+  \tcb@check@for@final@box
+  \iftcb@final@box
+  \else
+    \ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kvtcb@breakminlines\baselineskip\relax
+      \tcbdimto\tcb@h@page{\tcb@h@page+3.5\baselineskip+\parskip+\lineskip}%
+      \vspace{\tcb@h@page}%
+      {\parskip\z@\nointerlineskip\noindent}%
+      \vspace{-\tcb@h@page}%
+      \par
+    \fi
+  \fi}
+\@tempswatrue
+\ifx\tcb@handle@nobreak\ol@tcb@expected\else\@tempswafalse\fi
+\@for\ol@tempa:=tcb@setbox@upper,tcb@upperbox,tcb@zpt,tcbdimto\do{%
+  \@ifundefined{\ol@tempa}{\@tempswafalse}{}}
+\if@tempswa \let\tcb@handle@nobreak\ol@tcb@handle@nobreak \fi
+\makeatother
 \tcbset{
   thmstyle/.style={
     grow to left by=8pt,
