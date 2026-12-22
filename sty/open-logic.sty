@@ -162,6 +162,45 @@
 % \RequirePackage{thmtools}
 \RequirePackage[thmtools-compat,thmmarks]{keytheorems}
 
+% When a statement begins, keytheorems writes an entry for its list of
+% statements. After a heading the page must not break at the glue that
+% follows this write: no break is allowed there, as after any other
+% write that follows a heading (\protected@write of the LaTeX kernel).
+% Nothing is changed when keytheorems does not define this write as it
+% does in v0.4.2.
+\makeatletter
+\ExplSyntaxOn
+\cs_new_protected:Npn \__ol_keythms_addcontentsdata_expected:nnnn #1#2#3#4
+  {
+    \keythms_listof_chaptervspacehack:
+    \iow_shipout:Ne \@auxout
+      {
+        \token_to_str:N \@writefile { thlist }
+          {
+            \token_to_str:N \KeyThmsSavedTheorem { #1 }
+              { \@currentlabel }
+              { \@currentHref }
+              { \thepage }
+              { #2 }
+              { \tl_if_novalue:nF { #3 } { \exp_not:n { #3 } } }
+              { \exp_not:n { #4 } }
+          }
+      }
+  }
+\cs_if_eq:NNT \__keythms_thm_addcontentsdata:nnnn
+  \__ol_keythms_addcontentsdata_expected:nnnn
+  {
+    \cs_new_eq:NN \__ol_keythms_addcontentsdata:nnnn
+      \__keythms_thm_addcontentsdata:nnnn
+    \cs_set_protected:Npn \__keythms_thm_addcontentsdata:nnnn #1#2#3#4
+      {
+        \__ol_keythms_addcontentsdata:nnnn {#1} {#2} {#3} {#4}
+        \if@nobreak \ifvmode \nobreak \fi \fi
+      }
+  }
+\ExplSyntaxOff
+\makeatother
+
 % Load cleveref for automatic inclusion of theorem names in
 % references
 % cleveref must be loaded after hyperref
