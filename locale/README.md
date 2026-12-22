@@ -14,7 +14,7 @@ yourself, and for which translations of textbooks are available:
   PDF builds](fr/) · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-fr/releases)
   
-  Includes translations of textbooks _Set Theory_ and _Sets, Logic, Computation_.
+  Includes translations of all textbooks.
 - **Portuguese** (Português brasileiro, pt-BR) by [Pedro Sá de Lima](https://github.com/Pedrosalima) and [Kokuno Yumeto](https://github.com/KokunoYumeto)
   
   [Repository](https://github.com/OpenLogicProject/OpenLogic-pt/) ·
@@ -23,20 +23,25 @@ yourself, and for which translations of textbooks are available:
   
   Includes translations of all textbooks.
 
-Translations not yet provided on this site (all by [Kokuno Yumeto](https://github.com/KokunoYumeto)):
+Translations not yet provided on this site (all by [Kokuno
+Yumeto](https://github.com/KokunoYumeto)). Unless marked otherwise, they
+are complete, include translations of all textbooks, and conform to the
+localization scheme:
 
-- [**Arabic**](https://en.wikipedia.org/wiki/Arabic) (پښتو, ar)
+- [**Arabic**](https://en.wikipedia.org/wiki/Arabic) (العربية, ar)
   
   [Repository](https://github.com/KokunoYumeto/OpenLogic-ar) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-ar/releases)
+
+  There is also an [edition in classical
+  Arabic](https://github.com/KokunoYumeto/OpenLogic-ar/tree/ar-classical)
+  with formulas in Arabic notation, from right to left.
 
 - [**Bengali**](https://en.wikipedia.org/wiki/Bengali_language)
   (বাংলা, bn)
 
   [Repository](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-bn-Beng-IN/releases)
-
-  Includes translation of textbook _Sets, Logic, Computation_.
 
 - [**Chinese**](https://en.wikipedia.org/wiki/Chinese_language) (简体中文, zh-CN)
 
@@ -50,13 +55,11 @@ Translations not yet provided on this site (all by [Kokuno Yumeto](https://githu
   [Repository](https://github.com/KokunoYumeto/OpenLogic-nl) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases)
 
-  (incomplete)
+  (incomplete, without textbooks)
 - [**Gujarati**](https://en.wikipedia.org/wiki/Gujarati_language) (ગુજરાતી, gu)
   
   [Repository](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases)
-
-  Includes translation of textbook _Sets, Logic, Computation_.
 
 - [**Hindi**](https://en.wikipedia.org/wiki/Hindi) (हिन्दी, hi)
   
@@ -73,20 +76,18 @@ Translations not yet provided on this site (all by [Kokuno Yumeto](https://githu
   [Repository](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua/releases)
 
+  (provisional, close to Interlingua; without textbooks)
+
 - [**Javanese**](https://en.wikipedia.org/wiki/Javanese_language) (Basa Jawa / ꦧꦱꦗꦮ, jv)
 
   [Repository](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-jv-Latn-ID/releases)
-
-  Includes translation of textbook _Sets, Logic, Computation_.
 
 - [**Marathi**](https://en.wikipedia.org/wiki/Marathi_language)
   (मराठी, mr)
 
   [Repository](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN) · Local PDF builds · [Other
   releases](https://github.com/KokunoYumeto/OpenLogic-mr-Deva-IN/releases)
-
-  Includes translation of textbook _Sets, Logic, Computation_.
 
 - [**Pashto**](https://en.wikipedia.org/wiki/Pashto) (پښتو, ps)
 
@@ -117,7 +118,7 @@ Translations not yet provided on this site (all by [Kokuno Yumeto](https://githu
 - [**Telugu**](https://en.wikipedia.org/wiki/Telugu_language) (తెలుగు, te)
   
   [Repository](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN) · Local PDF builds · [Other
-  releases](https://github.com/KokunoYumeto/OpenLogic-gu-Gujr-IN/releases)
+  releases](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases)
 
 - [**Turkish**](https://en.wikipedia.org/wiki/Turkish_language) (Türkçe, tr)
   
@@ -125,7 +126,7 @@ Translations not yet provided on this site (all by [Kokuno Yumeto](https://githu
   releases](https://github.com/KokunoYumeto/OpenLogic-tr/releases)
 
 
-The translations by Kokuno Yumeta have a page at https://kokunoyumeto.github.io/OpenLogic-translations/
+The translations by Kokuno Yumeto have a page at https://kokunoyumeto.github.io/OpenLogic-translations/
 
 ---
 title:  'Open Logic Builds in Translation'

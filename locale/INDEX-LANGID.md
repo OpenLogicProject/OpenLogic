@@ -12,7 +12,7 @@ The OLP is available in [multiple languages](https://builds.openlogicproject.org
 ## Complete PDFs
 
 We have PDFs of the complete text in the [Open Logic
-(LANGID)](REPOSITORY URL) `main`
+(LANGID)](REPOSITORY_URL) `main`
 branch, arranged in a somewhat sensible manner, including editorial
 comments. It\'s not intended as a textbook, but it shows what\'s
 there.
@@ -46,7 +46,7 @@ glossary. Problems are collected at the end of chapters.
 - [slc-print-LANGID.pdf](textbooks/sets-logic-computation/slc-print-LANGID.pdf) for
   print-on-demand (without cover)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/sets-logic-computation)
+  code](REPOSITORY_URL/tree/main/textbooks/sets-logic-computation)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -66,7 +66,7 @@ summaries.
 - [ic-print-LANGID.pdf](textbooks/incompleteness-computability/ic-print-LANGID.pdf) for
   print-on-demand (without cover)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/incompleteness-computability)
+  code](REPOSITORY_URL/tree/main/textbooks/incompleteness-computability)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -81,7 +81,7 @@ classical propositional logic.
 - [bd-screen-LANGID.pdf](textbooks/boxes-and-diamonds/bd-screen-LANGID.pdf) for
   screen reading (color, smaller margins, low-res images)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/boxes-and-diamonds)
+  code](REPOSITORY_URL/tree/main/textbooks/boxes-and-diamonds)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -100,7 +100,7 @@ from Tim Button\'s *Open Set Theory*.
 - [settheory-print-LANGID.pdf](textbooks/set-theory/settheory-print-LANGID.pdf)
   for print-on-demand (without cover)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/set-theory)
+  code](REPOSITORY_URL/tree/main/textbooks/set-theory)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -117,7 +117,7 @@ summaries.
 - [il-screen-LANGID.pdf](textbooks/intermediate-logic/il-screen-LANGID.pdf) for screen
   reading (color, smaller margins, low-res images)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/intermediate-logic)
+  code](REPOSITORY_URL/tree/main/textbooks/intermediate-logic)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -135,7 +135,7 @@ merged into the main OLP repository.
 - [wi-screen-LANGID.pdf](textbooks/what-if/wi-screen-LANGID.pdf) for screen reading
   (color, smaller margins, low-res images)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic-pt/tree/master/textbooks/what-if)
+  code](REPOSITORY_URL/tree/main/textbooks/what-if)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
@@ -150,7 +150,7 @@ and proofs-as-types.
 - [spt-screen-LANGID.pdf](textbooks/sequents-proofs-types/spt-screen-LANGID.pdf) for screen reading
   (color, smaller margins, low-res images)
 - [Source
-  code](https://github.com/OpenLogicProject/OpenLogic/tree/master/textbooks/sequents-proofs-types)
+  code](REPOSITORY_URL/tree/main/textbooks/sequents-proofs-types)
   for generating this textbook is on GitHub in the \`textbooks/\`
   directory.
 
