@@ -71,6 +71,35 @@ translate the photo credit files in
 `assets/photos/<name>/<name>-credit.tex` and put those into a (new)
 directory `locale/eo/photocredits`.
 
+If your language needs other fonts than the driver files load, put them
+in `locale/eo/open-logic-fonts.sty`. If there is such a file,
+`open-logic.sty` reads it before it loads `babel`, and no other file has
+to load fonts. For a language in the Latin script, one line may be
+enough, so that words with accented letters are hyphenated:
+```
+\RequirePackage[T1]{fontenc}
+```
+Languages in other scripts need LuaLaTeX or XeLaTeX. Choose the engine
+in `locale/eo/latexmkrc`, which can also add the language id to the
+names of the PDFs:
+```
+$pdf_mode = 4;       # LuaLaTeX (5 is XeLaTeX)
+$jobname = '%A-eo';  # e.g., open-logic-complete-eo.pdf
+```
+`latexmk` finds this file by itself in `locale/eo/`. Further down, name
+it, e.g., `latexmk -r ../../latexmkrc` for a textbook. The fonts go in
+`open-logic-fonts.sty`, e.g.,
+```
+\RequirePackage[no-math]{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+```
+For examples, see the localizations for
+[Hindi](https://github.com/KokunoYumeto/open-logic-hi),
+[Chinese](https://github.com/KokunoYumeto/open-logic-zh-hans-cn), and
+[Arabic](https://github.com/KokunoYumeto/OpenLogic-ar), which is
+written from right to left.
+
 To prepare translations of one of the
 [textbooks](https://github.com/OpenLogicProject/OpenLogic/tree/master/textbooks),
 e.g., [_Set
@@ -82,6 +111,15 @@ Once you have the English code of the textbook (e.g., in
 `locale/eo/textbooks/set-theory/`), make the following changes:
 
 - Make `\documentclass` load `../../../../sty/open-logic-book`.
+  If `open-logic-fonts.sty` loads the fonts, define these commands
+  before `\documentclass` in the driver files, or the class loads its
+  own. Here, only mathematics gets a font, Palatino:
+  ```
+  \newcommand*{\OLPloadCoverSansFont}{}
+  \newcommand*{\OLPloadSansFont}{}
+  \newcommand*{\OLPloadMainFont}{}
+  \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
+  ```
 - Change what `\olpath` points to (add `/../..` at the end) in the
   driver files.
 - Add lines of the form
