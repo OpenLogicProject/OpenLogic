@@ -72,13 +72,19 @@
 \begin{prop}
   If $\Gamma$ contains both $\sFmla{\True}{!A}[\sigma]$ and
   $\sFmla{\False}{!A}[\sigma]$, for some !!{formula}~$!A$ and
-  prefix~$\sigma$, then $\Gamma$ is unsatisfiable.
+  prefix~$\sigma$\iftag{prvFalse}{, or it contains
+  $\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{, or it contains
+  $\sFmla{\False}{\ltrue}[\sigma]$}{}, then $\Gamma$ is unsatisfiable.
 \end{prop}
 
 \begin{proof}
   There cannot be a model~$\mModel{M}$ and interpretation~$f$ of
   $P(\Gamma)$ such that both $\mSat{M}{!A}[f(\sigma)]$ and
-  $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ Always
+  $\mSat/{M}{\lfalse}[f(\sigma)]$, so $\mModel{M}$ cannot satisfy
+  $\sFmla{\True}{\lfalse}[\sigma]$ either.}{}\iftag{prvTrue}{ Always
+  $\mSat{M}{\ltrue}[f(\sigma)]$, so $\mModel{M}$ cannot satisfy
+  $\sFmla{\False}{\ltrue}[\sigma]$ either.}{}
 \end{proof}
 
 \begin{thm}[Soundness]
