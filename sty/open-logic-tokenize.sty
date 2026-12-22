@@ -6,6 +6,7 @@
 
 \RequirePackage{mfirstuc}
 \RequirePackage{xparse}
+\RequirePackage{etoolbox}
 
 % Tokens 
 % ====== 
@@ -33,56 +34,56 @@
 
 \newcommand*{\usetoken}[2]{\csname TOK@#1@#2\endcsname}
 
-\DeclareDocumentCommand \settexttoken { m s m m o o } {%
-    \PackageInfo{open-logic-tokenize}{Setting token #1 to #3 / #4}
-    \definetoken{s}{#1}{#3}
-    \definetoken{p}{#1}{#4}
+% In other languages, a token can have a class, typically its gender,
+% instead of the star: `\settexttoken{token}(class){singular}{plural}`.
+% See "Grammatical agreement" below.
+
+\DeclareDocumentCommand \settexttoken { m s d() m m o o } {%
+    \PackageInfo{open-logic-tokenize}{Setting token #1 to #4 / #5}
+    \cleartokenforms{#1}
+    \IfNoValueTF {#3} {} {\settokenclass{#1}{#3}}
+    \definetoken{s}{#1}{#4}
+    \definetoken{p}{#1}{#5}
     \IfBooleanTF {#2} 
         { \definetoken{a}{#1}{an} 
           \definetoken{A}{#1}{An}}
         { \definetoken{a}{#1}{a} 
           \definetoken{A}{#1}{A}}
-    \IfNoValueTF {#5} 
-        { \definetokenuc{S}{#1}{#3}}
-        { \definetoken{S}{#1}{#5} }
     \IfNoValueTF {#6} 
-        { \definetokenuc{P}{#1}{#4}}
-        { \definetoken{P}{#1}{#6}}}
+        { \definetokenuc{S}{#1}{#4}}
+        { \definetoken{S}{#1}{#6} }
+    \IfNoValueTF {#7} 
+        { \definetokenuc{P}{#1}{#5}}
+        { \definetoken{P}{#1}{#7}}}
 
 % `\@printtoken` - non-expandable wrapper macro for tokens, essentially
 % what `!!` does: if first arg is `^`, we want uppercase, if next arg
 % is `a` we want an article, if `{token}` followed by `s` we want
-% plural.
+% plural. `!!(word){token}` puts a word that agrees with the token in
+% front of it, `!![form]{token}` prints a further form of the token;
+% see "Grammatical agreement" below.
 
-\@ifpackagelater{xparse}{2018/04/17}{
-\DeclareDocumentCommand \@printtoken { t^ ta m !ts } {%
-  \IfBooleanTF {#1} 
-               {\IfBooleanTF {#2}{\Article{#3}~%
-                \IfBooleanTF {#4}
-                 {\printtoken{p}{#3}}
-                 {\printtoken{s}{#3}}}{%
-                \IfBooleanTF {#4}
-                 {\printtoken{P}{#3}}
-                 {\printtoken{S}{#3}}}}{%
-               {\IfBooleanTF {#2}{\article{#3}~}{}%
-                \IfBooleanTF {#4}
-                 {\printtoken{p}{#3}}
-                 {\printtoken{s}{#3}}}}}
-}{
-\DeclareDocumentCommand \@printtoken { t^ ta m ts } {%
-  \IfBooleanTF {#1} 
-               {\IfBooleanTF {#2}{\Article{#3}~%
-                \IfBooleanTF {#4}
-                 {\printtoken{p}{#3}}
-                 {\printtoken{s}{#3}}}{%
-                \IfBooleanTF {#4}
-                 {\printtoken{P}{#3}}
-                 {\printtoken{S}{#3}}}}{%
-               {\IfBooleanTF {#2}{\article{#3}~}{}%
-                \IfBooleanTF {#4}
-                 {\printtoken{p}{#3}}
-                 {\printtoken{s}{#3}}}}}
-}
+\DeclareDocumentCommand \@printtoken { t^ ta d() o m !ts } {%
+  \IfBooleanTF {#1}
+    {\IfBooleanTF {#6}
+      {\@@printtoken{#2}{#3}{#4}{#5}{p}{P}{\Article}}
+      {\@@printtoken{#2}{#3}{#4}{#5}{s}{S}{\Article}}}
+    {{\IfBooleanTF {#6}
+      {\@@printtoken{#2}{#3}{#4}{#5}{p}{p}{\article}}
+      {\@@printtoken{#2}{#3}{#4}{#5}{s}{s}{\article}}}}}
+
+% `#1`: is there an `a`?, `#2`: word, `#3`: form, `#4`: token, `#5`: the
+% switch for the token if a word comes before it, `#6`: the switch for
+% whatever comes first, `#7`: `\Article` or `\article`
+
+\newcommand*{\@@printtoken}[7]{%
+  \IfBooleanTF {#1}
+    {\ifcsname AGR@a\endcsname
+       \printwithagreement{#5}{#6}{a}{#3}{#4}\else
+       #7{#4}~\printtokenform{#5}{#3}{#4}\fi}
+    {\IfNoValueTF {#2}
+      {\printtokenform{#6}{#3}{#4}}
+      {\printwithagreement{#5}{#6}{#2}{#3}{#4}}}}
 
 % `\printtoken{switch}{token}` - print switch/token if defined within
 % a `\tokenformat{...}`, produce warning if undefined defined, expand
@@ -102,13 +103,149 @@
 % `\article{token}`, `\Article{token}` - just print the article for a
 % token
 
-\def\article#1{\ifcsname TOK@a@#1\endcsname
+\def\article#1{\ifcsname AGR@a\endcsname
+    \tokenformat{\useagreement{s}{a}{#1}}\else
+  \ifcsname TOK@a@#1\endcsname
     \tokenformat{\usetoken{a}{#1}}\else
-    \PackageWarning{open-logic-tokenize}{Token #1 undefined}{\color{red}a}\fi}
-\def\Article#1{\ifcsname TOK@a@#1\endcsname
+    \PackageWarning{open-logic-tokenize}{Token #1 undefined}{\color{red}a}\fi\fi}
+\def\Article#1{\ifcsname AGR@a\endcsname
+    \tokenformat{\useagreement{S}{a}{#1}}\else
+  \ifcsname TOK@a@#1\endcsname
     \tokenformat{\usetoken{A}{#1}}\else
-    \PackageWarning{open-logic-tokenize}{Token #1 undefined}{\color{red}A}\fi}
+    \PackageWarning{open-logic-tokenize}{Token #1 undefined}{\color{red}A}\fi\fi}
 %\def\Article#1{\printtoken{A}{#1}}
+
+% Grammatical agreement
+% =====================
+
+% In English, only the indefinite article depends on the token that
+% follows it. In other languages more words do, or there is no article
+% at all, and a token can have more forms than singular and plural. The
+% commands below are for localizations; the English text does not use
+% them.
+
+% `\settokenclass{token}{class}` - gives a token a class, which decides
+% what the words that agree with the token look like. Its name is up to
+% the localization: usually it is the gender, e.g., `m` or `f`, or, if
+% the first letter matters as well, `mv` for a masculine noun that
+% begins with a vowel. `\settexttoken{token}(class){...}{...}` does the
+% same.
+
+\newcommand*{\settokenclass}[2]{\csdef{TOK@class@#1}{#2}}
+
+% `\setagreement{word}{form,class=form,...}` - lists the forms of a word
+% that agrees with tokens, e.g.,
+%
+%     \setagreement{le}{le,f=la,mv=l',fv=l',p=les}
+%     \setagreement{tout}{tout,f=toute,mp=tous,fp=toutes}
+%
+% The form without a class is for all classes that are not listed. `mp`
+% is the plural for class `m`, `p` the plural for all classes without a
+% plural form of their own. A word without plural forms is the same in
+% the plural. `\setagreement{a}{...}` sets the article that `!!a{token}`
+% and `\article{token}` print; for a language without an indefinite
+% article, `\setagreement{a}{}` makes `!!a{token}` the same as
+% `!!{token}`.
+
+\newcommand*{\setagreement}[2]{%
+  \csdef{AGR@#1}{}%
+  \ifstrequal{#1}{a}{\csdef{AGR@a@}{}}{}%
+  \def\do##1{\setagreementform{#1}##1==\relax}%
+  \docsvlist{#2}}
+\def\setagreementform#1#2=#3=#4\relax{%
+  \ifstrempty{#4}{\csdef{AGR@#1@}{#2}}{\csdef{AGR@#1@#2}{#3}}}
+
+% `\useagreement{switch}{word}{token}` - the form of the word that
+% agrees with the token; switch is `s`, `p`, `S` or `P`, as for
+% `\usetoken`. Expandable, for use in headings.
+
+\def\useagreement#1#2#3{\csuse{useagreement@#1}{#2}{#3}}
+\def\useagreement@s#1#2{\@useagreement{#1}{#2}{}}
+\def\useagreement@p#1#2{\@useagreement{#1}{#2}{p}}
+\def\useagreement@S#1#2{\tokenfirstuc{\@useagreement{#1}{#2}{}}}
+\def\useagreement@P#1#2{\tokenfirstuc{\@useagreement{#1}{#2}{p}}}
+\def\@useagreement#1#2#3{%
+  \tryagreement{#1}{\csuse{TOK@class@#2}#3}{%
+  \tryagreement{#1}{#3}{%
+  \tryagreement{#1}{\csuse{TOK@class@#2}}{%
+  \tryagreement{#1}{}{\noagreement{#1}{#2}}}}}}
+\def\tryagreement#1#2#3{\ifcsdef{AGR@#1@#2}{\csuse{AGR@#1@#2}}{#3}}
+\protected\def\noagreement#1#2{%
+  \PackageWarning{open-logic-tokenize}{No form of #1 agrees with token
+    #2}{\color{red}#1}}
+
+% `\printagreement{switch}{word}{token}` - the word and the space after
+% it. There is no space if the word ends in an apostrophe or a hyphen.
+% In headings, use this together with `\printtoken{switch}{token}`.
+
+\def\printagreement#1#2#3{%
+  \tokenformat{\useagreement{#1}{#2}{#3}}%
+  \agreementspace{\useagreement{#1}{#2}{#3}}}
+\def\agreementtie{~}
+\ExplSyntaxOn
+\cs_new:Npn \agreementspace #1
+  {
+    \exp_args:Ne \str_case:nnF
+      { \exp_args:Ne \str_item:nn {#1} { -1 } }
+      { { } { } { ' } { } { - } { } }
+      { \agreementtie }
+  }
+\cs_new:Npn \ifagreementempty #1 { \exp_args:Ne \tl_if_empty:nTF {#1} }
+\cs_new_eq:NN \tokenfirstuc \text_titlecase_first:n
+\ExplSyntaxOff
+
+% `\printwithagreement{s|p}{switch}{word}{form}{token}` - what
+% `!!(word)[form]{token}` prints; switch says whether to capitalize
+
+\newcommand*{\printwithagreement}[5]{%
+  \ifagreementempty{\useagreement{#1}{#3}{#5}}
+    {\printtokenform{#2}{#4}{#5}}
+    {\printagreement{#2}{#3}{#5}\printtokenform{#1}{#4}{#5}}}
+
+% `\agree(word){token}` - just the word, for a word that does not stand
+% right before the token, e.g., `!!(le){formula} est \agree(clos){formula}`.
+% `^` and `s` work as they do for `!!`.
+
+\DeclareDocumentCommand \agree { t^ r() m !ts } {%
+  \IfBooleanTF {#1}
+    {\tokenformat{\useagreement{\IfBooleanTF {#4}{P}{S}}{#2}{#3}}}
+    {\tokenformat{\useagreement{\IfBooleanTF {#4}{p}{s}}{#2}{#3}}}}
+
+% `\settokenform{form}{token}{singular}{plural}[Singular][Plural]` -
+% gives a token a further form, e.g., an oblique case, the feminine of
+% an adjective, or a form of a verb. `!![form]{token}` and
+% `!![form]{token}s` print it; in headings, use `\printtoken{form
+% s}{token}` and `\printtoken{form p}{token}`. `\settexttoken` forgets
+% the class and the forms of a token, so a textbook that changes a token
+% has to give them again.
+
+\DeclareDocumentCommand \settokenform { m m m m o o } {%
+    \listcsadd{TOK@forms@#2}{#1}
+    \definetoken{#1 s}{#2}{#3}
+    \definetoken{#1 p}{#2}{#4}
+    \IfNoValueTF {#5} 
+        { \definetokenuc{#1 S}{#2}{#3}}
+        { \definetoken{#1 S}{#2}{#5} }
+    \IfNoValueTF {#6} 
+        { \definetokenuc{#1 P}{#2}{#4}}
+        { \definetoken{#1 P}{#2}{#6}}}
+
+\newcommand*{\cleartokenforms}[1]{%
+  \def\do##1{\csundef{TOK@##1 s@#1}\csundef{TOK@##1 p@#1}%
+    \csundef{TOK@##1 S@#1}\csundef{TOK@##1 P@#1}}%
+  \ifcsdef{TOK@forms@#1}{\dolistcsloop{TOK@forms@#1}}{}%
+  \csundef{TOK@forms@#1}\csundef{TOK@class@#1}}
+
+% `\printtokenform{switch}{form}{token}` - the given form of the token,
+% or the token itself if there is no form
+
+\newcommand*{\printtokenform}[3]{%
+  \IfNoValueTF {#2}
+    {\printtoken{#1}{#3}}
+    {\ifcsname TOK@#2 #1@#3\endcsname
+       \printtoken{#2 #1}{#3}\else
+       \PackageWarning{open-logic-tokenize}{Token #3 has no form
+         #2}{\color{red}#3}\fi}}
 
 % use shorthand mechanism from `babel.sty` to define `!!` as shorthand
 % for `\printtoken`

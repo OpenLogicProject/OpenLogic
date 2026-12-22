@@ -49,6 +49,20 @@
    \docsvlist{#1}%
    \iftagtext}
 
+% \iftagplural{tags}{text if two or more are active}{text otherwise} -
+% for words that agree with the references \tagrefs prints, e.g.,
+% \iftagplural{prfSC,prfND}{the propositions}{the proposition}. Taken
+% from the Portuguese localization by Pedro Lima, which defines it
+% itself; hence \providecommand at the beginning of the document.
+
+\AtBeginDocument{%
+  \providecommand{\iftagplural}[3]
+    {\def\iftagtext{#3}%
+     \def\iftagnext{\def\iftagnext{\def\iftagtext{#2}}}%
+     \def\do##1{\iftoggle{##1}{\iftagnext}{}}%
+     \docsvlist{#1}%
+     \iftagtext}}
+
 % \tagrefs - output a list depending on tags.
 \def\startcsvcomma{\def\csvcomma{}}
 \def\tagpair#1/#2{\iftoggle{#1}{\edef\taglist@result{\taglist@result\csvcomma
