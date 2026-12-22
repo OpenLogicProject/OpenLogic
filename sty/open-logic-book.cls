@@ -558,7 +558,11 @@ Audrey Yap, \emph{University of Victoria}
 
 \medskip
 
+Floris Alderliefste
+
 Samara Burns, \emph{Columbia University}
+
+Pedro Sá de Lima, \emph{Universidade de Lisboa}
 
 Dana H\"agg, \emph{University of Calgary}
 
