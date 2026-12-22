@@ -54,7 +54,8 @@ according to the instructions at the top of those files. That is:
   \settexttoken{formula}{formule}{formules}
   ```
   (Note that in some languages it may be more appropriate to replace
-  tokens with their unique standard translation.)
+  tokens with their unique standard translation.  See below if
+  articles or other words have to agree with a token.)
 
 Finally, translate the actual OLP texts in `locale/eo/content/` you
 want translated. Once a section file is translated, put the language id
@@ -91,3 +92,58 @@ Once you have the English code of the textbook (e.g., in
   before `\input{\olpath/open-logic.sty}` in the main driver files.
 - Translate English text in the driver files, metadata file, and any
   included files.
+
+## Tokens and grammatical agreement
+
+In English, only the indefinite article depends on a token: `!!a{formula}`
+prints "a formula", `!!a{element}` "an element". If in your language
+other words depend on the noun as well, or if nouns have cases, you can
+have LaTeX choose the right form. This is only worth the trouble for
+tokens that a textbook changes, or that you expect somebody will want to
+change; for all others, simply write out the text.
+
+Give the token a class in parentheses. Classes can have any names;
+usually they stand for the gender, and for whether the noun begins with
+a vowel if that matters. Then list the forms of the words that agree:
+```
+\settexttoken{formula}(f){formule}{formules}
+\settexttoken{element}(mv){élément}{éléments}[Élément][Éléments]
+\setagreement{a}{un, f=une, fv=une, p=des}
+\setagreement{le}{le, f=la, mv=l', fv=l', p=les}
+\setagreement{de}{de, mv=d', fv=d'}
+\setagreement{clos}{clos, f=close, fv=close, fp=closes, fvp=closes}
+```
+The form without a class is for all classes that are not listed. `p` is
+the form for the plural (`fp`, `mvp`, etc., if it depends on the class).
+In the text, put the word in parentheses before the token:
+
+| Source | Printed |
+| --- | --- |
+| `!!a{formula}`, `!!^a{element}` | une formule, Un élément |
+| `!!(le){formula}`, `!!(le){element}` | la formule, l'élément |
+| `!!(de){element}s`, `!!^(le){formula}s` | d'éléments, Les formules |
+| `!!(le){formula} est \agree(clos){formula}` | la formule est close |
+
+If a textbook now says `\settexttoken{element}(m){membre}{membres}`,
+`!!(le){element}` prints "le membre".
+
+If your language has no indefinite article, `\setagreement{a}{}` makes
+`!!a{formula}` print the same as `!!{formula}`.
+
+If a token has more forms than singular and plural (cases, the feminine
+of an adjective, forms of a verb), add them with `\settokenform` and
+print them by putting the name of the form in brackets:
+```
+\settexttoken{denumerable}{infini dénombrable}{infinis dénombrables}
+\settokenform{f}{denumerable}{infinie dénombrable}{infinies dénombrables}
+```
+Then `!![f]{denumerable}s` prints "infinies dénombrables". Whenever a
+token is changed using `\settexttoken`, its class and its forms have to
+be given again. In headings, use `\printagreement{s}{le}{formula}` for
+the word, `\printtoken{s}{formula}` for the token, and
+`\printtoken{f p}{denumerable}` for a form (`s`: singular, `p`: plural;
+`S`, `P`: capitalized).
+
+Words in front of `\tagrefs` may depend on how many references are
+printed: `\iftagplural{prfSC,prfND}{Pelas}{Pela}` prints "Pelas" if
+both tags are active, and "Pela" otherwise.
