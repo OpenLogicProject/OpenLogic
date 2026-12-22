@@ -136,23 +136,18 @@ as in \olref[mod]{defn:termmodel}.\iftag{FOL}{ Note that
 \olref[mod]{prop:quant-termmodel} did not rely on the fact that
 $\Gamma^*$ is consistent (or !!{complete} or saturated, for that
 matter), but just on the fact that $\Struct{M(\Gamma^*)}$ is covered.}{}
-\iftag{FOL}{If identity occurs, instead use the quotient construction
-of \olref[ide]{defn:term-model-factor}, with $t \approx t'$ iff
-$\eq[t][t'] \in \Gamma^*$ for closed terms. Completeness and finite
-satisfiability of $\Gamma^*$ establish reflexivity, symmetry,
-transitivity, and compatibility with functions and predicates: a
-failure of any one would put the finitely many relevant identities
-and the negation of their semantic consequence into $\Gamma^*$,
-an unsatisfiable finite subset. Thus the quotient interpretations
-are well defined. It is covered by closed terms, and its atomic
-identity case is exactly
-$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$ iff
-$\eq[t][t'] \in \Gamma^*$. The truth lemma in \olref[ide]{lem:truth}
-then uses the same finite-satisfiability replacements below.}{}
 The proof of the Truth Lemma (\olref[mod]{lem:truth}) goes through if
 we replace references to \olref[ccs]{prop:ccs}\iftag{FOL}{ and
 \olref[hen]{prop:saturated-instances}}{} by references to
 \olref{prop:fsat-ccs}\iftag{FOL}{ and \olref{prop:fsat-instances}, respectively}{}.
+\iftag{FOL}{If $\Gamma$ contains~$\eq$, we use the !!{structure}
+$\Struct{\equivclass{M}{\approx}}$ of
+\olref[ide]{defn:term-model-factor} and \olref[ide]{lem:truth} instead.
+\olref[ide]{prop:approx-equiv} also holds for !!{complete}, finitely
+satisfiable~$\Gamma^*$: if one of the properties listed there failed,
+$\Gamma^*$ would have a finite unsatisfiable subset, e.g.,
+$\{\eq[t][t'], \eq[t'][t''], \eq/[t][t'']\}$ if $\approx$ were not
+transitive.}{}
 \end{proof}
 
 \tagprob{FOL}
