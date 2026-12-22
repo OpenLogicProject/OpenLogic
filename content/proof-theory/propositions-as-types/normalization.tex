@@ -10,15 +10,12 @@
 
 \olsection{Normalization}
 
-This section concerns well-typed terms in the propositional
-fragment with $\land$, $\lor$, $\lif$, and $\lfalse$. We distinguish
-the principal beta relation $\redone[\beta]$ from the full term
-conversion relation $\redone$, which also represents proof
-permutations and falsity conversions. First we examine local beta
-redex ranks. Full weak normalization follows from the earlier
-natural-deduction normalization theorem and the propositions-as-types
-correspondence. The standard strong beta normalization property is stated separately
-when we discuss computation and confluence.
+In this section we prove that, via some reduction order, any deduction
+can be reduced to a normal deduction, which is called the
+\emph{normalization property}. We will make use of the
+propositions-as-types correspondence: we show that every well-typed proof
+term can be reduced to a normal form; normalization for natural deduction
+!!{derivation}s then follows.
 
 Firstly we define some functions that measure the complexity of terms.
 The \emph{length}~$\len{!A}$ of !!a{formula}s is defined by
@@ -41,10 +38,10 @@ The complexity of a redex~$M$ is measured by its \emph{cut
   \len{!A_1} + \len{!A_2} + 1
 \end{align*}
 The complexity of a proof term is measured by the most complex
-principal beta redex in it, and $0$ if it is beta-normal:
+$\beta$-redex in it, and $0$ if there is none:
 \[
   \maxrank{M} = \max \{\cutrank{N} | N \text{ is a subterm of } M \text{
-    and is a principal beta redex}\}
+    and is a $\beta$-redex}\}
 \]
 
 \begin{lem}\ollabel{lem:subst}
@@ -57,7 +54,7 @@ principal beta redex in it, and $0$ if it is beta-normal:
   \item $M$ is of the form $\ore{x}{x_1}{P_1}{x_2}{P_2}$, and $N$ is
     of the form $\ori{i}{}{Q}$
   \item $M$ is of the form $x Q$, and $N$ is of the form
-    $\lambd[y][P]$, after choosing its binder fresh as necessary
+    $\lambd[y][P]$
   \end{enumerate}
   In the first case, $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$; in the
   other cases, $\cutrank{\Subst{M}{N}{x}} = \len{!A})$.
@@ -129,27 +126,55 @@ principal beta redex in it, and $0$ if it is beta-normal:
   \end{enumerate}
 \end{proof}
 
-\begin{thm}[Full weak normalization]
-Every well-typed proof term in the stated propositional fragment has
-a full normal form. Every corresponding intuitionistic deduction has
-a normal form under the full proof conversions.
+\begin{thm}
+  All well-typed proof terms reduce to normal form; all !!{derivation}s
+  reduce to normal !!{derivation}s.
 \end{thm}
 
 \begin{proof}
-Reconstruct the term's natural deduction using its free-variable
-context. Apply the earlier normalization theorem for $\Log{N2i}$,
-and assign terms to the resulting deductions. By the definition of
-the full term conversions, each proof conversion is represented by
-the corresponding term conversion. The final deduction and its term
-are fully normal. Conversions may discard unused assumptions;
-weakening restores any larger ambient typing context. This uses the
-previous proof normalization theorem, not the local rank lemma.
+  The second follows from the first. We prove the first for terms that do
+  not contain~$\ore{P}{x_1}{P_1}{x_2}{P_2}$, by complete
+  induction on $m=\maxrank{M}$, where $M$ is a proof term.
+  \begin{enumerate}
+
+  \item If $m=0$, $M$ is already normal.
+  \item
+    Otherwise, we proceed by induction on~$n$, the number of
+    redexes in $M$ with cut rank equal to~$m$.
+    \begin{enumerate}
+    \item If $n=1$, select any redex $N$ such that $m = \cutrank{N} >
+      \cutrank{P}$ for any proper sub-term $P$ which is also a redex
+      of course. Such a redex must exist, since any term only has
+      finitely many subterms.
+
+      Let $N'$ denote the reductum of $N$. Now by the lemma
+      $\maxrank{N'} < \maxrank{N}$. (If $N'$ is an abstraction or a pair,
+      it may form a new redex with the term around it. But the cut rank of
+      that redex is the length of the type of~$N'$, which is also less
+      than~$m$.) Thus we can see that $n$, the
+      number of redexes with cut rank~$m$, is decreased. So $m$ is
+      decreased (by $1$ or more), and we can apply the inductive
+      hypothesis for~$m$.
+    \item For the induction step, assume $n>1$. The process is
+      similar, except that $n$ is only decreased to a positive number
+      and thus $m$ does not change. We simply apply the induction
+      hypothesis for~$n$.
+    \end{enumerate}
+  \end{enumerate}
+  If $M$ contains~$\ore{P}{x_1}{P_1}{x_2}{P_2}$, this does not work. The
+  type of the reductum of such a term is not part of the type of~$P$, so
+  the new redex may have a greater cut rank. Moreover, permutation
+  conversions may apply to~$M$ even if $m=0$. In this case we have to use
+  permutation conversions as well, as in the proof of
+  \olref[pt][nor][thm]{thm:normalization}.
 \end{proof}
 
-A typed $\lambd$-term beta-normalizes if it \emph{has a beta-normal form}. If we think of $\beta$-reducing
-$\lambd$-terms to a beta-normal form as executing a computation and the
-normal form as the value of the computation, weak beta normalization means that every
-computation in the typed $\lambd$-calculus has an execution that halts and
+The fact that typed $\lambd$-terms normalize means that every such
+term \emph{has a normal form}. If we think of $\beta$-reducing
+$\lambd$-terms to their normal form as executing a computation and the
+normal form as the value of the computation, this means that every
+computation in the typed $\lambd$-calculus can be carried out in such a
+way that it eventually halts and
 produces a value. Moreover, type preservation ensures that the value
 has the right type. E.g., if $N$ has type $!A \lif !B$ (i.e., it is a
 function that is supposed to work for arguments of type~$!A$ and
@@ -166,24 +191,29 @@ guarantee that a computation eventually halts and produces a value,
 but \emph{any} way to execute the computation eventually produces a
 value.
 
-Different beta computations of the same well-typed term produce
-the same normal form, up to renaming bound variables. The one-step
-relation $\redone[\beta]$ is strongly normalizing, and its reflexive
-transitive closure $\red[\beta]$ is confluent: if
-$N\red[\beta]N_1$ and $N\red[\beta]N_2$, there is an $N'$ with
-$N_1\red[\beta]N'$ and $N_2\red[\beta]N'$. If both descendants
-are beta-normal, these last reductions take zero steps, so the two
-normal forms are equal up to bound-variable renaming. Termination
-concerns one-step reduction, not its reflexive closure. We prove
-confluence below for beta reduction only; no confluence assertion for
-the larger full proof-conversion relation is needed.
+How do we know that different ways of executing a computation produce
+the \emph{same} value? So far we just know (from type preservation)
+that all values it produces are of the same type. The typed
+$\lambd$-calculus has another important property: it is
+\emph{confluent} or \emph{Church-Rosser}. If $N \red N_1$ and $N \red
+N_2$ then there is some term~$N'$ such that $N_1 \red N'$ and $N_2 \red
+N'$. Recall that $N \red N'$ means: $N'$ results from zero or more
+$\redone$-reduction steps. If $N_1$ is in normal form then the only
+term $N'$ such that $N_1 \red N'$ is $N_1$ itself (via zero
+$\redone$-reduction steps). It follows that if $N_1$ and $N_2$ are
+both in normal form, then $N_1 = N' = N_2$. In other words, since
+$\redone$ is strongly normalizing, every way of reducing a term
+eventually results in a normal form. Since $\red$ is Church-Rosser,
+any two normal forms are equal. Hence, computation in the typed
+$\lambd$-calculus always terminates and the value (normal form) is the
+same regardless of how the computation proceeds.
 
 Proving that a relation is confluent is typically difficult. However,
 we can easily establish the following weaker condition:
 
-\begin{prop}[Weak Church-Rosser Property for beta reduction]
-If $N \redone[\beta] N_1$ and $N \redone[\beta] N_2$ then there is a term $N'$ such
-that $N_1 \red[\beta] N'$ and $N_2 \red[\beta] N'$.
+\begin{prop}[Weak Church-Rosser Property]
+If $N \redone N_1$ and $N \redone N_2$ then there is a term $N'$ such
+that $N_1 \red N'$ and $N_2 \red N'$.
 \end{prop}
 
 \begin{proof}
@@ -206,25 +236,34 @@ that $N_1 \red[\beta] N'$ and $N_2 \red[\beta] N'$.
 \end{proof}
 
 \begin{lem}[Newman's Lemma]
-If a one-step relation $\redone[\beta]$ is strongly normalizing
-and has the weak Church-Rosser property, its reflexive transitive
-closure $\red[\beta]$ is confluent.
+If $\redone$ is strongly normalizing and has the weak Church-Rosser
+property, then $\red$ is confluent.
 \end{lem}
 
 \begin{proof}
-Strong normalization guarantees that every term has a normal form.
-We prove uniqueness of normal forms by well-founded induction on the
-one-step descendants of~$N$. Suppose $N$ reduces to normal forms
-$U$ and $V$. If $N$ is already normal, both equal $N$. Otherwise
-the two reductions begin with actual steps
-$N\redone[\beta]N_1$ and $N\redone[\beta]N_2$.
-Weak Church-Rosser gives a common descendant $Q$ of $N_1$ and $N_2$.
-By strong normalization reduce $Q$ to a normal form $W$.
-The induction hypothesis at the proper descendants $N_1$ and $N_2$
-gives $U=W$ and $V=W$, respectively. This proves uniqueness.
-Finally any two descendants of $N$ can themselves be reduced to
-normal forms. Their normal forms are also normal forms of $N$, so
-they agree and give the required common descendant.
+  Since $\redone$ is strongly normalizing, any reduction sequence results
+  in a normal form. Normal forms are unique iff $\red$ is confluent.
+  So suppose some term $N$ has two distinct normal forms $N'$ and
+  $N''$, the result of reduction sequences
+  \begin{align*}
+  N & \redone N_1' \redone N_2' \redone \dots \redone N_k' = N' \text{ and}\\
+  N & \redone N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''
+  \end{align*}
+  (The reduction sequence must have length $>0$ since otherwise $N$
+  would already be in normal form.)
+
+  If $N_1' = N_1''$ then it has two distinct normal forms ($N'$ and
+  $N''$). If $N_1' \neq N_1''$ then by weak Church-Rosser there is
+  some $N'''$ such that $N_1' \red N'''$ and $N_1'' \red N'''$. We can
+  assume that $N'''$ is in normal form, since otherwise we can reduce it
+  further. Since
+  $N' \neq N''$, either $N''' \neq N'$ or $N''' \neq N''$.
+  Consequently, either $N_1'$ or $N_1''$ has two distinct normal
+  forms. We've shown that if $N$ has two distinct normal forms, there
+  is an $N_1$ such that $N \redone N_1$ and $N_1$ has two distinct
+  normal forms. Obviously we can keep going and produce $N \redone N_1
+  \redone N_2 \redone \dots$, but this is impossible because $\redone$
+  is strongly normalizing.
 \end{proof}
 
 

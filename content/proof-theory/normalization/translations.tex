@@ -34,14 +34,14 @@ in~$\Gamma$.
 \end{cor}
 
 \begin{proof}
-By inspection of the proof of \olref[nat][tgi]{prop:G2i-to-N2i}: we
-add !!{introduction} rules at the ends of the translated proofs.
-The elimination rules introduced by left-rule translations have a
-fresh assumption as major premise, and any translated proofs combined
-with them occur in minor-premise positions. Consequently no
-introduction or \FalseInt conclusion is placed on an elimination
-major-premise chain, and no case-elimination segment is made into a
-cut. The resulting proof is normal.
+By inspection of the proof of \olref[nat][tgi]{prop:G2i-to-N2i}:
+!!{introduction} rules and~\FalseInt{} are only added to the end of
+!!{proof}s, and every !!{elimination} rule we add has an axiom as its
+major premise. If that axiom is later replaced by another !!{proof}, that
+!!{proof} ends in \Elim{\land}, \Elim{\lif}, or~\Elim{\lforall}. So
+in~$\delta$ the major premise of !!a{elimination} rule is never the
+conclusion of !!a{introduction} rule, of~\FalseInt, of~\Elim{\lor}, or
+of~\Elim{\lexists}, i.e., $\delta$ contains no cuts.
 \end{proof}
 
 The translation of the \Cut{} rule given in
@@ -63,24 +63,17 @@ translation of \Elim{\land}, \Elim{\lif}, \Elim{\lnot},
 $\Log{G2i}+\Cut$ !!{proof}. If the \Log{N2i}-!!{proof} we start from is normal, this
 can, however, be avoided.
 
-Let's call a maximal list $S_1$, \dots,~$S_n$ of sequent occurrences
-in a \Log{N2i}-!!{proof} $\delta$ a \emph{branch} if $S_1$ is an
-axiom and, for every $i<n$, $S_i$ is a major premise of an inference
-whose conclusion is~$S_{i+1}$. Thus $S_n$ is the end-sequent or a
-minor premise of an elimination inference. In other words, a branch traces sequents downwards
+Let's call a list $S_1$, \dots,~$S_n$ of occurrences of sequents in
+a \Log{N2i}-!!{proof}~$\delta$ a \emph{branch} if $S_1$ is an axiom,
+every $S_i$ with $i<n$ is a major premise of an inference with
+conclusion~$S_{i+1}$, and $S_n$ is not a major premise.
+In other words, a branch traces sequents downwards
 in~$\delta$ from axioms, but stops at minor premises of
 !!{elimination} rules. A \emph{main branch} of~$\delta$ is a branch
 where $S_n$ is the end-sequent. Every !!{proof}~$\delta$ must have at
 least one main branch, since every rule has at least one major premise
 (only \Intro{\land} has two).
 
-
-For classical \Log{N2c}, a cut-free \Log{G2c} proof exists even
-without a normality assumption: use \olref[nat][tni]{prop:N2-to-G2}
-and classical cut elimination. The structural simulations between
-\Log{G2c} and \Log{G3c} allow the latter theorem to be used here;
-these simulations introduce weakening and contraction but no cuts.
-We now give the direct construction for intuitionistic normal proofs.
 
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i} If $\delta$ is a normal
 $\Log{N2i}$-!!{proof} of~$\Gamma \Sequent !A$ then there is a
@@ -92,14 +85,13 @@ $\Delta = \emptyset$ if it is.
 
 \begin{proof}
 This time, induction is on the number of inferences in the
-!!{proof}~$\delta$ of $\Gamma \Sequent !A$. Before a main-branch
-replacement, assign distinct fresh labels to the separate assumption
-occurrences that are globally open in~$\delta$, and recompute contexts
-from the rule premises. Leave discharged occurrences with their
-binders unchanged. This changes no formulas or inference counts and
-preserves normality. At the end, contract the extra unlabelled copies
-arising from occurrences that originally shared a label, restoring
-exactly~$\Gamma'$. If there is no inference in~$\delta$, it is an axiom $x:!A \Sequent !A$, and $\pi$ is the
+!!{proof}~$\delta$ of $\Gamma \Sequent !A$. We can assume that each label
+in~$\Gamma$ occurs in only one axiom of~$\delta$. (If not, we give every
+axiom whose label is not discharged below it a label of its own. This
+changes neither the number of inferences nor the fact that $\delta$ is
+normal, and we can remove the additional !!{formula}s from the antecedent
+of the end-sequent of~$\pi$ by~\LeftR{\Contraction}.) If there is no
+inference in~$\delta$, it is an axiom $x:!A \Sequent !A$, and $\pi$ is the
 corresponding axiom $!A \Sequent !A$ or $\lfalse \Sequent \ $ if $!A
 \ident \lfalse$.
 
@@ -189,8 +181,6 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \UnaryInf$!D \land !E, \Gamma_1' \fCenter \Delta$
   \DisplayProof
   \]
-  If $!A\ident\lfalse$, $\Delta$ is empty; no right weakening is
-  needed, since the required final succedent is already empty.
   \item If $!C \ident !D \lor !E$, it must be the major premise of
   \Elim{\lor}, and this inference must be the last inference~$R$ on
   the main branch. In other words, $\delta$ has the form:
@@ -207,10 +197,12 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \DisplayProof
   \]
   The induction hypothesis applies to the !!{proof}s $\delta_1$ and
-  $\delta_2$, producing proofs of $!D,\Gamma_1'\Sequent\Delta$ and
-  $!E,\Gamma_2'\Sequent\Delta$. If either indicated discharged
-  assumption was absent, add it first by \LeftR{\Weakening}. Apply
-  the shared-succedent \LeftR{\lor} rule:
+  $\delta_2$; we obtain \Log{G2i}-!!{proof}s $\pi_1$ and $\pi_2$ of
+  $!D, \Gamma_1' \Sequent \Delta$ and $!E, \Gamma_2' \Sequent \Delta$.
+  (Should $\Elim{\lor}$ not discharge $y: !D$ or $z: !E$, i.e., should
+  these not be present in the context of the minor premises, we first add
+  $!D$ or~$!E$ using \LeftR{\Weakening}.) We apply $\LeftR{\lor}$ to
+  get~$\pi$:
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -222,9 +214,6 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
   \DisplayProof
   \]
-  This also applies when $!A\ident\lfalse$ and $\Delta$ is empty.
-  Contract any extra antecedent copies as described above.
-
   \item $!C \ident !D \lif !E$. Then $\delta$ has the form
   \[
   \Axiom$x:!D \lif !E \fCenter !D \lif !E$
@@ -269,10 +258,9 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   contains $0$ inferences.)
 
   By induction hypothesis, there are \Log{G2i}-!!{proof}s $\pi_1$ of
-  $\Gamma_1' \Sequent !D$ (with empty succedent if $!D\ident\lfalse$) and $\pi_2$ of $!E, \Gamma_2' \Sequent \Delta$.
-  If $!D\ident\lfalse$, the induction result~$\pi_1$ has empty
-  succedent; first apply \RightR{\Weakening} to supply the active
-  formula~$!D$. We then obtain~$\pi$ by \LeftR{\lif}:
+  $\Gamma_1' \Sequent !D$ and $\pi_2$ of $!E, \Gamma_2' \Sequent \Delta$.
+  (If $!D \ident \lfalse$, we use \RightR{\Weakening} to add~$!D$ on the
+  right.) We obtain the !!{proof}~$\pi$ by applying \LeftR{\lif}:
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -284,30 +272,26 @@ If $\delta$ ends in an inference rule, we distinguish cases:
   \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
   \DisplayProof
   \]
-  The final succedent remains empty when $!A\ident\lfalse$.
-  Contract any extra antecedent copies as described above.
 
 \end{enumerate}
 The remaining cases are treated similarly and are left as exercises.
 \end{proof}
 
 \begin{cor}
-Every !!{formula} occurring in a normal \Log{N1i}-!!{proof} is a
-sub-!!{formula} of its end-!!{formula} or an open assumption, allowing
-instances of matrices of quantified sub-!!{formula}s with existing
-free parameters unchanged, and allowing the logical constant~$\lfalse$.
-For a normal \Log{N2i}-!!{proof}, the end-sequent already includes
-the open assumptions, and the same qualifications apply.
+Every !!{formula} other than~$\lfalse$ occurring in a normal
+\Log{N1i}-!!{proof} is a sub-!!{formula} of the end-!!{formula} or of an
+open assumption. Every !!{formula} other than~$\lfalse$ occurring in a
+normal \Log{N2i}-!!{proof} is a sub-!!{formula} of !!a{formula} in the
+end-sequent. (Here, $!B(t)$ counts as a sub-!!{formula} of
+$\lforall[x][!B(x)]$ and of~$\lexists[x][!B(x)]$.)
 \end{cor}
 
 \begin{proof}
   By \olref{prop:normal-N2i-to-G2i}, every normal \Log{N2i}-!!{proof}
   can be translated into a \Log{G2i}-!!{proof}. An inspection of the proof
-  shows that every non-$\lfalse$ formula occurring in the
-  \Log{N2i}-!!{proof} also occurs in the \Log{G2i}-!!{proof}.
-  A bottom conclusion may be represented there by an empty succedent.
-  Cut-free \Log{G2i} has the sub-!!{formula} property with the usual
-  quantified-matrix instances. This proves the stated qualified bound.
+  shows that every !!{formula} occurring in the \Log{N2i}-!!{proof},
+  except perhaps~$\lfalse$, also occurs in the \Log{G2i}-!!{proof}.
+  \Log{G2i}, lacking the \Cut{} rule, has the sub-!!{formula} property.
 \end{proof}
 
 \end{document}

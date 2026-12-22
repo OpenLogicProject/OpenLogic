@@ -65,8 +65,10 @@ we replace the subproof~$\delta_1$ in~$\delta$ by the following:
 \]
 The cuts that ended in the premise of \Elim{\land} below \Elim{\lor}
 now end in the premise of one of the \Elim{\land} inferences above the
-minor premises of \Elim{\lor}, i.e., each corresponding segment has shortened by~$1$.
-A segment that becomes a singleton assumption may cease to be a cut.
+minor premises of \Elim{\lor}, i.e., the length of each has decreased
+by~$1$. (If the length is now~$1$ and the !!{formula} is neither the
+conclusion of !!a{introduction} rule nor of~\FalseInt, it is no longer a
+cut.)
 
 Moreover, any cut that lies entirely within $\delta_2$, $\delta_3$, or
 $\delta_4$, or entirely outside~$\delta_1$ in~$\delta$ is unchanged:
@@ -343,8 +345,7 @@ Consider
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-Before the move, rename discharged-assumption labels away from
-all open labels that will be moved into their scopes. Replace this by
+If we replace this by
 \[
 \AxiomC{}
 \RightLabel{$\delta_2$}
@@ -352,27 +353,23 @@ all open labels that will be moved into their scopes. Replace this by
 \AxiomC{$\Discharge{!D}{x}$}
 \RightLabel{$\delta_3$}
 \DeduceC{$\lexists[x][!B(x)]$}
-\AxiomC{$\Discharge{!B(c_1)}{z_1}$}
-\RightLabel{$\delta_5^{(1)}$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{z_1}
+\DischargeRule{\Elim{\lexists}}{z}
 \BinaryInfC{$!C$}
 \AxiomC{$\Discharge{!E}{y}$}
 \RightLabel{$\delta_4$}
 \DeduceC{$\lexists[x][!B(x)]$}
-\AxiomC{$\Discharge{!B(c_2)}{z_2}$}
-\RightLabel{$\delta_5^{(2)}$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
 \DeduceC{$!C$}
-\DischargeRule{\Elim{\lexists}}{z_2}
+\DischargeRule{\Elim{\lexists}}{z}
 \BinaryInfC{$!C$}
 \DischargeRule{\Elim{\lor}}{x\,y}
 \TrinaryInfC{$!C$}
 \DisplayProof
 \]
-Here $\delta_5^{(1)}$ and $\delta_5^{(2)}$ are independently freshened
-copies: replace $c$ by distinct fresh constants $c_1,c_2$, and rename
-all internal discharged labels and eigenvariables consistently,
-while preserving the labels of open assumptions.
 we might worry that the eigenvariable~$c$ might occur in, say,~$!D$.
 After all, the assumption $!D$ is discharged above the
 original~$\Elim{\lexists}$ and so in the original !!{proof} it does not
@@ -384,29 +381,21 @@ would be violated. Recall, however, that we assume our !!{proof}s are
 regular: every eigenvariable is the eigenvariable of a single
 inference and only occurs above the minor premise of \Elim{\lexists}
 in the !!{proof}. In particular, $c$~cannot occur in $\delta_3$
-or~$\delta_4$.
+or~$\delta_4$. (Since $c$ is now the eigenvariable of two inferences, the
+new !!{proof} is no longer regular. We make it regular again by replacing
+the eigenvariable~$c$ and all eigenvariables of~$\delta_5$ by new
+!!{constant}s in one of the two copies.)
 
-The new !!{proof} has two copies of~$\delta_5$. If a maximal cut
-starts in that sub-!!{proof}, even if it ends below it, duplication
-can prevent the cut length from decreasing. We therefore select cuts
-by their first occurrences, not only by their endpoints.
-
-Order formula occurrences by the following postorder traversal of the
-proof tree: visit every immediate sub-!!{proof} before its conclusion;
-at an !!{elimination} inference visit all minor-premise sub-!!{proof}s
-before the major-premise sub-!!{proof}; use a fixed order for other
-premises. Among maximal cuts choose one whose first occurrence comes
-earliest in this order.
-
-Every side sub-!!{proof} copied in the permutation is visited before
-the selected first occurrence. It therefore contains no first
-occurrence of a maximal cut, including a cut that continues outside
-that sub-!!{proof}. The selected segments shorten or disappear. A new
-segment along the conclusion of the moved elimination either has
-smaller rank (a component or matrix instance of the eliminated
-formula), or, for \Elim{\lor} and \Elim{\lexists}, starts in a copied
-minor sub-!!{proof} and so cannot have maximal rank. Thus cut rank
-decreases, or remains unchanged while cut length decreases. The same
-selection order will be used for reduction conversions.
+This example shows something else: Note that the new !!{proof} has two
+copies of~$\delta_5$. This means that if a maximal cut begins
+in~$\delta_5$, we may \emph{not} have reduced the cut length!{} (This is so
+even if the cut does not lie entirely in~$\delta_5$ but continues with
+the conclusion~$!C$ of \Elim{\lexists}.) Thus we must take care that we
+apply a permutation conversion only when we know that no maximal cut
+begins in $\delta_5$. We will ensure this by always selecting a
+\emph{rightmost} maximal cut, that is, a maximal cut such that no maximal
+cut begins in a sub-!!{proof} ending in a minor premise of the
+!!{elimination} inference that the cut ends in (in this
+case,~$\delta_5$).
 
 \end{document}

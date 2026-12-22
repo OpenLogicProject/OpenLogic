@@ -10,9 +10,8 @@
 
 \olsection{Translating from \Log{G2i} to \Log{N2i}}
 
-Here \Log{G2i} is the intuitionistic variant of \Log{G2c}: all
-sequents have at most one formula on the right. In addition, replace
-its \LeftR{\lor} rule by the shared-succedent rule
+Here, \Log{G2i} is like~\Log{G2c}, except that every sequent has at most
+one !!{formula} on the right, and that \LeftR{\lor} has the form
 \[
 \Axiom$!A,\Gamma_1 \fCenter \Delta$
 \Axiom$!B,\Gamma_2 \fCenter \Delta$
@@ -20,8 +19,7 @@ its \LeftR{\lor} rule by the shared-succedent rule
 \BinaryInf$!A\lor !B,\Gamma_1,\Gamma_2 \fCenter \Delta$
 \DisplayProof
 \]
-where $\Delta$ is empty or a singleton. All other axioms and rules
-are those of \Log{G2c} subject to the same succedent restriction.
+where $\Delta$ is empty or consists of a single !!{formula}.
 
 The antecedents of sequents in \Log{G2i} are multisets~$\Gamma$ of
 !!{formula}s, while those of sequents in \Log{N2i} are sets~$\Gamma'$
@@ -148,12 +146,9 @@ to~$\Gamma$.
     \BinaryInf$x: !A \lif !B, \Gamma_1' \fCenter !B$
     \DisplayProof
     \]
-    and replace $x:!B$ in each affected context of~$\delta_2$ by
-    $x:!A \lif !B,\Gamma_1'$, as in the grafting definition. Before
-    grafting, rename eigenvariables of~$\delta_2$ away from the
-    inserted open assumptions, and freshen internal discharged labels
-    and eigenvariables of inserted copies while preserving their
-    open-assumption labels.
+    and every occurrence of $x:!B$ in~$\delta_2$ by $x:!A \lif !B,
+    \Gamma_1'$. (By renaming, we can assume that no eigenvariable
+    of~$\delta_2$ occurs in $!A \lif !B$ or~$\Gamma_1'$.)
     The result $\Subst{\delta_2}{\delta_3}{x:!B}$ is !!a{proof} of
     $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
     \item If $R$ is \RightR{\land}, $\pi$ ends in
@@ -219,15 +214,13 @@ to~$\Gamma$.
     $\delta_2$ by $\delta_1$ to obtain~$\delta$ as the !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$ of $\Gamma_1',
     \Gamma_2' \Sequent !C$.
   \end{enumerate}
-  The remaining right logical rules translate by the corresponding
-  introductions. For each remaining left rule, combine the induction
-  results with the corresponding elimination from a fresh assumption
-  of its principal formula, grafting at a used active assumption and
-  retaining an unchanged proof when that assumption is unused.
-  Discharge may be vacuous. The original eigenvariable conditions
-  hold for the smaller translated contexts. Before each graft,
-  freshen internal eigenvariables away from the inserted assumptions
-  and use the stated label convention.
+  The remaining cases are similar. \RightR{\lor}, \RightR{\lnot},
+  \RightR{\lforall}, and~\RightR{\lexists} are translated by the
+  corresponding !!{introduction} rules. The case of \LeftR{\lforall} is
+  like that of~\LeftR{\land}. If $R$ is \LeftR{\lnot}, \LeftR{\lor},
+  or~\LeftR{\lexists} with principal !!{formula}~$!D$, we apply the
+  corresponding !!{elimination} rule to the axiom $x:!D \Sequent !D$, for
+  a new label~$x$, and the !!{proof}s given by the inductive hypothesis.
 \end{proof}
 
 \end{document}
