@@ -22,7 +22,7 @@ satisfiable.
 
 \begin{defn}
 $\tuple{L, \models_L}$ has the \emph{Downward L\"owenheim--Skolem
-  property} if any satisfiable set~$\Gamma$ of !!{sentence}s of !!a{enumerable} !!{language} has !!a{enumerable} model.
+  property} if any satisfiable $\Gamma$ has !!a{enumerable} model.
 \end{defn}
 
 
@@ -51,11 +51,12 @@ Suppose $\Struct{M} \simeq_p \Struct{N}$, but for some $!E$ also
 $\Struct{M} \models_L !E$ while $\Struct{N} \not\models_L !E$. By the
 Isomorphism Property we can assume that $\Domain{M}$ and $\Domain{N}$
 are disjoint, and by the Expansion Property we can assume that $!E \in
-L(\Lang{L})$ for a finite !!{language}~$\Lang{L}$. Use disjoint
-renamed copies of this language for the two components, and take disjoint
-tagged copies of their element and sequence domains. Component
-structures below mean reducts to their respective copied languages,
-renamed back when compared. Let $\mathcal{I}$
+L(\Lang{L})$ for a finite !!{language}~$\Lang{L}$. By the Renaming
+Property, we can moreover use new symbols in place of those
+of~$\Lang{L}$ in~$\Struct{N}$, so that $\Struct{M}$ and~$\Struct{N}$ can
+be parts of a single !!{structure} even if $\Lang{L}$ contains
+constants. (When we compare $\Struct{N}$ with~$\Struct{M}$, we go back
+to the original symbols.) Let $\mathcal{I}$
 be a set of partial isomorphisms between $\Struct{M}$ and
 $\Struct{N}$, and with no loss of generality also assume that if $p
 \in \mathcal{I}$ and $q \subseteq p$ then also $q \in \mathcal{I}$.
@@ -79,13 +80,14 @@ Define $\Domain{N}^{<\omega}$, $S'$, $T'$, $P'$, $Q'$ and
 $\Struct{N}^*$ analogously. Since by hypothesis $\Struct{M} \simeq_p
 \Struct{N}$, there is a relation $I$ between $\Domain{M}^{<\omega}$
 and $\Domain{N}^{<\omega}$ such that $I(\mathbf{a}, \mathbf{b})$
-holds if and only if the map induced by the paired entries of
-$\mathbf{a}$ and $\mathbf{b}$ belongs to~$\mathcal{I}$. It is this
-family of maps that satisfies the back-and-forth condition of
+holds if and only if $\mathbf{a}$ and $\mathbf{b}$ have the same length
+and the map taking the elements of~$\mathbf{a}$ to the corresponding
+elements of~$\mathbf{b}$ is in~$\mathcal{I}$, which satisfies the
+back-and-forth condition of
 \olref[bas][pis]{defn:partialisom}.  Now, let $\Struct{A}$ be the
 !!{structure} whose !!{domain} is the union of the !!{domain}s of
 $\Struct{M}^*$ and $\Struct{N}^*$, having $\Struct{M}^*$ and
-$\Struct{N}^*$ as sub!!{structure}s of the corresponding reducts, in the !!{language} with one extra
+$\Struct{N}^*$ as sub!!{structure}s, in the !!{language} with one extra
 binary !!{predicate}~$R$ interpreted by the relation~$I$ and
 !!{predicate}s denoting the !!{domain}s $\Domain{M}^*$
 and~$\Domain{N}^*$.
@@ -119,7 +121,7 @@ Property), as well as a \emph{first-order} !!{sentence} $!D_2$ true in
 $\Struct{A}$ saying that $\Struct{M} \simeq_p \Struct{N}$ via the
 partial isomorphism~$I$. By the L\"owenheim--Skolem Property, $!D_1$
 and $!D_2$ are jointly true in !!a{enumerable} model $\Struct{A}_0$
-containing partially isomorphic component reducts $\Struct{M}_0$ and
+containing partially isomorphic sub!!{structure}s $\Struct{M}_0$ and
 $\Struct{N}_0$ such that $\Struct{M}_0 \models_L !E$ and $\Struct{N}_0
 \not\models_L !E$. But !!{enumerable} partially isomorphic !!{structure}s are
 in fact isomorphic by \olref[bas][pis]{thm:p-isom1}, contradicting the
