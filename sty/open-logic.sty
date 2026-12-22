@@ -428,3 +428,64 @@
   \centerline{%
     \IfFileExists{#2}{\includegraphics[width=#1]{#2}}
     {\includegraphics[width=#1]{\olpath/#2}}}}
+
+% A page that ends just before a section heading is not stretched to the
+% full height when more than three lines are missing there: it ends
+% short. (A heading that cannot stay at the foot of a page moves to the
+% next page with what follows it, and the page it leaves was stretched
+% by the height of the lines it left.) Page breaks stay where they are.
+% Only where pages are set to the full height (\flushbottom).
+% A page ends just before a heading when it was broken at the penalty
+% of a heading, or when the title of a heading was about to be set and
+% is not on the page: each heading counts itself after its penalty and
+% its space, and leaves its number in a mark in the first paragraph
+% that begins after that in the text itself, which is the paragraph of
+% its title. (The penalty alone does not tell: after a frame the page
+% is broken at the space after the frame, before the penalty of the
+% heading.) Needs the hooks of LaTeX 2021-06; with an older LaTeX
+% nothing changes.
+\makeatletter
+\newif\ifol@shortpages
+\newif\ifol@shortpage
+\newif\ifol@headingbegun
+\newif\ifol@headingmark
+\newdimen\ol@shortpagemin
+\newcount\ol@headings
+\newmarks\ol@headingmarks
+\def\ol@shortpagetop{%
+  \global\ol@shortpagefalse
+  \@tempswafalse
+  \ifnum\outputpenalty=\@secpenalty \@tempswatrue \fi
+  \ifnum 0\botmarks\ol@headingmarks<\ol@headings \@tempswatrue \fi
+  \if@tempswa
+    \begingroup
+      \setbox\@tempboxa\vbox{\unvcopy\@outputbox}%
+      \dimen@\@colht \advance\dimen@-\ht\@tempboxa
+      \ifdim\dimen@>\ol@shortpagemin \global\ol@shortpagetrue \fi
+    \endgroup
+  \fi}
+\def\ol@shortpagebottom{\ifol@shortpage \vskip\z@\@plus.0001fil \fi}
+\def\ol@headingbegin{%
+  \ifol@shortpages \ifvmode \ifinner\else
+    \global\advance\ol@headings\@ne \global\ol@headingbeguntrue
+  \fi\fi\fi}
+\@ifl@t@r\fmtversion{2021/06/01}{%
+  \AddToHook{cmd/@sect/before}{\ol@headingbegin}%
+  \AddToHook{cmd/@ssect/before}{\ol@headingbegin}%
+  \AddToHook{cmd/M@sect/before}{\ol@headingbegin}%
+  \AddToHook{para/before}{%
+    \ifol@headingbegun \ifinner\else
+      \global\ol@headingbegunfalse \global\ol@headingmarktrue \fi\fi}%
+  \AddToHook{para/begin}{%
+    \ifol@headingmark \global\ol@headingmarkfalse
+      \marks\ol@headingmarks{\the\ol@headings}\fi}%
+  \AtBeginDocument{%
+    \ifx\@textbottom\relax
+      \ol@shortpagestrue
+      \ol@shortpagemin=3\baselineskip
+      \expandafter\def\expandafter\@texttop\expandafter{%
+        \@texttop\ol@shortpagetop}%
+      \def\@textbottom{\ol@shortpagebottom}%
+    \fi}%
+}{}
+\makeatother
