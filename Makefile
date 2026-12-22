@@ -32,6 +32,12 @@ textbooks: FORCE_MAKE
 		make -C $$text all index.html;\
 	done
 
+# get and build the translations listed in locale/repositories.tsv
+locales: FORCE_MAKE
+	misc/locales get
+	misc/locales build
+	misc/locales readme
+
 open-logic-config.pdf: open-logic-config.sty
 	grep -e "^%" -e "^$$" open-logic-config.sty | cut --bytes=3-|pandoc -f markdown -M date="`git log --format=format:"%ad %h" --date=short -1 open-logic-config.sty`" -o open-logic-config.pdf
 
