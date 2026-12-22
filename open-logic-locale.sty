@@ -42,6 +42,40 @@
 \setlocalecaption{english}{editorialboard}{Editorial Board}
 \setlocalecaption{english}{contributors}{Contributors}
 
+% Words printed in the bibliography, by `bib/natbib-oup.bst` and in
+% `bib/open-logic.bib`. The ones with a capital are for the beginning of
+% a sentence. `bibcomma` is the comma before `and` after three or more
+% names; leave it empty if there is none in your language.
+
+\setlocalecaption{english}{biband}{and}
+\setlocalecaption{english}{bibcomma}{,}
+\setlocalecaption{english}{bibetal}{et~al.}
+\setlocalecaption{english}{bibeditor}{ed.}
+\setlocalecaption{english}{bibeditors}{eds.}
+\setlocalecaption{english}{bibedby}{edited by}
+\setlocalecaption{english}{bibedition}{ed.}
+\setlocalecaption{english}{bibvolume}{vol.}
+\setlocalecaption{english}{bibVolume}{Vol.}
+\setlocalecaption{english}{bibnumber}{no.}
+\setlocalecaption{english}{bibNumber}{No.}
+\setlocalecaption{english}{bibchapter}{chap.}
+\setlocalecaption{english}{bibof}{of}
+\setlocalecaption{english}{bibin}{in}
+\setlocalecaption{english}{bibIn}{In}
+\setlocalecaption{english}{bibtechrep}{Tech. Rep.}
+\setlocalecaption{english}{bibmthesis}{Master's thesis}
+\setlocalecaption{english}{bibphdthesis}{Ph.D. thesis}
+\setlocalecaption{english}{bibdissertation}{Dissertation}
+\setlocalecaption{english}{bibnodate}{n.d.}
+\setlocalecaption{english}{bibcorrectedreprint}{Corrected reprint}
+\setlocalecaption{english}{bibaudiorecording}{Audio Recording}
+\setlocalecaption{english}{bibaudiobooks}{Collection of public domain audiobooks}
+\setlocalecaption{english}{bibinterview}{Interview}
+\setlocalecaption{english}{bibmotionpicture}{Motion picture}
+\setlocalecaption{english}{bibpodcast}{Podcast audio}
+\setlocalecaption{english}{bibvideointerview}{Video Interview}
+\setlocalecaption{english}{bibvideolecture}{Video Lecture}
+
 % These are the names of the environments that `\cref` adds
 % automatically. `thmtools` should do that as well, but sometimes it
 % doesn't work, and it can't do it automatically in languages other
@@ -104,6 +138,29 @@
     name-sg = p.,
     Name-pl = pp.,
     name-pl = pp.}
+
+% `\bibword{name}{English}` prints the word `\bib<name>name` set above.
+% BibTeX looks at the English word to see if it ends in a period, so if
+% it does, the translation should as well. In a language that does not
+% have the word, the English word is printed.
+
+\newcommand*{\bibword}[2]{\expandafter\ifx\csname bib#1name\endcsname\relax
+  #2\else\csname bib#1name\endcsname\fi}
+
+% Phrases in the notes in `bib/open-logic.bib`; the argument is the
+% reference to the other work. `\bibordinal` is for editions. In a
+% translation, change `\newcommand` to `\renewcommand`.
+
+\newcommand*{\bibtranslationin}[1]{English translation in #1}
+\newcommand*{\bibtranslatedin}[1]{Translation in #1}
+\newcommand*{\bibreprintedin}[1]{Reprinted and translated in #1}
+\newcommand*{\bibcorrectedreprintof}[1]{Corrected reprint of #1}
+\newcommand*{\bibordinal}[1]{\ifcase#1\or 1st\or 2nd\or 3rd\else #1th\fi}
+
+% The bibliography style; a translation can use its own, e.g.,
+% `\renewcommand*{\olbibstyle}{\olpath/locale/fr/bib/natbib-oup-fr}`
+
+\newcommand*{\olbibstyle}{\olpath/bib/natbib-oup}
 
 % Boilerplate texts for licenses, etc. You can customize these for
 % your translation. In that case, change each `\newcommand` to

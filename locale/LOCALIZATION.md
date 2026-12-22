@@ -46,6 +46,10 @@ according to the instructions at the top of those files. That is:
   ```
   before `\input{\olpath/open-logic.sty}`
 - Translate the English texts in `locale/eo/open-logic-locale.sty`.
+  These include the words printed in the bibliography, so that a
+  translation can use `bib/open-logic.bib` and `bib/natbib-oup.bst` as
+  they are. If your language needs a bibliography style of its own, set
+  `\olbibstyle` in the same file.
 - Put in `locale/eo/open-logic-config.sty` any redefinitions of tokens
   and commands, e.g., things like
   ```

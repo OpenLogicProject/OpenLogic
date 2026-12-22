@@ -200,39 +200,54 @@ FUNCTION {space.word}
 { " " swap$ * " " * }
  % Here are the language-specific definitions for explicit words.
  % Each function has a name bbl.xxx where xxx is the English word.
+ % \bibword{xxx}{English word} prints the word given in the localization
+ % file, or else the English word, see open-logic-locale.sty. The functions
+ % bbl.xxx.cap are for the beginning of a sentence.
  % The language selected here is ENGLISH
 FUNCTION {bbl.and}
-{ "and"}
+{ "\bibword{and}{and}" }
+
+FUNCTION {bbl.comma}
+{ "\bibword{comma}{,}" }
 
 FUNCTION {bbl.etal}
-{ "et~al." }
+{ "\bibword{etal}{et~al.}" }
 
 FUNCTION {bbl.editors}
-{ "eds." }
+{ "\bibword{editors}{eds.}" }
 
 FUNCTION {bbl.editor}
-{ "ed." }
+{ "\bibword{editor}{ed.}" }
 
 FUNCTION {bbl.edby}
-{ "edited by" }
+{ "\bibword{edby}{edited by}" }
 
 FUNCTION {bbl.edition}
-{ "ed." }
+{ "\bibword{edition}{ed.}" }
 
 FUNCTION {bbl.volume}
-{ "vol." }
+{ "\bibword{volume}{vol.}" }
 
 FUNCTION {bbl.of}
-{ "of" }
+{ "\bibword{of}{of}" }
 
 FUNCTION {bbl.number}
-{ "no." }
+{ "\bibword{number}{no.}" }
 
 FUNCTION {bbl.nr}
-{ "no." }
+{ "\bibword{number}{no.}" }
 
 FUNCTION {bbl.in}
-{ "in" }
+{ "\bibword{in}{in}" }
+
+FUNCTION {bbl.in.cap}
+{ "\bibword{In}{In}" }
+
+FUNCTION {bbl.number.cap}
+{ "\bibword{Number}{No.}" }
+
+FUNCTION {bbl.volume.cap}
+{ "\bibword{Volume}{Vol.}" }
 
 FUNCTION {bbl.pages}
 { "" }
@@ -241,16 +256,16 @@ FUNCTION {bbl.page}
 { "" }
 
 FUNCTION {bbl.chapter}
-{ "chap." }
+{ "\bibword{chapter}{chap.}" }
 
 FUNCTION {bbl.techrep}
-{ "Tech. Rep." }
+{ "\bibword{techrep}{Tech. Rep.}" }
 
 FUNCTION {bbl.mthesis}
-{ "Master's thesis" }
+{ "\bibword{mthesis}{Master's thesis}" }
 
 FUNCTION {bbl.phdthesis}
-{ "Ph.D. thesis" }
+{ "\bibword{phdthesis}{Ph.D. thesis}" }
 
 MACRO {jan} {"Jan."}
 
@@ -385,7 +400,7 @@ FUNCTION {format.names}
             { ", " * t * }
             {
               numnames #2 >
-                { "," * }
+                { bbl.comma * }
                 'skip$
               if$
               s nameptr "{ll}" format.name$ duplicate$ "others" =
@@ -433,7 +448,7 @@ FUNCTION {format.names.ed}
             { ", " * t * }
             {
               numnames #2 >
-                { "," * }
+                { bbl.comma * }
                 'skip$
               if$
               s nameptr "{ll}" format.name$ duplicate$ "others" =
@@ -535,7 +550,7 @@ FUNCTION {format.full.names}
                 }
                 {
                   numnames #2 >
-                    { "," * }
+                    { bbl.comma * }
                     'skip$
                   if$
                   bbl.and
@@ -646,7 +661,7 @@ FUNCTION {n.dashify}
 }
 
 FUNCTION {word.in}
-{ bbl.in capitalize
+{ bbl.in.cap
   " " * }
 
 FUNCTION {format.date}
@@ -697,7 +712,7 @@ FUNCTION {format.number.series}
             { number "number" bibinfo.check }
         { output.state mid.sentence =
             { bbl.number }
-            { bbl.number capitalize }
+            { bbl.number.cap }
           if$
           number tie.or.space.prefix "number" bibinfo.check * *
           bbl.in space.word *
@@ -862,8 +877,7 @@ FUNCTION {format.book.crossref}
     { "empty volume in " cite$ * "'s crossref of " * crossref * warning$
       pop$ word.in
     }
-    { bbl.volume
-      capitalize
+    { bbl.volume.cap
       swap$ tie.or.space.prefix "volume" bibinfo.check * * bbl.of space.word *
     }
   if$
