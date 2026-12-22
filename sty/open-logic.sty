@@ -166,6 +166,234 @@
 % references
 % cleveref must be loaded after hyperref
 
+% End-of-proof mark after an aligned display (align*): the mark is the
+% tag of the last row and stands at the right edge of the text; when
+% that row leaves no room for it, it stands one line lower. (amsthm
+% places it with its code for gather, which in align sets it beyond the
+% right edge when the display is nearly as wide as the text.)
+\makeatletter
+\def\ol@align@qed{%
+  \ifmeasuring@ \tag*{\qedsymbol}%
+  \else \let\math@cr@@@\ol@align@qed@tag
+  \fi}
+\def\ol@align@qed@tag{%
+  \global\tag@true \nonumber
+  \global\advance\row@\@ne
+  \add@amps\maxfields@
+  \omit
+  \kern-\alignsep@
+  \setboxz@h{\@lign\strut@{\qedsymbol}}%
+  \ol@align@qed@room
+  \place@tag
+  \ifst@rred\else\global\@eqnswtrue\fi
+  \global\lineht@\z@
+  \cr}
+\def\ol@align@qed@room{%
+  \iftagsleft@\else
+    \ifdim\tag@width\row@>\z@\else
+      \begingroup
+        \column@\z@ \@tempdimb\z@ \@tempdimc\z@
+        \edef\@tempb{\fieldlengths@\row@}%
+        \@for\@tempa:=\@tempb\do{\advance\column@\@ne \x@rcalc@width}%
+        \advance\column@\m@ne \divide\column@\tw@
+        \dimen@\eqnshift@
+        \advance\dimen@\@tempdimc
+        \advance\dimen@\column@\alignsep@
+        \advance\dimen@\mintagsep\relax
+        \advance\dimen@\wdz@
+        \ifdim\dimen@>\displaywidth \aftergroup\ol@align@qed@lower \fi
+      \endgroup
+    \fi
+  \fi}
+\def\ol@align@qed@lower{\def\shift@tag##1{1}}
+% Nothing is changed when amsthm does not place this mark as it does in
+% v2.20.6, or when a command of amsmath used above is not defined.
+\def\ol@amsthm@align@qed{%
+  \ifmeasuring@ \tag*{\qedsymbol}%
+  \else \let\math@cr@@@\qed@tag
+  \fi}
+\@tempswatrue
+\expandafter\ifx\csname align*@qed\endcsname\align@qed\else\@tempswafalse\fi
+\ifx\align@qed\ol@amsthm@align@qed\else\@tempswafalse\fi
+\@for\ol@tempa:=place@tag,add@amps,x@rcalc@width,fieldlengths@,tag@width,%
+    shift@tag,maxfields@,alignsep@,eqnshift@,mintagsep\do{%
+  \@ifundefined{\ol@tempa}{\@tempswafalse}{}}
+\if@tempswa
+  \expandafter\let\csname align*@qed\endcsname\ol@align@qed
+\fi
+\makeatother
+
+% End-of-proof mark when the last paragraph of a proof is already closed
+% at the end of the proof (a list item or a line of text followed by an
+% empty line, a centred tableau): the mark is set at the end of that
+% paragraph, not on a line of its own, and not at a display earlier in
+% the proof. As keytheorems does for displays and lists, the place is
+% written to the .aux file and used on the next run. Beside a centred
+% tableau the mark stands at the right edge of the text, at the foot of
+% the tableau, if there is room for it. Paragraphs of boxes, floats,
+% notes and page heads are not counted. Nothing is changed when
+% keytheorems does not check the end of a proof as it does in v0.4.2.
+\makeatletter
+\ExplSyntaxOn
+\cs_new_protected:Npn \__ol_qed_checkend_expected:
+  {
+    \mode_if_horizontal:TF
+      {
+        \dim_compare:nNnF { \lastskip } > { 0pt }
+          {
+            \__keythms_thmmarks_record:
+          }
+      }
+      {
+        \__keythms_thmmarks_record:
+      }
+  }
+\bool_lazy_all:nT
+  {
+    {
+      \cs_if_eq_p:NN \__keythms_thmmarks_checkend:
+        \__ol_qed_checkend_expected:
+    }
+    { \int_if_exist_p:N \g__keythms_thmmarks_absthm_int }
+    { \int_if_exist_p:N \g__keythms_thmmarks_envwithin_int }
+    { \cs_if_exist_p:N \KeythmsDeclareEndmark }
+  }
+  {
+    \bool_new:N \l__ol_qed_flow_bool
+    \bool_new:N \g__ol_qed_own_bool
+    \int_new:N \g__ol_qed_thm_int
+    \int_new:N \g__ol_qed_par_int
+    \int_new:N \g__ol_qed_env_int
+    \int_new:N \g__ol_qed_display_int
+    \hook_gput_code:nnn { env/proof/begin } { open-logic }
+      {
+        \bool_set_true:N \l__ol_qed_flow_bool
+        \bool_gset_false:N \g__ol_qed_own_bool
+        \int_gset_eq:NN \g__ol_qed_thm_int \g__keythms_thmmarks_absthm_int
+        \int_gzero:N \g__ol_qed_par_int
+        \int_gzero:N \g__ol_qed_env_int
+        \int_gset:Nn \g__ol_qed_display_int { -1 }
+      }
+    \hook_gset_rule:nnnn { env/proof/begin } { open-logic } { after }
+      { keytheorems }
+    \tl_gput_right:Nn \@arrayparboxrestore
+      { \bool_set_false:N \l__ol_qed_flow_bool }
+    \clist_map_inline:nn
+      {
+        equation*, multline*, gather*, align*,
+        equation, multline, gather, align, alignat
+      }
+      {
+        \hook_gput_code:nnn { env/#1/end } { open-logic }
+          {
+            \int_gset_eq:NN \g__ol_qed_display_int
+              \g__keythms_thmmarks_envwithin_int
+          }
+        \hook_gset_rule:nnnn { env/#1/end } { open-logic } { after }
+          { keytheorems }
+      }
+    \hook_gput_code:nnn { para/end } { open-logic }
+      { \bool_if:NT \l__ol_qed_flow_bool { \__ol_qed_par: } }
+    \cs_new_protected:Npn \__ol_qed_par:
+      {
+        \int_gincr:N \g__ol_qed_par_int
+        \bool_gset:Nn \g__ol_qed_own_bool
+          {
+            \int_compare_p:nNn { \tex_lastnodetype:D } > { -1 }
+            &&
+            (
+              \int_compare_p:nNn
+                { \g__ol_qed_env_int } = { \g__keythms_thmmarks_envwithin_int }
+              ||
+              \int_compare_p:nNn
+                { \g__ol_qed_display_int }
+                = { \g__keythms_thmmarks_envwithin_int }
+            )
+          }
+        \int_gset_eq:NN \g__ol_qed_env_int \g__keythms_thmmarks_envwithin_int
+        \bool_if:NT \g__ol_qed_own_bool
+          {
+            \cs_if_exist:cT
+              {
+                keythms_thmmark
+                _ \int_use:N \g__keythms_thmmarks_absthm_int
+                _p \int_use:N \g__ol_qed_par_int
+              }
+              { \__ol_qed_place: }
+          }
+      }
+    \cs_new_protected:Npn \__ol_qed_place:
+      {
+        \int_compare:nNnTF { \tex_gluestretchorder:D \tex_leftskip:D } > { 0 }
+          {
+            \bool_lazy_or:nnT
+              { \int_compare_p:nNn { \tex_lastnodetype:D } = { 1 } }
+              { \int_compare_p:nNn { \tex_lastnodetype:D } = { 2 } }
+              {
+                \box_set_to_last:N \l_tmpa_box
+                \hbox_set:Nn \l_tmpb_box { \quad \qedsymbol }
+                \dim_compare:nNnTF
+                  { \box_wd:N \l_tmpa_box + 2 \box_wd:N \l_tmpb_box }
+                  > { \linewidth }
+                  { \box_use_drop:N \l_tmpa_box }
+                  {
+                    \dim_set:Nn \l_tmpa_dim
+                      {
+                        \dim_max:nn { 0pt }
+                          { \box_dp:N \l_tmpa_box - \box_dp:N \strutbox }
+                      }
+                    \box_use_drop:N \l_tmpa_box
+                    \tex_hfil:D
+                    \hbox_overlap_left:n
+                      {
+                        \box_move_down:nn { \l_tmpa_dim }
+                          { \hbox:n { \qedhere } }
+                      }
+                    \tex_hfilneg:D
+                  }
+              }
+          }
+          {
+            \qedhere
+            \dim_compare:nNnT
+              { \linewidth + \@totalleftmargin } < { \hsize }
+              {
+                \skip_horizontal:n
+                  { \linewidth + \@totalleftmargin - \hsize }
+                \hbox_to_zero:n { }
+              }
+          }
+      }
+    \cs_new_eq:NN \__ol_qed_checkend: \__keythms_thmmarks_checkend:
+    \cs_set_protected:Npn \__keythms_thmmarks_checkend:
+      {
+        \bool_lazy_all:nTF
+          {
+            { \mode_if_vertical_p: }
+            { \g__ol_qed_own_bool }
+            {
+              \int_compare_p:nNn
+                { \g__ol_qed_thm_int } = { \g__keythms_thmmarks_absthm_int }
+            }
+            {
+              \int_compare_p:nNn
+                { \g__ol_qed_env_int } = { \g__keythms_thmmarks_envwithin_int }
+            }
+          }
+          {
+            \iow_now:Ne \@auxout
+              {
+                \token_to_str:N \KeythmsDeclareEndmark
+                  { \int_use:N \g__keythms_thmmarks_absthm_int }
+                  { p \int_use:N \g__ol_qed_par_int }
+              }
+          }
+          { \__ol_qed_checkend: }
+      }
+  }
+\ExplSyntaxOff
+\makeatother
+
 % The cross-reference package can use a language different from Babel.
 % A localization may define \olreferencelanguage before loading this package.
 \ifdefined\ollanguage
