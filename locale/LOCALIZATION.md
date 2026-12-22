@@ -8,6 +8,10 @@ would live in `locale/fr/`.
 
 Existing localizations are listed in the
 [README](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/README.md).
+`misc/locales get`, run in the main directory, clones those listed in
+`locale/repositories.tsv` into `locale/`, or updates them, and
+`misc/locales build` compiles them; `make locales` does both. To add one,
+put a line in `locale/repositories.tsv` and an entry in the README.
 
 Assuming you're in the main directory of your local `OpenLogic` tree:
 To start a new localization, navigate to `locale/` and create a new
