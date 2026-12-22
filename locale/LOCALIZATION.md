@@ -156,6 +156,48 @@ distinguished. The `INDEX.md` file can be used to produce an index web
 page for the OLP builds site. You don't need it unless you want your
 translation to be included there.
 
+## Bibliography
+
+The bibliography is made with `biblatex`, which already has words like
+"and", "pp.", or "edition" for many languages. If it has a file for your
+language, you only have to translate the words of our own notes, in
+`locale/eo/open-logic-locale.sty`. All of them are listed in
+`sty/open-logic.sty`:
+```
+\DefineBibliographyStrings{esperanto}{%
+  interview = {intervjuo},
+  englishtranslationin = {angla traduko en},
+  ...}
+```
+`biblatex` capitalizes them at the beginning of a sentence.
+
+If `biblatex` has no file for your language, it prints the English words
+(or only the names of its strings), and the log says `Language
+'esperanto' not supported`. In that case, put the first line below before
+the others, and translate as many of `biblatex`'s own words as you need:
+```
+\DeclareLanguageMapping{esperanto}{british}
+\DefineBibliographyStrings{esperanto}{%
+  and = {kaj}, andothers = {k. a.}, in = {en}, page = {p.}, pages = {p.},
+  volume = {vol.}, jourvol = {vol.}, number = {n-ro}, edition = {eld.},
+  editor = {red.}, editors = {red.}, byeditor = {red.}, nodate = {s. d.}}
+```
+(It has to be `british`: `biblatex` reads each of its files only once, and
+`english` belongs to the English text.)
+
+Bibliography entries of your own go in `locale/eo/bib/open-logic-eo.bib`.
+If an entry has the same key as one in `bib/open-logic.bib`, it replaces
+it. If a work has been translated into your language, you can add the
+translation with a key ending in `-eo` and have it printed together with
+the original whenever the original is cited. Put this in
+`open-logic-locale.sty`, with the keys of the originals:
+```
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{
+  \step[fieldsource=entrykey, match=\regexp{\A(Frege1884|Godel1931)\Z}, final]
+  \step[fieldset=related, fieldvalue={$1-eo}]
+  \step[fieldset=relatedtype, fieldvalue={translationas}]}}}
+```
+
 ## Tokens and grammatical agreement
 
 In English, only the indefinite article depends on a token: `!!a{formula}`

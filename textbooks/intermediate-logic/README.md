@@ -19,7 +19,7 @@ Inside `textbooks/intermediate-logic`, you can now compile:
 # pdflatex il-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex il-screen` for the bibliography.)
+do `biber il-screen` for the bibliography.)
 
 The file `il-screen.tex` produces a color version of the text with
 smaller margins for screen reading. `il-print` produces a

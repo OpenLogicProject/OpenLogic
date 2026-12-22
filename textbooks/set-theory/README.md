@@ -36,7 +36,7 @@ Inside `textbooks/set-theory`, you can now compile:
 # pdflatex settheory-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex settheory-screen` for the bibliography.)
+do `biber settheory-screen` for the bibliography.)
 
 The file `settheory-screen.tex` produces a color version of the text
 with smaller margins for screen reading.

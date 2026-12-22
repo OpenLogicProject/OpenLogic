@@ -69,7 +69,7 @@ Inside `courses/sets-logic-computation/`, you can now compile:
 # pdflatex slc-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `makeglossaries slc-screen` to get the glossary, and `bibtex
+do `makeglossaries slc-screen` to get the glossary, and `biber
 slc-screen` for the bibliography.)
 
 The file `slc-screen.tex` produces a color version of the text
