@@ -13,18 +13,20 @@
 \begin{lem}\ollabel{lem:one-par}
   If $M \bredone M'$, then $M \bredpar M'$.
 \end{lem}
-\begin{proof}
-Induct on the compatible one-step contraction derivation. In the
-root-redex case, $M$ is
+\begin{proof} By induction on the !!{derivation} of $M \bredone M'$. If
+  $M$ itself is the redex that is contracted, then $M$ is
     $(\lambd[x][N])Q$, $M'$ is $\Subst{N}{Q}{x}$, for some
     $x$, $N$, and~$Q$. Since $N \bredpar N$ and $Q \bredpar Q$ by
     \olref[pb]{thm:refl}, we immediately have $(\lambd[x][N])Q
     \bredpar \Subst{N}{Q}{x}$ by \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar4}.
-For a contraction inside an abstraction, lift the induction
-hypothesis by \olref[pb]{defn:bredpar2}. For a contraction in either
-child of an application, combine the induction hypothesis with
-\olref[pb]{thm:refl} on the unchanged child and use
-\olref[pb]{defn:bredpar3}.
+      If $M$ is $\lambd[x][N]$ and $M'$ is $\lambd[x][N']$ with $N
+      \bredone N'$, then $N \bredpar N'$ by induction hypothesis, and so
+      $M \bredpar M'$ by \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar2}.
+      If $M$ is $PQ$ and $M'$ is $P'Q$ with $P \bredone P'$, then $P
+      \bredpar P'$ by induction hypothesis and $Q \bredpar Q$ by
+      \olref[pb]{thm:refl}, and so $M \bredpar M'$ by
+      \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar3}; similarly if $M'$
+      is $PQ'$ with $Q \bredone Q'$.
 \end{proof}
 
 \begin{lem}\ollabel{lem:par-red}

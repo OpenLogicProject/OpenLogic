@@ -52,13 +52,12 @@ term representing the factorial function, then the term
 \]
 applied to the term $f$, i.e., $\fn{Fac}'\,f$, also represents the
 factorial function.  That is, if we regard $\fn{Fac}'$ as a function
-accepting a numerical-function representative and returning another
-one, $\fn{Fac'}\,f$ agrees with $f$ on Church-numeral inputs whenever
-$f$ represents factorial. This numerical agreement does not by itself
-imply $\beta$-equivalence of the terms. A term~$f$ satisfying the
-stronger equation $\fn{Fac}'\,f\equal[\beta]f$ is called a
-\emph{fixpoint} of $\fn{Fac}'$. The construction below supplies such
-a fixpoint and proves that it represents factorial.
+accepting a function and returning a function, the value of
+$\fn{Fac'}\, f$ is the factorial function, provided $f$ is. A
+term~$f$ with the property that $\fn{Fac}' \, f \equal[\beta] f$ is called
+a \emph{fixpoint} of $\fn{Fac}'$. Any fixpoint~$f$ of~$\fn{Fac}'$
+represents the factorial function, since $f\,\num 0 \equal[\beta] \num 1$
+and $f\,\num{n+1} \equal[\beta] \fn{Mult}\,\num{n+1}\,(f\,\num n)$.
 
 There are terms in the lambda calculus that compute the fixpoints of a
 given term, and these terms can then be used to turn a term like
@@ -95,8 +94,8 @@ Of course, since $Yg$ contains a redex, the reduction can continue indefinitely:
     &\red g(g (g (Y g)))\\
     &\ldots
 \end{align*}
-So we can think of $Yg$ as an indefinitely repeated nesting of
-applications of~$g$. If we apply~$g$ to it one additional time, we---so to
+So we can think of $Yg$ as $g$ applied infinitely many
+times. If we apply~$g$ to it one additional time, we---so to
 speak---aren't doing anything extra; $g$~applied to~$g$ applied
 infinitely many times to~$Yg$ is still $g$~applied to~$Yg$ infinitely
 many times.

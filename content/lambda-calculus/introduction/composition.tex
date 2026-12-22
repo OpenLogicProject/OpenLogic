@@ -14,9 +14,8 @@ The !!{lambda definable} functions are closed under composition.
 \end{lem}
 
 \begin{proof}
-We first prove this for total component functions. The general
-partial case follows from the independent computability equivalence
-completed in \olref[min]{sec}.
+We first prove this for total functions; the case where some of the
+functions are partial is dealt with at the end of \olref[min]{sec}.
 Suppose $f$ is defined by composition from $h$, $g_0,$
 \dots,~$g_{k-1}$. Assuming $h$, $g_0$, \dots,~$g_{k-1}$ are
 !!{lambda defined} by $H$, $G_0$, \dots,~$G_{k-1}$,
@@ -27,10 +26,10 @@ F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
 \dots, G_{k-1}(x_0, \dots, x_{l-1})).
 \]
 In other words, the language of the lambda calculus is well suited to
-represent composition for total components. For partial components
-this term alone need not work: a constant-zero outer term can erase
-a nonnormalizing inner term, although strict numeric composition is
-then undefined.
+represent composition. (For partial functions, the term~$F$ need not
+work: if $H$ is $\lambd[z][\num 0]$, for instance, then
+$F(\num{n_0}, \dots, \num{n_{l-1}})$ reduces to~$\num 0$ even if
+$g_0(n_0, \dots, n_{l-1})$ is undefined.)
 \end{proof}
 
 \end{document}

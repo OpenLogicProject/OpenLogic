@@ -18,10 +18,8 @@ Then $g$ is !!{lambda definable}.
 \end{lem}
 
 \begin{proof}
-First assume that $f$ is total; the arbitrary partial case is proved
-at the end. Choose its representative closed, replacing any free
-variables by closed terms; since every numeric input reduces to a
-closed numeral, this preserves all required values.
+First suppose that $f$ is total; the case where $f$ is partial is dealt
+with at the end.
 The idea is roughly as follows. Given $x$, we will use the fixed-point
 lambda term $Y$ to define a function $h_x(n)$ which searches for a~$y$
 starting at~$n$; then $g(x)$ is just $h_x(0)$. The function~$h_x$ can
@@ -35,15 +33,17 @@ h_x(n+1) & \text{otherwise.}
 \]
 
 Here are the details. By hypothesis, $f$ is
-!!{lambda defined} by some term $F$. Remember that we also have a lambda
+!!{lambda defined} by some term $F$. We may assume that $F$ is closed,
+since replacing its free variables by closed terms yields a term that
+also !!{lambda define}s~$f$. Remember that we also have a lambda
 term~$D$, such that $D(M, N, \bar{0}) \red M$ and $D(M, N, \bar{1})
 \red N$. Fixing $x$ for the moment, to !!{lambda define} $h_x$ we want to
 find a term~$H$ (depending on~$x$) satisfying
 \[
 H(\num{n}) \equiv D(\num{n}, H(\fn{Succ}(\num{n})), F(x, \num{n})).
 \]
-Use Turing's fixed-point term~$Y$ from \olref[fix]{sec}, so that
-$YU\red U(YU)$. First, let $U$ be the
+We can do this using Turing's fixed-point term~$Y$ of \olref[fix]{sec},
+for which $Yg \red g(Yg)$. First, let $U$ be the
 term
 \[
 \lambd[h][\lambd[z][D(z,(h(\fn{Succ}(z))),F(x,z))]],
@@ -65,42 +65,39 @@ in the last line, the expression reduces to $\num{n}$ if $F(\num{m},
 \num{n})$ reduces to $\num{0}$, and it reduces to $H(\fn{Succ}(\num{n}))$ if
 $F(\num{m}, \num{n})$ reduces to any other numeral.
 
-To finish the total-input case, let $G$ be $\lambd[x][H(\num 0)]$.
-If the search first succeeds at $n$, finitely many unfoldings give
-$G(\num m)\red\num n$. If no candidate succeeds, leftmost-outermost
-reduction continually evaluates the next test and returns to the
-recursive call in head position. It never reaches a normal form.
-Here we use the normalization theorem: leftmost-outermost reduction
-reaches a $\beta$-normal form whenever one exists.\footnote{For a
-proof, see Andrew D. Ker, \emph{Lambda Calculus and Types} (2009),
-Theorem 3.2.3, pp.~35--36.} Thus an unsuccessful search has no normal
-form. Merely exhibiting some infinite reduction sequence would not
-suffice.
+To finish off the proof for total~$f$, let $G$ be $\lambd[x][H(\num
+0)]$. Then $G$ !!{lambda define}s~$g$; in other words, for every~$m$,
+$G(\num m)$ reduces to~$\overline {g(m)}$, if $g(m)$ is defined, and has
+no normal form otherwise. The first part follows from what we have just
+said. For the second, suppose $g(m)$ is undefined. Then each of the
+terms $F(\num m, \num n)$ reduces to a numeral other than~$\num 0$. So if
+we always reduce the leftmost redex, starting with $G(\num m)$, we pass
+through $H(\num 0)$, $H(\fn{Succ}(\num 0))$,
+$H(\fn{Succ}(\fn{Succ}(\num 0)))$, \dots{} (with $\num m$ for~$x$), and
+never reach a normal form. But if a term has a normal form, always
+reducing the leftmost redex leads to it. (We will not prove this here.)
 
-We can now complete \olref[lrp]{thm:computable-lambda}, without using
-closure under arbitrary partial composition. Let the total
-primitive recursive $r$ and $u$ be as in its proof outline, and let
-closed terms $R$ and $U_0$ represent them. With fresh variables, put
+We can now complete the proof of \olref[lrp]{thm:computable-lambda}.
+Suppose $f(\vec x) \simeq u(\umin{t}{r(\vec x, t)})$ with $r$ and~$u$
+primitive recursive, and let the closed terms $R$ and~$V$ !!{lambda
+define} $r$ and~$u$. As we saw in \olref[com]{sec}, it need not work
+to apply $V$ to the result of the search. Instead, we let the search
+return $u(t)$ in place of~$t$: let $L$ be $YQ$, where $Q$ is the term
 \[
- Q=\lambd[h][\lambd[n][\lambd[\vec x][
- D(U_0(n),h(\fn{Succ}(n),\vec x),R(\vec x,n))]]],
- \qquad L=YQ.
+\lambd[h][\lambd[n][\lambd[\vec x][D(V(n), h(\fn{Succ}(n), \vec x),
+R(\vec x, n))]]].
 \]
-Then $\lambd[\vec x][L(\num 0,\vec x)]$ represents $f$. If the least
-successful test is $n$, the search selects $U_0(\num n)$, which
-reduces to the numeral for $u(n)$. If no test succeeds, the same
-leftmost-outermost argument gives no normal form. The decoder is
-inside the successful branch, so it cannot erase a failed search.
+Then $\lambd[\vec x][L(\num 0, \vec x)]$ !!{lambda define}s~$f$. If $t$ is
+least such that $r(\vec m, t) = 0$, then $L(\num 0, \num{\vec m})$
+reduces to $V(\num t)$, and so to~$\overline{u(t)}$. If there is no
+such~$t$, it has no normal form, for the same reason as before.
 
-Finally, for arbitrary partial lambda-definable component functions,
-\olref[cmp]{thm:lambda-computable} makes them partial computable.
-Strict composition computes every inner value before applying the
-outer function; strict primitive recursion computes the base and
-all earlier values; strict minimization tests candidates in order
-and is undefined if a required test is undefined. These are partial
-computable procedures, so the theorem just completed supplies
-lambda representatives. This proves the general partial versions
-of all three closure lemmas.
+Finally, suppose $f(x, y)$ is partial. Since it is !!{lambda definable},
+it is computable by \olref[cmp]{thm:lambda-computable}. So $g$ is
+computable as well, and hence !!{lambda definable} by
+\olref[lrp]{thm:computable-lambda}. In the same way we see that the
+!!{lambda definable} partial functions are closed under composition and
+primitive recursion, since the computable partial functions are.
 \end{proof}
 
 \end{document}

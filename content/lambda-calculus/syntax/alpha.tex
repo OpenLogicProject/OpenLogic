@@ -230,36 +230,39 @@ preserves $\alpha$-equivalence, as shown in this theorem:
 \end{thm}
 
 \begin{proof}
-Represent a term by its binding tree: application and abstraction
-nodes retain their positions; each variable leaf is labelled either
-by its free variable name or by a pointer to the nearest abstraction
-that binds it. Each allowed change of bound variable preserves this
-tree, as follows directly from its freshness and definedness
-conditions.
+  By induction on the size of~$M$:
+  \begin{enumerate}
+  \item $M$ is a variable~$z$: Exercise.
+  \item Suppose $M$ is of the form $\lambd[x][N]$.  Select a variable
+    $z$ other than $x$ and $y$ and such that $z \notin \FV{N}$ and $z
+    \notin \FV{R}$.  By inductive hypothesis, there is $N'$ such
+    that $N' \aeq N$ and $\Subst{N'}{z}{x}$ is defined. Then
+    $\lambd[x][N] \aeq \lambd[x][N']$ too, by
+    \olref{defn:aconvone}\olref{defn:aconvone1}.  Now $\lambd[x][N']
+    \aeq \lambd[z][\Subst{N'}{z}{x}]$ by
+    \olref{defn:aconvone}\olref{defn:aconvone4}.  We can do this
+    because $z \ne x$, $z \notin FV(N')$ and $\Subst{N'}{z}{x}$ is
+    defined. Since $\Subst{N'}{z}{x}$ has the same size as~$N$, there is,
+    again by inductive hypothesis, a term $P$ such that $P \aeq
+    \Subst{N'}{z}{x}$ and $\Subst{P}{R}{y}$ is defined. So $M \aeq
+    \lambd[z][P]$, and $\Subst{(\lambd[z][P])}{R}{y}$ is defined, because
+    $z \neq y$ and $z \notin FV(R)$.
 
-Conversely, terms with the same binding tree are $\alpha$-equivalent.
-For all their abstraction positions choose pairwise distinct fresh
-names, avoiding every name in either original term. In each term
-rename the binders from innermost to outermost, using the same fresh
-name at corresponding positions. Each change is allowed: inner
-binders already have distinct fresh names, so the required partial
-substitution is defined, and the new name occurs nowhere in the
-body. The resulting terms are literally identical. Reversibility
-and transitivity of $\alpha$-conversion give the claim.
-
-For existence, apply this freshening procedure to $M$, also avoiding
-$y$ and all names in $R$. Every binder of the resulting $M'$ differs
-from $y$ and is absent from $\FV{R}$. Induction on $M'$ using the
-substitution clauses now gives that $\Subst{M'}{R}{y}$ is defined.
-
-For uniqueness, defined substitution replaces exactly the free-$y$
-leaves of a binding tree by copies of the replacement's binding
-tree. Internal binding pointers remain internal, and the
-definedness conditions prevent capture of free replacement names.
-If $M''\aeq M$ and $R''\aeq R$, their respective binding trees agree.
-Thus the two defined substitutions in the theorem have the same
-binding tree. The converse characterization just proved gives
-$\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$.
+    Moreover, suppose $M'' \aeq M$, $R'' \aeq R$, and
+    $\Subst{M''}{R''}{y}$ is defined. Then $M''$ is of the form
+    $\lambd[u][P'']$. Let $v$ be a variable that does not occur in any of
+    the terms considered. Since $\lambd[z][P] \aeq \lambd[u][P'']$, also
+    $\Subst{P}{v}{z} \aeq \Subst{P''}{v}{u}$, and so
+    \begin{align*}
+      \Subst{(\lambd[z][P])}{R}{y} & = \lambd[z][\Subst{P}{R}{y}] \\
+      & \aeq \lambd[v][\Subst{\Subst{P}{v}{z}}{R}{y}] \\
+      & \aeq \lambd[v][\Subst{\Subst{P''}{v}{u}}{R''}{y}]
+      && \text{by inductive hypothesis}\\
+      & \aeq \lambd[u][\Subst{P''}{R''}{y}] \\
+      & = \Subst{(\lambd[u][P''])}{R''}{y}.
+    \end{align*}
+  \item $M$ is of the form $(PQ)$: Exercise.
+  \end{enumerate}
 \end{proof}
 
 \begin{prob}
