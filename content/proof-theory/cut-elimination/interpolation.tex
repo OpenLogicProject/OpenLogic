@@ -11,7 +11,7 @@
 \olsection{Maehara's Lemma and Craig's Interpolation Theorem}
 
 The interpolation theorem, due to William Craig, states that if $!A
-\Entails !B$ then there is !!a{formula}~$!C$ (the \emph{interpolant})
+\Entails !B$ then there is !!a{sentence}~$!C$ (the \emph{interpolant})
 such that $!A \Entails !C$ and $!C \Entails !B$. Importantly, the
 interpolant~$!C$ can be chosen so that the !!{constant}s and
 !!{predicate}s occurring in~$!C$ all occur in both~$!A$ and~$!B$. (We
@@ -88,9 +88,8 @@ then there is !!a{formula}~$!C$ in the !!{language}~$\Lang L(!C)
     both axioms, so we can pick $!C \ident !A$.
     \item $!A \in \Gamma_2$ and $!A \in \Delta_1$. Then $!A, \Gamma_1
     \Sequent \Delta_1$ and $\Gamma_2 \Sequent \Delta_2, !A$ would be 
-    axioms, but they have~$!A$ on the wrong sides. These axioms do not
-    directly supply the two sequents required for $!A$ to be an
-    interpolant. Instead, using $\RightR{\lnot}$ and $\LeftR{\lnot}$
+    axioms, but they have~$!A$ on the wrong sides. So we can't just
+    take~$!A$ as the interpolant. However, using $\RightR{\lnot}$ and $\LeftR{\lnot}$
     we can !!{prove} $\Gamma_1
     \Sequent \Delta_1, \lnot!A$ and $\lnot !A, \Gamma_2 \Sequent
     \Delta_2$.
@@ -135,9 +134,8 @@ then there is !!a{formula}~$!C$ in the !!{language}~$\Lang L(!C)
     first part we assigned the active !!{formula}~$!A$ also to the
     first part the premise. This is a choice we get to make. The
     inductive hypothesis would also apply if we assigned the active
-    formula to the other part, but then the interpolant supplied by
-    the induction hypothesis would not directly give the two
-    sequents needed below (exercise: try this construction).
+    formula to the other part, but then we would not be able to find
+    an interpolant (exercise: try it).
 
     Consider the first situation first, where $\lnot !A$~belongs
     to the first part. By inductive hypothesis, there is an
@@ -519,9 +517,7 @@ The converse is not obvious, but nevertheless holds:
 
 \begin{proof}
   Suppose $\Gamma$ implicitly defines~$R$. Let $R'$, $\Gamma'$ be as
-  above and let $\Lang L' = (\Lang L \setminus \{R\})
-  \cup \{R'\}$ be the renamed ambient language, so that
-  $\Lang L(\Gamma') \subseteq \Lang L'$. By hypothesis, we have
+  above. By hypothesis, we have
   \begin{align*}
     \Gamma, \Gamma' & 
     \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
@@ -532,22 +528,19 @@ The converse is not obvious, but nevertheless holds:
   \intertext{Apply Maehara's Lemma to}
     \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
       \maeh{\ }{R'(c_1, \dots, c_n)}
-  \intertext{to find an interpolant, which we write as $!A(c_1,\dots,c_n)$.
-  Here $!A(x_1,\dots,x_n)$ is obtained by simultaneously replacing the
-  distinguished constants $c_i$ by variables $x_i$, first renaming
-  bound variables to avoid capture. Then}
+  \intertext{to find an interpolant $!A(c_1, \dots, c_n)$, where $!A(x_1,
+  \dots, x_n)$ does not contain any of the~$c_i$, such that}
     \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
     !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
-  \intertext{have !!{proof}s. The language of the interpolant $!A(c_1,\dots,c_n)$ is contained in
-  $\bigl(\Lang L(\Gamma) \setminus \{R\}\bigr)
-  \cup \{c_1,\dots,c_n\}$. In particular, $!A$~contains neither $R$ nor $R'$.
+  \intertext{have !!{proof}s. Since $R'$ does not occur in the first part
+  and $R$ does not occur in the second, $!A$~contains neither $R$
+  nor~$R'$.
   Replace $R'$ everywhere by~$R$ in the !!{proof} of the second sequent
   to get !!a{proof} of}
     !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
   \end{align*}
-  Apply \RightR{\lif} to each direction, combine the two implications
-  using \RightR{\land} (with the usual definition of $\liff$), and
-  then apply \RightR{\lforall} successively to get !!a{proof} of
+  Apply \RightR{\lif}, \RightR{\land}, and \RightR{\lforall} to get
+  !!a{proof} of
   \[
     \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
   \]

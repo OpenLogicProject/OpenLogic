@@ -10,9 +10,7 @@
 
 \olsection{Completeness}
 
-Throughout this section, $\Gamma\Sequent\Delta$ is a finite sequent
-of equality-free first-order sentences. We now show that the proof
-search algorithm is fool-proof, i.e., if it
+We now show that the proof search algorithm is fool-proof, i.e., if it
 aborts or never halts, there is no !!{proof} of the starting
 sequent~$\Gamma \Sequent \Delta$. To do this, we define
 !!a{structure}~$\Struct M$ such that for all $!A \in \Gamma$,
@@ -25,15 +23,14 @@ no !!{proof}
 We define $\Struct{M}$ from a pair $\Theta, \Xi$ of sets of !!{formula}s and a
 set~$C$ of !!{constant}s. We obtain $\Theta, \Xi$ and~$C$ from a
 \emph{failure branch} of the failed (aborted or non-terminating) run
-of the proof search. A failure branch is a finite or infinite sequence $\Pi_n \Sequent
-\Lambda_n$ of sequents and sets of !!{constant}s~$C_n$ such that
+of the proof search. A failure branch is a (finite or infinite)
+sequence $\Pi_n \Sequent \Lambda_n$ of sequents and sets of !!{constant}s~$C_n$ such that
 $\Pi_0 \Sequent \Lambda_0$ is the end-sequent $\Gamma \Sequent
-\Delta$, and, at each nonterminal position,
-$\Pi_{n+1} \Sequent \Lambda_{n+1}$ is a premise of $\Pi_n
+\Delta$, and $\Pi_{n+1} \Sequent \Lambda_{n+1}$ is a premise of $\Pi_n
 \Sequent \Lambda_n$ generated at stage~$n+1$ for which the algorithm
 does not find !!a{proof}. Such a premise must obviously exist for
-each nonterminal position, since otherwise that search subtree
-would already have closed.
+each~$n$ (unless the algorithm aborts at $\Pi_n \Sequent \Lambda_n$),
+since otherwise the algorithm would have found !!a{proof}.
 We let $C_n$ be the set of !!{constant}s associated with~$\Pi_n
 \Sequent \Lambda_n$.
 
@@ -94,7 +91,7 @@ axiom). $\Sat{M}{R(t_1, \dots, t_m)}$ iff $R(t_1, \dots, t_m) \in
 \Theta$ by definition of~$\Struct{M}$. Together we have: if $!A \in
 \Theta$, then $\Sat{M}{!A}$.
 
-At a nonterminal position, if $!A$ is atomic and $!A \in \Pi_n$ then $!A \in \Pi_{n+1}$ and if
+If $!A$ is atomic and $!A \in \Pi_n$ then $!A \in \Pi_{n+1}$ and if
 $!A \in \Lambda_n$ then $!A \in \Lambda_{n+1}$. (This follows from the
 way the proof search algorithm generates successor sequents.) Hence,
 if $!A \in \Theta \cap \Xi$ then for some~$n$, $!A \in \Pi_n \cap
@@ -108,18 +105,19 @@ For the inductive step, assume (1) and (2) hold for all !!{formula}s
 of lower !!{depth} than~$!A$. We prove (1) and (2) for $!A$ by
 distinguishing cases.
 
-Consider a non-atomic occurrence $!A^i$ on the failure branch.
-Until it is selected, it persists in each successor sequent. The
-algorithm selects the least index among non-atomic occurrences;
-atomic occurrences with smaller indices are ignored. Each reduction
-removes its selected occurrence or reindexes its retained copy, and
-all new indices exceed the current maximum. Thus only finitely many
-eligible occurrences can precede~$i$, and no new one can precede it.
-Consequently $!A^i$ is eventually reduced. A finite failure branch
-cannot end while a non-atomic occurrence remains. In particular,
-every non-atomic formula in~$\Theta$ or~$\Xi$ is selected on the
-corresponding side at some stage. In the cases below, let $k$ denote
-the maximum index just before that reduction.
+First note that when $!A^i$ occurs in $\Pi_n \Sequent \Lambda_n$ then
+$!A^i$ also occurs in $\Pi_{n+1} \Sequent \Lambda_{n+1}$ unless $i$ is
+the smallest index of a non-atomic !!{formula} in $\Pi_n \Sequent
+\Lambda_n$. Since the smallest index of a non-atomic !!{formula}
+increases in topmost sequents added at each stage, eventually we
+reach $\Pi_n \Sequent \Lambda_n$ in which $!A^i$ occurs, and $i$ is
+the smallest index of a non-atomic !!{formula}. At stage $n+1$ the
+algorithm reduces~$!A^i$. In other words, if $!A \in \Theta$, then for
+some $n$, $\Pi_n = \Pi_n', !A^i$ and $i$ is the smallest index of a
+non-atomic !!{formula}. And if $!A \in \Xi$, then for some $n$,
+$\Lambda_n = \Lambda_n', !A^i$ and $i$~is the smallest index of a
+non-atomic !!{formula}. Below, $k$~is the maximal index of $\Pi_n
+\Sequent \Lambda_n$ for this~$n$.
 
 \begin{enumerate}
   \item $!A \in \Theta$ and $!A \ident !B \land !C$. Then for some

@@ -39,8 +39,8 @@ trivially satisfied. If the last rule of~$\pi$ was~$R$, its immediate
 sub-!!{proof}s are the !!{proof}s~$\pi_i$ we want, and (a) and~(b) are
 both satisfied. In all other cases, we applied the inductive
 hypothesis to the immediate sub-!!{proof}s of~$\pi$, i.e., those
-leading to the premise(s) of the last inference~$S$, and then applied
-that same rule $S$ to the results. The conditions (a) and~(b) hold for
+leading to the premise(s) of the last inference~$R'$, and then applied
+that same rule $R'$ to the results. The conditions (a) and~(b) hold for
 the immediate sub-!!{proof}s of the new proof, and so (a) and~(b) hold
 for the entire proof. It remains to verify the case where the last
 inference is~\CutCS. We do this again for one example only: suppose
@@ -118,15 +118,16 @@ Suppose $!A$ is atomic. Observe that by the condition that all
 \CutCS{} inferences in~$\pi_1$ and $\pi_2$ must have rank $<
 \depth{!A} = 0$, there can be no \CutCS{} inferences in~$\pi_1$
 or~$\pi_2$. We show that $\Gamma \Sequent \Delta$ has a cut-free proof
-by induction on $\pheight{\pi_2}$, uniformly for all such first-premise proofs and contexts. If $\pheight{\pi_2} = 0$, then $!A,
-\Gamma \Sequent \Delta$ is an axiom. If $!A$ is not principal, either $\lfalse$ occurs in~$\Gamma$ or some
-atomic $!C$ is !!a{element} of both~$\Gamma$ and $\Delta$, and $\Gamma
-\Sequent \Delta$ itself is an axiom. If $!A \ident \lfalse$ is principal, the axiom is an
-instance of \LeftR{\lfalse}; deleting the occurrences of~$\lfalse$ in
-the succedents of~$\pi_1$ from which the end-sequent's $\lfalse$
-descends yields a cut-free proof of $\Gamma \Sequent \Delta$, since
-$\lfalse$ is never principal on the right. If $!A$ is principal
-otherwise, then
+by induction on $\pheight{\pi_2}$, for all $\Gamma$, $\Delta$,
+and~$\pi_1$ at once. If $\pheight{\pi_2} = 0$, then $!A, \Gamma
+\Sequent \Delta$ is an axiom. If $!A$ is not principal, either
+$\lfalse$ occurs in~$\Gamma$ or some atomic $!C$ is !!a{element} of both~$\Gamma$ and $\Delta$, and $\Gamma
+\Sequent \Delta$ itself is an axiom. If $!A \ident \lfalse$ is principal, then
+$\pi_1$ is !!a{proof} of $\Gamma \Sequent \Delta, \lfalse$, and we
+obtain a cut-free proof of $\Gamma \Sequent \Delta$ by deleting one
+copy of~$\lfalse$ from the succedent of every sequent in~$\pi_1$, as in
+the alternative case~B of the proof of
+\olref[top]{lem:cut-adm-G3c}. If any other~$!A$ is principal, then
 $\Delta = \Delta', !A$. In this case, $\pi_1$ ends in $\Gamma \Sequent
 \Delta', !A, !A$. We obtain a cut-free proof of $\Gamma \Sequent
 \Delta', !A$ by applying \olref[seq][inv]{prop:G3c-cont-adm}
@@ -134,7 +135,8 @@ $\Delta = \Delta', !A$. In this case, $\pi_1$ ends in $\Gamma \Sequent
 rule~$R$. Take a premise of that rule: it has the form $!A, \Gamma',
 \Pi \Sequent \Delta', \Lambda$, where $\Pi$ and $\Lambda$ are the
 active !!{formula}s of~$R$. \olref[seq][adm]{prop:weak-G3c-adm}
-applied to~$\pi_1$ and the immediate sub-!!{proof} of~$\pi_2$ ending in that premise yields !!{proof}s of $\Gamma, \Gamma',
+applied to~$\pi_1$ and to the immediate sub-!!{proof} of~$\pi_2$ ending
+in that premise yields !!{proof}s of $\Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda, !A$ and $!A, \Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda$, to which the induction
 hypothesis applies. This gives us !!a{proof} of $\Gamma, \Gamma', \Pi
@@ -147,7 +149,11 @@ If $!A$ is not atomic, we distinguish cases according to the !!{main
 operator} of~$!A$. In each case, we apply \olref{lem:inv-G3c-cut} to
 obtain !!{proof}s of the premises of the left- and right-rules with
 $!A$ as principal formula. We then proceed as in case~E of the proof
-of \olref[top]{lem:cut-adm-G3c}.
+of \olref[top]{lem:cut-adm-G3c}. The results on weakening and
+substitution (\olref[seq][adm]{prop:weak-G3c-adm} and
+\olref[seq][qua]{lem:subst-regular}) also hold for !!{proof}s that
+contain \CutCS{} inferences: weakening and substitution change neither
+the number of these inferences nor their ranks.
 \begin{enumerate}
   \item $!A \ident \lnot !B$. The !!{proof}s $\pi_1$ and $\pi_2$ end
   in $\Gamma \Sequent \Delta, \lnot !B$ and $\lnot !B, \Gamma \Sequent
@@ -222,15 +228,10 @@ of \olref[top]{lem:cut-adm-G3c}.
   \]
   \item $!A \ident \lforall[x][!B(x)]$. The !!{proof}s $\pi_1$ and
   $\pi_2$ end in $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ and
-  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Choose $c$ fresh for both $\pi_1$ and~$\pi_2$. By
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Let $c$ be
+  !!a{constant} not occurring in $\pi_1$ or~$\pi_2$. By
   \olref{lem:inv-G3c-cut}, there is !!a{proof}~$\pi_1'$ of $\Gamma
   \Sequent \Delta, !B(c)$.
-  Before using a copy of~$\pi_1'$ with an instance term~$t$, rename its
-  eigenvariables away from~$t$ and the contexts added by weakening.
-  The term~$t$ is closed. Uniform substitution and weakening preserve
-  \CutCS{} inferences and do not increase the depth of their cut
-  !!{formula}s, so the substitution and weakening arguments also apply
-  to these proofs with cuts of lower rank.
 
   Now consider the !!{proof}~$\pi_2$. It ends in $\lforall[x][!B(x)],
   \Gamma \Sequent \Delta$. Moving upward from the end-sequent
@@ -277,16 +278,17 @@ of \olref[top]{lem:cut-adm-G3c}.
   \DisplayProof
   \]
   and add $\Gamma$ to the left and $\Delta$ to the right of every
-  sequent below it. At each binary rule, also weaken its companion
-  premise proof by the same contexts, so that the shared contexts
-  still agree; rename eigenvariables away from added contexts first.
-  Repeat until all \LeftR{\lforall} ``inferences''
+  sequent below it. (If an inference below it has two premises, the
+  other premise must have the same context, so we also weaken the
+  !!{proof} of that premise by $\Gamma$ on the left and $\Delta$ on the
+  right.) Repeat until all \LeftR{\lforall} ``inferences''
   with a marked $!B(t)$ in the premise have been replaced by a
   \CutCS{} inference on some~$!B(t)$. The end-sequent of the resulting
   !!{proof} (and it now is a correct !!{proof}) is of the form
   $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. Apply
   admissibility of contraction (its proof carries over to !!{proof}s in
-  $\Log{G3c} + \CutCS$, without introducing cuts of higher rank) to turn it into !!a{proof} of~$\Gamma
+  $\Log{G3c} + \CutCS$, without introducing cuts of higher rank) to turn
+  it into !!a{proof} of~$\Gamma
   \Sequent \Delta$ and replace $\pi$ with it. We have replaced one cut
   on $\lforall[x][!B(x)]$ with (possibly many) cuts on $!B(t)$, but
   these are all of lower rank. Any surviving copies of cuts already occurring in $\pi_1$ or
