@@ -34,6 +34,12 @@
 \RequirePackage{nicefrac}
 \RequirePackage{rotating}
 
+% Quotation marks in the list of works, in the language of the text. For
+% a language it has none for, csquotes would print question marks; with
+% the second line it uses the English ones.
+\RequirePackage{csquotes}
+\DeclareQuoteAlias{english}{fallback}
+
 % The options keep the citations as they were with natbib: "Feferman et
 % al. (1986, 1990)", in the order given, "et al." from three authors on,
 % and no initials. The list of works has the names of all authors.
@@ -88,25 +94,12 @@
 % small letter of I has no dot, and pdfLaTeX hangs on it).
 \renewrobustcmd*{\mkbibacro}[1]{\textsc{\MakeLowercase[lang=en]{#1}}}
 
-% Words of our bibliography that biblatex does not have. A localization
-% translates them with \DefineBibliographyStrings, like biblatex's own.
+% Words of our bibliography that biblatex does not have. They are in
+% open-logic-locale.sty, and a localization translates them there.
 \NewBibliographyString{interview, videointerview, videolecture, podcast,
   audiorecording, audiobooks, motionpicture, correctedreprint,
   correctedreprintof, translationin, englishtranslationin,
   reprintedtranslatedin}
-\DefineBibliographyStrings{english}{%
-  interview = {interview},
-  videointerview = {video interview},
-  videolecture = {video lecture},
-  podcast = {podcast audio},
-  audiorecording = {audio recording},
-  audiobooks = {collection of public domain audiobooks},
-  motionpicture = {motion picture},
-  correctedreprint = {corrected reprint},
-  correctedreprintof = {corrected reprint of},
-  translationin = {translation in},
-  englishtranslationin = {English translation in},
-  reprintedtranslatedin = {reprinted and translated in}}
 
 % The drivers of the texts and textbooks, and those of the translations,
 % end with the commands of BibTeX; these keep them working.

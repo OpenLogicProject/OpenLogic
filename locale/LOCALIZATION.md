@@ -161,8 +161,8 @@ translation to be included there.
 The bibliography is made with `biblatex`, which already has words like
 "and", "pp.", or "edition" for many languages. If it has a file for your
 language, you only have to translate the words of our own notes, in
-`locale/eo/open-logic-locale.sty`. All of them are listed in
-`sty/open-logic.sty`:
+`locale/eo/open-logic-locale.sty`. All of them are at the end of the main
+`open-logic-locale.sty`:
 ```
 \DefineBibliographyStrings{esperanto}{%
   interview = {intervjuo},
@@ -186,6 +186,14 @@ among them the heading of the bibliography:
 ```
 (It has to be `british`: `biblatex` reads each of its files only once, and
 `english` belongs to the English text.)
+
+The quotation marks around titles come from the package `csquotes`. If it
+has none for your language, the log says `No style for language
+'esperanto'`, and you get the English ones. To use those of another
+language, for example the German ones, put this in the file:
+```
+\DeclareQuoteAlias{german}{esperanto}
+```
 
 Bibliography entries of your own go in `locale/eo/bib/open-logic-eo.bib`.
 If an entry has the same key as one in `bib/open-logic.bib`, it replaces
