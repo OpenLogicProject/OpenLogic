@@ -49,6 +49,21 @@
 \setlength{\cftchapternumwidth}{2.2em}
 \setlength{\cftsectionnumwidth}{2.8em}
 
+% The source line of a section shows the path of the file without
+% detours: content/a/../b/ is printed, and linked, as content/b/. (With
+% the detour the longest paths ran from the text block to the edge of
+% the paper and their last letters were cut off.)
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \oldebugplainpath
+  { \regex_replace_all:nnN { [^/.]+ / \.\. / } { } \olfilebase }
+\ExplSyntaxOff
+\makeatletter
+\AtBeginDocument{%
+  \let\ol@debug@pathsechook\sechook
+  \def\sechook{{\oldebugplainpath \ol@debug@pathsechook}}}
+\makeatother
+
 % make sure editorial comments are included
 
 \includeenv{editorial}
