@@ -174,10 +174,12 @@ language, you only have to translate the words of our own notes, in
 If `biblatex` has no file for your language, it prints the English words
 (or only the names of its strings), and the log says `Language
 'esperanto' not supported`. In that case, put the first line below before
-the others, and translate as many of `biblatex`'s own words as you need:
+the others, and translate as many of `biblatex`'s own words as you need,
+among them the heading of the bibliography:
 ```
 \DeclareLanguageMapping{esperanto}{british}
 \DefineBibliographyStrings{esperanto}{%
+  bibliography = {Bibliografio},
   and = {kaj}, andothers = {k. a.}, in = {en}, page = {p.}, pages = {p.},
   volume = {vol.}, jourvol = {vol.}, number = {n-ro}, edition = {eld.},
   editor = {red.}, editors = {red.}, byeditor = {red.}, nodate = {s. d.}}
