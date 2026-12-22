@@ -31,10 +31,9 @@ true'' and $\sFmla{\False}{!A}$ as ``$!A$ might be false'' (in some
 \iftag{FOL}{!!{structure}}{!!{valuation}}).
 
 Each !!{signed formula} in the tree is either an \emph{assumption}
-(which are listed at the very top of the tree), or it is obtained by a
-rule of inference using the required !!{signed formula}s on its branch
-(none for \Cut{}\iftag{FOL}{ or identity reflexivity, and two for
-identity substitution}{}). There are two rules for each possible !!{main operator} of
+(which are listed at the very top of the tree), or it is obtained from
+!!a{signed formula} above it by one of a number of rules of
+inference. There are two rules for each possible !!{main operator} of
 the preceding !!{formula}, one for the case where the sign is~$\True$,
 and one for the case where the sign is~$\False$. Some rules allow the
 tree to branch, and some only add !!{signed formula}s to the branch.
@@ -48,7 +47,8 @@ $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or contains
 $\sFmla{\True}{\lfalse}$}{}. A closed !!{tableau} is one where every branch
 is closed.  Under the intuitive interpretation, any branch describes a
 joint possibility, but $\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$
-are not jointly possible. In other words, if a branch is closed, the
+are not jointly possible\iftag{prvFalse}{, and $\lfalse$ cannot be
+true}{}\iftag{prvTrue}{, and $\ltrue$ cannot be false}{}. In other words, if a branch is closed, the
 possibility it describes has been ruled out. In particular, that means
 that a closed !!{tableau} rules out all possibilities of simultaneously
 making every assumption of the form $\sFmla{\True}{!A}$ true and every

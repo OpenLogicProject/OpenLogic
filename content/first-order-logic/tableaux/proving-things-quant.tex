@@ -37,8 +37,8 @@ $\TRule{\False}{\lif}$:
 ]
 \end{oltableau}
 The next line to deal with is~$2$. We use
-$\TRule{\True}{\lexists}$. This requires a new !!{constant}; choose
-$a$ not occurring anywhere on the actual branch, including in~$!A(x)$.
+$\TRule{\True}{\lexists}$. This requires a new !!{constant}; any one that
+does not occur in~$!A(x)$ will do, say,~$a$.
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -112,9 +112,8 @@ Starting as usual, we start with the assumptions:
 \end{oltableau}
 We should always apply a rule with the eigenvariable condition first;
 in this case that would be $\TRule{\True}{\lexists}$ to
-line~$2$. Choose $a$ absent from all the assumptions, including
-the !!{formula}s represented by $!A$, $!B$, and~$!C$; in particular,
-$a$ must differ from~$b$.
+line~$2$. Since the assumptions contain the !!{constant}~$b$, we have
+to use a different one; let's pick~$a$ again.
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -258,9 +257,8 @@ using $\TRule{\True}{\lif}$ on line~$2$.
     ]
   ]
 \end{oltableau}
-Both new !!{signed formula}s require rules with eigenvariable conditions.
-Choose !!{constant}s $b$ and $c$ not occurring in the assumptions, and
-apply these rules next:
+Both new !!{signed formula}s require rules with eigenvariable conditions, so
+these should be next:
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif

@@ -58,16 +58,14 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
-\iftag{FOL}{Choose a finite premise support. Replace each free
-variable in its finite !!{derivation} by a distinct new constant, using
-the same replacement at every free occurrence. This leaves the sentence
-premises and conclusion unchanged and makes all intermediate formulas
-sentences. The replacements preserve axiom instances, modus ponens,
-and the quantifier rules: the new constants are distinct from every
-eigenconstant already in the !!{derivation}. Every structure for the
-original language has an expansion interpreting the finitely many new
-constants. It therefore suffices to prove soundness for this sentence
-!!{derivation} from the finite support, again denoted by $\Gamma$.}{}
+\iftag{FOL}{Suppose $\Gamma \Proves !A$. Then there is !!a{derivation}
+of~$!A$ from a finite subset of~$\Gamma$. If this subset entails~$!A$, so
+does~$\Gamma$; so it suffices to prove the claim for this subset in place
+of~$\Gamma$. We may also assume that all !!{formula}s in the
+!!{derivation} are !!{sentence}s. For otherwise, replace the free
+occurrences of each !!{variable} in it by a new !!{constant}. The premises
+and~$!A$ are !!{sentence}s, so they do not change, and the result is still
+a correct !!{derivation}.}{}
 By induction on the length of the !!{derivation} of $!A$ from
 $\Gamma$. If there are no steps justified by inferences, then all
 !!{formula}s in the !!{derivation} are either instances of axioms or are
@@ -76,9 +74,8 @@ in~$\Gamma$. By the previous proposition, all the axioms are
 $\Gamma \Entails !A$. If $!A \in \Gamma$, then trivially $\Gamma
 \Entails !A$.
 
-The same immediate argument applies whenever the last line is an
-axiom or a premise, regardless of earlier inference steps.
-
+The same is true if there are steps justified by inferences, but $!A$
+itself is an axiom or in~$\Gamma$.
 If the last step of the !!{derivation} of~$!A$ is justified by modus
 ponens, then there are !!{formula}s $!B$ and $!B \lif !A$ in the
 !!{derivation}, and the induction hypothesis applies to the part of
@@ -137,7 +134,7 @@ If $\Proves !A$\iftag{FOL}{ and $!A$ is a sentence}{}, then $!A$ is \iftag{FOL}{
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-If $\Gamma$ is \iftag{FOL}{a satisfiable set of sentences}{satisfiable}, then it is consistent.
+If $\Gamma$ is satisfiable, then it is consistent.
 \end{cor}
 
 \begin{proof}
