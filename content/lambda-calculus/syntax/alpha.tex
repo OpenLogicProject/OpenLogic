@@ -244,14 +244,20 @@ preserves $\alpha$-equivalence, as shown in this theorem:
     because $z \ne x$, $z \notin FV(N')$ and $\Subst{N'}{z}{x}$ is
     defined. Since $\Subst{N'}{z}{x}$ has the same size as~$N$, there is,
     again by inductive hypothesis, a term $P$ such that $P \aeq
-    \Subst{N'}{z}{x}$ and $\Subst{P}{R}{y}$ is defined. So $M \aeq
+    \Subst{N'}{z}{x}$ and $\Subst{P}{Rz}{y}$ is defined. Then
+    $\Subst{P}{R}{y}$ is also defined, and $\lambd[z]$ does not occur
+    in~$P$. So $M \aeq
     \lambd[z][P]$, and $\Subst{(\lambd[z][P])}{R}{y}$ is defined, because
     $z \neq y$ and $z \notin FV(R)$.
 
     Moreover, suppose $M'' \aeq M$, $R'' \aeq R$, and
     $\Subst{M''}{R''}{y}$ is defined. Then $M''$ is of the form
-    $\lambd[u][P'']$. Let $v$ be a variable that does not occur in any of
-    the terms considered. Since $\lambd[z][P] \aeq \lambd[u][P'']$, also
+    $\lambd[u][P'']$. We may assume that $\lambd[u]$ does not occur
+    in~$P''$: otherwise, by inductive hypothesis, there is a term
+    $Q \aeq P''$ such that $\Subst{Q}{R''u}{y}$, and so also
+    $\Subst{Q}{R''}{y}$, is defined; $\lambd[u]$ does not occur in~$Q$, and
+    $\Subst{Q}{R''}{y} \aeq \Subst{P''}{R''}{y}$. Let $v$ be a variable that
+    does not occur in any of the terms considered. Since $\lambd[z][P] \aeq \lambd[u][P'']$, also
     $\Subst{P}{v}{z} \aeq \Subst{P''}{v}{u}$, and so
     \begin{align*}
       \Subst{(\lambd[z][P])}{R}{y} & = \lambd[z][\Subst{P}{R}{y}] \\
