@@ -59,6 +59,7 @@
 \setlocalecaption{english}{bibnumber}{no.}
 \setlocalecaption{english}{bibNumber}{No.}
 \setlocalecaption{english}{bibchapter}{chap.}
+\setlocalecaption{english}{bibpages}{pp.}
 \setlocalecaption{english}{bibof}{of}
 \setlocalecaption{english}{bibin}{in}
 \setlocalecaption{english}{bibIn}{In}
@@ -148,14 +149,17 @@
   #2\else\csname bib#1name\endcsname\fi}
 
 % Phrases in the notes in `bib/open-logic.bib`; the argument is the
-% reference to the other work. `\bibordinal` is for editions. In a
-% translation, change `\newcommand` to `\renewcommand`.
+% reference to the other work. `\bibordinal` is the number of an edition,
+% `\bibedition` puts it together with the word (its second argument is
+% the English one). In a translation, change `\newcommand` to
+% `\renewcommand`.
 
 \newcommand*{\bibtranslationin}[1]{English translation in #1}
 \newcommand*{\bibtranslatedin}[1]{Translation in #1}
 \newcommand*{\bibreprintedin}[1]{Reprinted and translated in #1}
 \newcommand*{\bibcorrectedreprintof}[1]{Corrected reprint of #1}
 \newcommand*{\bibordinal}[1]{\ifcase#1\or 1st\or 2nd\or 3rd\else #1th\fi}
+\newcommand*{\bibedition}[2]{#1 \bibword{edition}{#2}}
 
 % The bibliography style; a translation can use its own, e.g.,
 % `\renewcommand*{\olbibstyle}{\olpath/locale/fr/bib/natbib-oup-fr}`

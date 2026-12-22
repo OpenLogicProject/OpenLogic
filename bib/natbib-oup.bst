@@ -223,7 +223,7 @@ FUNCTION {bbl.edby}
 { "\bibword{edby}{edited by}" }
 
 FUNCTION {bbl.edition}
-{ "\bibword{edition}{ed.}" }
+{ "\bibedition{" swap$ * "}{ed.}" * }
 
 FUNCTION {bbl.volume}
 { "\bibword{volume}{vol.}" }
@@ -734,7 +734,7 @@ FUNCTION {format.edition}
         { "t" }
       if$ change.case$
       "edition" bibinfo.check
-      " " * bbl.edition *
+      bbl.edition
     }
   if$
 }
