@@ -140,13 +140,16 @@
     Name-pl = pp.,
     name-pl = pp.}
 
-% `\bibword{name}{English}` prints the word `\bib<name>name` set above.
-% BibTeX looks at the English word to see if it ends in a period, so if
-% it does, the translation should as well. In a language that does not
-% have the word, the English word is printed.
+% `\bibword{name}{English}` prints the word `bib<name>` set above, in the
+% language of the translation, whatever language is selected at that
+% point. BibTeX looks at the English word to see if it ends in a period,
+% so if it does, the translation should as well. In a language that does
+% not have the word, the English word is printed.
 
-\newcommand*{\bibword}[2]{\expandafter\ifx\csname bib#1name\endcsname\relax
-  #2\else\csname bib#1name\endcsname\fi}
+\newcommand*{\bibword}[2]{\expandafter\ifx
+  \csname\bibwordlang bib#1name\endcsname\relax
+  #2\else\csname\bibwordlang bib#1name\endcsname\fi}
+\newcommand*{\bibwordlang}{\ifdefined\ollanguage\ollanguage\else english\fi}
 
 % Phrases in the notes in `bib/open-logic.bib`; the argument is the
 % reference to the other work. `\bibordinal` is the number of an edition,
