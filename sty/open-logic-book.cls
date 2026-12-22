@@ -608,6 +608,9 @@ Zesen Qian, \emph{Carnegie Mellon University}
 
 \noindent
 \includegraphics[height=1.5cm]{\olpath/assets/logos/aboer-\OLPassetversion}
+\hspace{1.5cm}%
+\includegraphics[height=1.5cm]{\olpath/assets/logos/nserc-\OLPassetversion}
+
 
 \vfill
 
