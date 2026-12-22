@@ -34,8 +34,86 @@
 \RequirePackage{nicefrac}
 \RequirePackage{rotating}
 
-\RequirePackage{natbib}
-\setcitestyle{authoryear}
+% The options keep the citations as they were with natbib: "Feferman et
+% al. (1986, 1990)", in the order given, "et al." from three authors on,
+% and no initials. The list of works has the names of all authors.
+\RequirePackage[backend=biber,style=authoryear-comp,natbib=true,
+  sortcites=false,maxcitenames=2,maxbibnames=99,
+  uniquename=false,uniquelist=false,useprefix=true]{biblatex}
+
+% As in natbib, \cite{Dawson1997} prints "Dawson (1997)", and
+% \cite[p.~3]{Dawson1997} prints "(Dawson, 1997, p. 3)". The \cite of
+% biblatex, "Dawson, 1997", remains for \citealt and \citealp.
+\NewCommandCopy{\olbarecite}{\cite}
+\renewrobustcmd*{\citealt}{%
+  \AtNextCite{\DeclareDelimFormat{nameyeardelim}{\addspace}}\olbarecite}
+\renewrobustcmd*{\citealp}{\olbarecite}
+\RenewDocumentCommand{\cite}{o o m}{%
+  \IfNoValueTF{#1}{\citet{#3}}
+    {\IfNoValueTF{#2}{\citep[#1]{#3}}{\citep[#1][#2]{#3}}}}
+% \citeyear and \citeyearpar with the letter, "1988a", and "n.d."
+\DeclareCiteCommand{\citeyear}
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\printtext[bibhyperref]{\printlabeldateextra}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\DeclareCiteCommand{\citeyearpar}[\mkbibparens]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\printtext[bibhyperref]{\printlabeldateextra}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+% A localization can have a file `bib/open-logic-<langid>.bib` of its
+% own. It is read first: an entry in it replaces the entry with the same
+% key in `open-logic.bib`.
+\ifdefined\ollangid
+  \IfFileExists{\olpath/locale/\ollangid/bib/open-logic-\ollangid.bib}
+    {\addbibresource{\olpath/locale/\ollangid/bib/open-logic-\ollangid.bib}}
+    {}
+\fi
+\addbibresource{\olpath/bib/open-logic.bib}
+% A textbook can have one, too, with the name of its driver (`il.bib`).
+\ifdefined\oljobname
+  \IfFileExists{\oljobname.bib}{\addbibresource{\oljobname.bib}}{}
+\fi
+
+% The heading of the class, with the entry in the table of contents. The
+% list of works is set in English in right-to-left languages: they say so
+% in \bibpreamble.
+\providecommand*{\bibpreamble}{}
+\defbibheading{bibliography}[\bibname]{\bibsection\bibpreamble}
+\appto{\bibsetup}{\sloppy}
+
+% DOI and URL are not words of the language of the text (in Turkish the
+% small letter of I has no dot, and pdfLaTeX hangs on it).
+\renewrobustcmd*{\mkbibacro}[1]{\textsc{\MakeLowercase[lang=en]{#1}}}
+
+% Words of our bibliography that biblatex does not have. A localization
+% translates them with \DefineBibliographyStrings, like biblatex's own.
+\NewBibliographyString{interview, videointerview, videolecture, podcast,
+  audiorecording, audiobooks, motionpicture, correctedreprint,
+  correctedreprintof, translationin, englishtranslationin,
+  reprintedtranslatedin}
+\DefineBibliographyStrings{english}{%
+  interview = {interview},
+  videointerview = {video interview},
+  videolecture = {video lecture},
+  podcast = {podcast audio},
+  audiorecording = {audio recording},
+  audiobooks = {collection of public domain audiobooks},
+  motionpicture = {motion picture},
+  correctedreprint = {corrected reprint},
+  correctedreprintof = {corrected reprint of},
+  translationin = {translation in},
+  englishtranslationin = {English translation in},
+  reprintedtranslatedin = {reprinted and translated in}}
+
+% The drivers of the texts and textbooks, and those of the translations,
+% end with the commands of BibTeX; these keep them working.
+\providecommand*{\setcitestyle}[1]{}
+\AddToHook{begindocument/end}{%
+  \renewcommand*{\bibliographystyle}[1]{}%
+  \renewcommand*{\bibliography}[1]{\printbibliography}}
 
 \RequirePackage{tikz}
 \RequirePackage{tikzscale}

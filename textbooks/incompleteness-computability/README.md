@@ -27,7 +27,7 @@ Inside `textbooks/incompleteness-computability`, you can now compile:
 # pdflatex ic-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex ic-screen` for the bibliography.)
+do `biber ic-screen` for the bibliography.)
 
 The file `ic-screen.tex` produces a color version of the text with
 smaller margins for screen reading. `ic-print` produces a
