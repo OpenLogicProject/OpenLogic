@@ -16,7 +16,7 @@
 \begin{ex}
 Suppose we want to prove $(\lnot !D \lor !E) \lif (!D \lif
 !E)$. Clearly, this is not an instance of any of our axioms, so we
-have to use the \MP{} rule to !!{derive} it. Our only rule is~MP, which
+have to use the \MP{} rule to !!{derive} it. The only rule we need is~\MP, which
 given $!A$ and $!A \lif !B$ allows us to justify~$!B$. One
 strategy would be to use \olref[prp]{ax:lor3} with $!A$ being $\lnot
 !D$, $!B$ being $!E$, and $!C$ being $!D \lif !E$, i.e., the instance
@@ -61,7 +61,7 @@ The other axiom involving just~$\lif$ is \olref[prp]{ax:lif2}, i.e.,
 \]
 We could get to the last nested conditional by applying \MP{}
 twice. Again, that would mean that we want an instance of
-\olref[prp]{ax:lif2} where $!A \lif !C$ is $!D \lif !D$, the !!{formula} we
+\olref[prp]{ax:lif2} where $!A \lif !C$ is $!D \lif !D$, the !!{sentence} we
 are aiming for. Then of course, $!A$ and $!C$ are both~$!D$. How
 should we pick~$!B$ so that both $!A \lif (!B \lif !C)$ and $!A \lif
 !B$, i.e., in our case $!D \lif (!B \lif !D)$ and $!D \lif !B$, are
@@ -81,7 +81,7 @@ So, our !!{derivation} is:
 
 \begin{ex}\ollabel{ex:chain}
 Sometimes we want to show that there is !!a{derivation} of some
-!!{formula} from some other !!{formula}s~$\Gamma$. For instance, let's
+!!{sentence} from some other !!{sentence}s~$\Gamma$. For instance, let's
 show that we can !!{derive} $!A \lif !C$ from $\Gamma = \{!A \lif !B,
 !B \lif !C\}$.
 \begin{derivation}
@@ -95,7 +95,7 @@ show that we can !!{derive} $!A \lif !C$ from $\Gamma = \{!A \lif !B,
   7. & $!A \lif !C$ & 1, 6, \MP
 \end{derivation}
 The lines labelled ``\Hyp'' (for ``hypothesis'') indicate that the
-!!{formula} on that line is !!a{element} of~$\Gamma$.
+!!{sentence} on that line is !!a{element} of~$\Gamma$.
 \end{ex}
 
 \begin{prop}
@@ -107,7 +107,10 @@ The lines labelled ``\Hyp'' (for ``hypothesis'') indicate that the
   Suppose $\Gamma \Proves !A \lif !B$ and $\Gamma \Proves !B \lif
   !C$. Then there is !!a{derivation} of $!A \lif !B$ from~$\Gamma$;
   and !!a{derivation} of~$!B \lif !C$ from~$\Gamma$ as well. Combine
-  these into a single !!{derivation} by concatenating them. Now add
+  these into a single !!{derivation} by concatenating them\iftag{FOL}{
+  (if necessary, first replace !!{constant}s used in applications
+  of~\QR{} by new ones, as in the proof of
+  \olref[ptn]{prop:transitivity})}{}. Now add
   lines 3--7 of the !!{derivation} in the preceding example. This is
   !!a{derivation} of $!A \lif !C$---which is the last line of the new
   !!{derivation}---from~$\Gamma$. Note that the justifications of

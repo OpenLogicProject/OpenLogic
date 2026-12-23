@@ -14,6 +14,8 @@
 Let us give !!a{derivation} of $(\lforall[x][!A(x)] \land
 \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$.
 
+Let $a$ be !!a{constant} that occurs neither in~$!A(x)$ nor
+in~$!B(y)$.
 First, note that
 \begin{align*}
   (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
@@ -26,7 +28,9 @@ First, note that
     \lforall[y][!B(y)] & \lif !B(a)\\
     \intertext{are instances of \olref[prp]{ax:land2} and \olref[qua]{ax:q1}, respectively,}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
-    \intertext{is derivable by \olref[pro]{prop:chain}. Using an appropriate instance of \olref[prp]{ax:land3} and two applications of~\MP, we see that}
+    \intertext{is derivable by \olref[pro]{prop:chain}. Since $!A(a) \lif (!B(a) \lif (!A(a) \land !B(a)))$ is an instance of \olref[prp]{ax:land3}, by \olref[pro]{prop:chain} also}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!B(a) \lif (!A(a) \land !B(a)))\\
+    \intertext{is derivable. Using an appropriate instance of \olref[prp]{ax:lif2} and two applications of~\MP, we see that}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
     \intertext{is derivable. We can now apply \QR{} to obtain}
 (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
