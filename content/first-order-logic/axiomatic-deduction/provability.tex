@@ -15,18 +15,6 @@
 
 \olsection{Properties of \usetoken{S}{derivability}}
 
-\begin{editorial}
-This section uses axioms for the quantifiers that differ from those in
-\olref[qua]{sec}. Ax0 is the set~$\PAx$ of \olref[prp]{sec}. Ax1
-consists of $\lforall[x][!A] \lif \Subst{!A}{t}{x}$, where $t$ is
-!!{free for}~$x$ in~$!A$; Ax2 of $\lforall[x][(!A \lif !B)] \lif
-(\lforall[x][!A] \lif \lforall[x][!B])$; and Ax3 of $!A \lif
-\lforall[x][!A]$, where $x$ is not free in~$!A$. If $!A$ is an axiom, so
-is $\lforall[x][!A]$. If the existential quantifier is primitive,
-$\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$ is also an axiom. The
-only rule of inference is modus ponens, and $\mathsf{Thm}_\Gamma$ is the
-set of !!{formula}s !!{derivable} from~$\Gamma$.
-\end{editorial}
 \begin{prop}[Monotonicity] If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$
 then also $\Delta \Proves !A$ \end{prop}
 
@@ -85,16 +73,16 @@ $\Gamma \Proves !B$.}{}
 Since $\Gamma_0 \subseteq \Gamma$ and $\Gamma_1 \subseteq \Gamma$,
 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, hence $\Gamma \Proves \lfalse$.
 
-\item We assume that $\Gamma_0 \cup\{!A\} \Proves \lfalse$.
+\item We assume that $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
 
 \begin{derivation} 
-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\ 
-2. & $\Gamma_0 \Proves !A \lif \lfalse$ & Deduction Theorem\\
-3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
-4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\ 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & Deduction Theorem\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
 \end{derivation}
 
-\item We assume that $\Gamma_0 \cup \{ !A \} \Proves \lfalse$ and that
+\item We assume that $\Gamma \cup \{ !A \} \Proves \lfalse$ and that
 $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
 
 \begin{derivation} 
@@ -133,7 +121,7 @@ Assume that $\Gamma_0 \Proves !A \land !B$
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
 2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
-3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
 \end{derivation}
 
 Hence, $\Gamma \Proves !A$. A similar !!{derivation} starting shows that
@@ -144,8 +132,7 @@ $\Gamma \Proves !B$.}}
 
 % prop:provability-mp 
 \tagitem{defIf}{}{ \iftag{probIf}{Exercise.}{ We
-choose a common finite $\Gamma_0 \subseteq \Gamma$ such that
-$\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
+assume both that $\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
 
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A$ & hyp \\ 
@@ -153,7 +140,7 @@ $\Gamma_0 \Proves !A$ and $\Gamma_0 \Proves !A \lif !B $.
 3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
 \end{derivation}
 
-Since $\Gamma_0 \subseteq \Gamma$, this means that $\Gamma
+Since $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, this means that $\Gamma
 \Proves !B$.}}
 
 % prop:provability-lif 
@@ -207,7 +194,7 @@ $\Gamma$, then there is a variable $x$ not in $!A$ such that $\Gamma
 that $!A=!A_n$. Pick a variable $x$ not in $!A_1,\ldots,!A_n$, and consider
 the new sequence: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ Such a
 sequence is a proof of $\Subst{!A}{x}{c}$ from $\Gamma$. In fact, for each
-$i=1,\ldots,n$: \begin{itemize} \item if $!A_i$ is an axiom, then so is
+$i=1,\ldots,n$: \begin{itemize} \item if $!A$ is an axiom, then so is
 $\Subst{!A_i}{x}{c}$; \item if $!A_i \in \Gamma$, then since $c$ is not in
 $\Gamma$, we have $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$; \item if $!A_i$
 is obtained from $!A_j$ and $!A_j \lif !A_i$ then $\Subst{!A_i}{x}{c}$
@@ -236,7 +223,7 @@ If $x$ is free for $c$ in $!A$ and $y$ is not free in $!A$, then $x$
 is !!{free for} $y$ in $\Subst{!A}{y}{c}$.
 \end{lem}
 
-\begin{proof} If $x$ is not !!{free for} $y$ in $\Subst{!A}{y}{c}$, then
+\begin{proof} If $x$ is not !!{free for} $y$ in $\Subst{!A}{y}{x}$, then
 some free occurrence of $y$ in $\Subst{!A}{y}{c}$ falls within the scope of
 a quantifier $\lforall[x]$. But $y$ is not free in $!A$, by hypothesis, so
 all such occurrences come from the substitution $\Subst{}{y}{c}$. So some

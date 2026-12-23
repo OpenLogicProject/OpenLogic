@@ -25,11 +25,8 @@ coincide.  That they do is the content of the \emph{soundness} and
 
 \begin{defn}[!!^{derivability}]
 !!^a{formula}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
-$\Gamma \Proves !A$, if there is !!a{derivation} from~\iftag{FOL}{a
-finite subset of~}{}$\Gamma$ ending in~$!A$.
-\iftag{FOL}{(So in applications of~\QR{} the condition that $a$ does not
-occur in~$\Gamma$ only concerns this finite subset, and $a$ may also be
-a new !!{constant} added to the language.)}{}
+$\Gamma \Proves !A$, if there is !!a{derivation} from~$\Gamma$ ending
+in~$!A$.
 \end{defn}
 
 \begin{defn}[Theorems]
@@ -59,10 +56,8 @@ If $\Gamma \subseteq \Delta$ and $\Gamma \Proves !A$, then $\Delta
 \end{prop}
 
 \begin{proof}
-\iftag{FOL}{Any finite $\Gamma_0 \subseteq \Gamma$ is also a finite
-subset of~$\Delta$, so !!a{derivation} of $!A$ from~$\Gamma_0$ also
-shows $\Delta \Proves !A$.}{Any !!{derivation} of $!A$ from $\Gamma$ is
-also !!a{derivation} of $!A$ from~$\Delta$.}
+Any !!{derivation} of $!A$ from $\Gamma$ is also !!a{derivation} of
+$!A$ from~$\Delta$.
 \end{proof}
 
 \begin{prop}[Transitivity]
@@ -72,17 +67,6 @@ If $\Gamma \Proves !A$ and $\{!A\} \cup \Delta \Proves
 \end{prop}
 
 \begin{proof}
-\iftag{FOL}{The hypotheses give us !!a{derivation} of~$!A$ from a finite
-subset of~$\Gamma$ and !!a{derivation} of~$!B$ from a finite subset of
-$\{!A\} \cup \Delta$. We may assume that the !!{constant}s~$a$ used in
-applications of~\QR{} in them do not occur in any of these finitely many
-premises. For if one does, copy the part of the !!{derivation} that ends
-with the premise of that application of~\QR, replace $a$ everywhere in
-the copy by a new !!{constant}, and infer the conclusion of the
-application from the last line of the copy. This is correct, since $a$
-occurs neither in that conclusion nor in the premises of the
-!!{derivation} it was used in. Do this for all applications of~\QR, one
-after the other.}{}
   Suppose $\{!A\} \cup \Delta \Proves !B$. Then there is
   !!a{derivation} $!B_1$, \dots, $!B_l = !B$ from~$\{!A\} \cup
   \Delta$. Some of the steps in that !!{derivation} will be correct
@@ -95,8 +79,8 @@ after the other.}{}
   !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
   \]
   This is a correct !!{derivation} of~$!B$ from $\Gamma \cup \Delta$
-  since every $!B_i = !A$ is now justified in the same way
-  as~$!A_k = !A$.
+  since every $B_i = !A$ is now justified by the same rule which
+  justifies~$!A_k = !A$.
 \end{proof}
 
 Note that this means that in particular if $\Gamma \Proves !A$ and $!A
@@ -140,9 +124,8 @@ Prove \olref[pl][axd][ptn]{prop:incons}.
     \item If $\Gamma \Proves !A$, then there is a finite sequence of
       !!{formula}s $!A_1$, \dots,~$!A_n$ so that $!A \ident !A_n$ and
       each $!A_i$ is either a logical axiom, !!a{element} of~$\Gamma$
-      or follows from previous !!{formula}s by a rule of inference.  Take
-      $\Gamma_0$ to be those $!A_i$ which are justified as !!{element}s
-      of~$\Gamma$.  Then the
+      or follows from previous !!{formula}s by modus ponens.  Take
+      $\Gamma_0$ to be those $!A_i$ which are in~$\Gamma$.  Then the
       !!{derivation} is likewise !!a{derivation} from~$\Gamma_0$, and
       so $\Gamma_0 \Proves !A$.
     \item This is the contrapositive of~(1) for the special case $!A
