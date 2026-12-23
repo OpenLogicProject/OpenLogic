@@ -14,7 +14,7 @@
 all: slc-screen.pdf slc-print.pdf slc-print-cover.pdf index.html
 
 %.pdf: %.tex FORCE_MAKE
-	latexmk -pdf -dvi- -ps- $<
+	latexmk -r ../../latexmkrc $<
 
 index.html: README.md ../../misc/index-template.html slc-screen.pdf
 	convert slc-screen.pdf[0] slc.png
