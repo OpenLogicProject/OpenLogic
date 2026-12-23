@@ -7,14 +7,23 @@
 \RequirePackage{gitinfo2}
 
 % oldebugnote puts a note in the margin
+% In vertical mode the note is a box followed by a negative skip, and the
+% page can break at that skip. After a heading no break is allowed there:
+% the heading and its note would stay at the foot of the page and the
+% text would begin on the next one.
 
+\makeatletter
 \DeclareDocumentCommand \oldebugnote { s o m } {
   \IfBooleanTF{#1}{\reversemarginpar}{}%
   \marginnote{\tiny
     \IfNoValueTF{#2}{}{\color{#2}}%
     #3}%
+  \if@nobreak\ifvmode
+    \@tempskipa\lastskip \unskip \nobreak \vskip\@tempskipa
+  \fi\fi
   \IfBooleanTF{#1}{\normalmarginpar}{}%
 }
+\makeatother
 
 % patch various commands and envs to produce margin notes
 
@@ -29,7 +38,10 @@
 
 % print tokenized text in dark green
 \def\tokencolor{\color[rgb]{0,.5,0}}
-\def\tokenformat#1{{\tokencolor #1}}
+% (the paragraph is started before the colour is set: when the first
+% word after a heading was coloured, the colour came before the
+% paragraph and the page could break between the heading and its text)
+\def\tokenformat#1{\leavevmode{\tokencolor #1}}
 
 % Print photo credits & bibliography at end of document
 \AtEndDocument{%
@@ -52,6 +64,67 @@
 % make sure editorial comments are included
 
 \includeenv{editorial}
+
+% An editorial remark that follows a heading: the page must not break
+% between the heading and the remark. (When no part of the frame fitted
+% below the heading, framed.sty ended the page there and the heading
+% stayed alone at the foot.) The remark is built first and then placed by
+% framed.sty as it places any frame: whole if it fits, or its first lines
+% below the heading and the rest on the next page. Only where framed.sty
+% would end the page before any part of the frame is on it, the remark is
+% set in one piece, and the heading moves to the next page with it. The
+% spaces above and below the frame are the ones framed.sty puts there.
+% Nothing is changed when framed.sty is not v0.96 (2011/10/22).
+
+\makeatletter
+\newbox\ol@debug@remark
+\newif\ifol@debug@placed
+\newif\ifol@debug@framed
+\@ifpackagelater{framed}{2011/10/23}{}{%
+  \@ifpackagelater{framed}{2011/10/22}{\ol@debug@framedtrue}{}}
+\ifol@debug@framed
+\let\ol@debug@editorial\editorial
+\let\ol@debug@endeditorial\endeditorial
+\renewenvironment{editorial}{%
+  \par
+  \if@nobreak
+    \ifdim\OuterFrameSep=\maxdimen \OuterFrameSep\topsep \fi
+    \addvspace{\OuterFrameSep}%
+    \setbox\z@\vbox\bgroup
+      \def\fb@putboxa##1{\global\setbox\ol@debug@remark\box\@tempboxa}%
+      \let\ol@debug@endeditorialbox\ol@debug@place
+  \else
+    \let\ol@debug@endeditorialbox\relax
+  \fi
+  \ol@debug@editorial
+}{%
+  \ol@debug@endeditorial
+  \ol@debug@endeditorialbox
+}
+% the remark is in \ol@debug@remark: it is placed as framed.sty does it
+\def\ol@debug@place{%
+  \egroup
+  \fb@adjheight
+  \begingroup
+    \setbox\@tempboxa\box\ol@debug@remark
+    \global\ol@debug@placedfalse
+    \let\ol@debug@centerline\centerline
+    \def\centerline{\global\ol@debug@placedtrue\ol@debug@centerline}%
+    \let\ol@debug@eject\eject
+    \def\eject{%
+      \ifol@debug@placed \expandafter\ol@debug@eject
+      \else \expandafter\ol@debug@whole \fi}%
+    \fb@put@frame\FrameCommand\FirstFrameCommand
+  \endgroup
+  \@minipagefalse}
+% framed.sty ends the page here and tries again (\eject \fb@adjheight
+% \fb@put@frame with its two arguments) before any part of the frame is
+% on the page: the frame is set in one piece instead
+\def\ol@debug@whole#1#2#3#4{%
+  \fb@putboxa#3%
+  \fb@afterframe}
+\fi
+\makeatother
 
 % Compile non-localized files anyway
 
