@@ -155,6 +155,9 @@ different language versions of similarly named PDFs can be more easily
 distinguished. The `INDEX.md` file can be used to produce an index web
 page for the OLP builds site. You don't need it unless you want your
 translation to be included there.
+If your language is written from right to left, put the line `dir: rtl`
+under `lang: LANGID` at the end of that file, and of the `README.md` of
+each textbook.
 
 ## Bibliography
 
