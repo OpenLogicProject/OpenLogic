@@ -48,7 +48,13 @@
     \item Here is !!a{derivation} of the sequent $!A, !B \Sequent !A \land !B$:
     \begin{prooftree}
       \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\Weakening}}
+      \UnaryInf$!B, !A \fCenter !A$
+      \RightLabel{\LeftR{\Exchange}}
+      \UnaryInf$!A, !B \fCenter !A$
       \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\Weakening}}
+      \UnaryInf$!A, !B \fCenter !B$
       \RightLabel{\RightR{\land}}
       \BinaryInf$!A, !B \fCenter !A \land !B$
     \end{prooftree}

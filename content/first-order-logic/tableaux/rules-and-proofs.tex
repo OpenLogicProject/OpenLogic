@@ -13,7 +13,7 @@
 \olsection{Rules and \usetoken{P}{tableau}}
 
 !!^a{tableau} is a systematic survey of the possible ways
-!!a{sentence} can be true or false in !!a{structure}. The building
+!!a{sentence} can be true or false in \iftag{FOL}{!!a{structure}}{!!a{valuation}}. The building
 blocks of a tableau are !!{signed formula}s: !!{sentence}s plus a
 truth value ``sign,'' either $\True$ or~$\False$. These signed
 !!{formula}s are arranged in a (downward growing) tree.
@@ -28,7 +28,7 @@ truth value ``sign,'' either $\True$ or~$\False$. These signed
 
 Intuitively, we might read $\sFmla{\True}{!A}$ as ``$!A$ might be
 true'' and $\sFmla{\False}{!A}$ as ``$!A$ might be false'' (in some
-!!{structure}).
+\iftag{FOL}{!!{structure}}{!!{valuation}}).
 
 Each !!{signed formula} in the tree is either an \emph{assumption}
 (which are listed at the very top of the tree), or it is obtained from
@@ -42,18 +42,21 @@ preceding !!{signed formula}, but to any !!{signed formula} in the
 branch from the root to the place the rule is applied.
 
 A branch is \emph{closed} when it contains both $\sFmla{\True}{!A}$
-and $\sFmla{\False}{!A}$. A closed !!{tableau} is one where every branch
+and $\sFmla{\False}{!A}$\iftag{prvTrue}{, or contains
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or contains
+$\sFmla{\True}{\lfalse}$}{}. A closed !!{tableau} is one where every branch
 is closed.  Under the intuitive interpretation, any branch describes a
 joint possibility, but $\sFmla{\True}{!A}$ and $\sFmla{\False}{!A}$
-are not jointly possible. In other words, if a branch is closed, the
+are not jointly possible\iftag{prvFalse}{, and $\lfalse$ cannot be
+true}{}\iftag{prvTrue}{, and $\ltrue$ cannot be false}{}. In other words, if a branch is closed, the
 possibility it describes has been ruled out. In particular, that means
 that a closed !!{tableau} rules out all possibilities of simultaneously
 making every assumption of the form $\sFmla{\True}{!A}$ true and every
 assumption of the form~$\sFmla{\False}{!A}$ false.
 
 A closed !!{tableau} \emph{for $!A$} is a closed !!{tableau} with
-root~$\sFmla{\False}{!A}$. If such a closed !!{tableau} exists, all
+sole assumption~$\sFmla{\False}{!A}$. If such a closed !!{tableau} exists, all
 possibilities for~$!A$ being false have been ruled out; i.e., $!A$
-must be true in every !!{structure}.
+must be true in every \iftag{FOL}{!!{structure}}{!!{valuation}}.
 
 \end{document}

@@ -95,7 +95,7 @@ First, we consider the possible inferences with only one premise.
   \end{prooftree}
   By inductive hypothesis, $!A \land !B$ follows from the
   !!{undischarged} assumptions~$\Gamma$ of~$\delta_1$. Consider
-  !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}. We need to
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. We need to
   show that, if $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, then
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Suppose
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. By our inductive
@@ -188,7 +188,8 @@ First, we consider the possible inferences with only one premise.
   assignment~$s$, $\Sat{M}{!A(x)}[s]$
   (\olref[syn][ass]{prop:sat-quant}). Since $\Gamma$ consists entirely
   of sentences, $\Sat{M}{!B}[s]$ for all $!B \in \Gamma$ by
-  \olref[syn][sat]{defn:satisfaction}.  Let $\Struct{M'}$ be like
+  \olref[syn][ass]{defn:sat} and
+  \olref[syn][ass]{defn:satisfaction}.  Let $\Struct{M'}$ be like
   $\Struct{M}$ except that $\Assign{a}{M'} = s(x)$.  Since $a$ does
   not occur in~$\Gamma$, $\Sat{M'}{\Gamma}$ by
   \olref[syn][ext]{cor:extensionality-sent}. Since $\Gamma \Entails
@@ -209,7 +210,7 @@ First, we consider the possible inferences with only one premise.
 \end{enumerate}
 
 Now let's consider the possible inferences with several premises:
-\Elim{\lor}, \Intro{\land}, \iftag{FOL}{\Elim{\lif}, and
+\Elim{\lor}, \Intro{\land}, \Elim{\lnot}, \iftag{FOL}{\Elim{\lif}, and
   \Elim{\lexists}}{and \Elim{\lif}}.
 \begin{enumerate}
 

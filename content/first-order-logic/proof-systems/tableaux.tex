@@ -29,17 +29,21 @@ this case a branch splits into two, with the two added !!{signed
   formula}s forming the ends of the two branches.
 
 A rule applied to a complex !!{signed formula} results in the addition
-of !!{signed formula}s which are immediate sub-!!{formula}s. They come
+of !!{signed formula}s which are immediate sub-!!{formula}s\iftag{FOL}{
+(or, in the case of the quantifiers, substitution instances of them)}{}.
+The rules come
 in pairs, one rule for each of the two signs.  For instance, the
 $\TRule{\True}{\land}$ rule applies to $\sFmla{\True}{!A \land !B}$,
 and allows the addition of both the two !!{signed formula}s
 $\sFmla{\True}{!A}$ and~$\sFmla{\True}{!B}$ to the end of any branch
 containing $\sFmla{\True}{!A \land !B}$, and the rule
-$\TRule{\False}{!A \land !B}$ allows a branch to be split by adding
+$\TRule{\False}{\land}$ allows a branch to be split by adding
 $\sFmla{\False}{!A}$ and $\sFmla{\False}{!B}$ side-by-side.
 !!^a{tableau} is closed if every one of its branches contains a
 matching pair of !!{signed formula}s $\sFmla{\True}{!A}$ and
-$\sFmla{\False}{!A}$.
+$\sFmla{\False}{!A}$\iftag{prvTrue}{, or
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or
+$\sFmla{\True}{\lfalse}$}{}.
 
 The $\Proves$ relation based on !!{tableau}s is defined as follows:
 $\Gamma \Proves !A$ iff there is some finite set~$\Gamma_0 = \{!B_1,
@@ -54,8 +58,8 @@ For instance, here is a closed !!{tableau} that shows that $\Proves
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[2]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[2]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
         ]
       ]
     ]
@@ -77,10 +81,11 @@ very systematic procedure. Because of the systematic nature of
 computer. However, !!a{tableau} is often hard to read and its
 connection to proofs is sometimes not easy to see. The approach is
 also quite general, and many different logics have !!{tableau}
-systems. !!^{tableau}s also help us to find !!{structure}s that
-satisfy given (sets of) !!{sentence}s: if the set is satisfiable, it
+systems. !!^{tableau}s also help us to find
+\iftag{FOL}{!!{structure}s}{!!{valuation}s} that satisfy given (sets of)
+!!{sentence}s: if the set is satisfiable, it
 won't have a closed !!{tableau}, i.e., any !!{tableau} will have an
-open branch. The satisfying !!{structure} can be ``read off'' an open
+open branch. The satisfying \iftag{FOL}{!!{structure}}{!!{valuation}} can be ``read off'' an open
 branch, provided every rule it is possible to apply has been applied
 on that branch.  There is also a very close connection to the sequent
 calculus: essentially, a closed !!{tableau} is a condensed
