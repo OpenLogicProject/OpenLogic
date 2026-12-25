@@ -13,11 +13,20 @@
 \begin{lem}\ollabel{lem:one-par}
   If $M \bredone M'$, then $M \bredpar M'$.
 \end{lem}
-\begin{proof} If $M \bredone M'$, then $M$ is
+\begin{proof} By induction on the !!{derivation} of $M \bredone M'$. If
+  $M$ itself is the redex that is contracted, then $M$ is
     $(\lambd[x][N])Q$, $M'$ is $\Subst{N}{Q}{x}$, for some
     $x$, $N$, and~$Q$. Since $N \bredpar N$ and $Q \bredpar Q$ by
     \olref[pb]{thm:refl}, we immediately have $(\lambd[x][N])Q
     \bredpar \Subst{N}{Q}{x}$ by \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar4}.
+      If $M$ is $\lambd[x][N]$ and $M'$ is $\lambd[x][N']$ with $N
+      \bredone N'$, then $N \bredpar N'$ by induction hypothesis, and so
+      $M \bredpar M'$ by \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar2}.
+      If $M$ is $PQ$ and $M'$ is $P'Q$ with $P \bredone P'$, then $P
+      \bredpar P'$ by induction hypothesis and $Q \bredpar Q$ by
+      \olref[pb]{thm:refl}, and so $M \bredpar M'$ by
+      \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar3}; similarly if $M'$
+      is $PQ'$ with $Q \bredone Q'$.
 \end{proof}
 
 \begin{lem}\ollabel{lem:par-red}
@@ -40,7 +49,7 @@
     by the reduction $Q \bred Q'$.
   \item The last rule is \olref[pb]{defn:bredpar4}: $M$ is
     $(\lambd[x][N])Q$ and $M'$ is  $\Subst{N'}{Q'}{x}$ for some $x$,
-    $N$, $M'$, $Q$, $Q'$, where $N \bredpar N'$ and $Q \bredpar Q'$.
+    $N$, $N'$, $Q$, $Q'$, where $N \bredpar N'$ and $Q \bredpar Q'$.
     By induction hypothesis we get $Q \bred Q'$ and $N \bred N'$. So
     $(\lambd[x][N])Q \bred \Subst{N'}{Q'}{x}$ by $N \bred N'$ followed
     by $Q \bred Q'$ and finally contraction of $(\lambd[x][N'])Q'$ to

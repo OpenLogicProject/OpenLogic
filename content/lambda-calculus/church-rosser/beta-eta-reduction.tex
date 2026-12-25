@@ -11,17 +11,20 @@
 \olsection{$\beta\eta$-reduction}
 
 The Church--Rosser property holds for
-$\beta\eta$-reduction ($\bered$).
+$\beta\eta$-reduction ($\bered$). We write $M \beredone N$ if $M
+\bredone N$ or $M \eredone N$.
 
 \begin{lem}\ollabel{lem:one-par}
   If $M \beredone M'$, then $M \beredpar M'$.
 \end{lem}
 
 \begin{proof} 
-  By induction on the !!{derivation} of $M \beredone M'$. If $M \bredone
-  M'$ by $\eta$-conversion (i.e., \olref[syn][eta]{defn:beredone}), we
-  use \olref[pbe]{thm:refl}. The other cases are as in
-  \olref[b]{lem:one-par}.
+  By induction on the !!{derivation} of $M \beredone M'$. If $M \beredone
+  M'$ by $\eta$-conversion (i.e., \olref[syn][eta]{defn:beredone}), then
+  $M$ is $\lambd[x][Nx]$ and $M'$ is~$N$, with $x \notin \FV{N}$. Since $N
+  \beredpar N$ by \olref[pbe]{thm:refl}, we have $M \beredpar M'$ by
+  \olref[pbe]{defn:beredpar}\olref[pbe]{defn:beredpar5}. The other cases
+  are as in \olref[b]{lem:one-par}.
 \end{proof}
 
 
