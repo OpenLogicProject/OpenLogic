@@ -141,6 +141,8 @@ translation of the classical !!{formula}~$!A$):
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -217,6 +219,9 @@ relationship is defined inductively, as follows:
 \item $\mSat{M}{(!A \lif !B)}[w]$ iff, whenever $w' \geq w$ and
   $\mSat{M}{!A}[w']$, then $\mSat{M}{!B}[w']$.
 \end{enumerate}
+(For $\lnot !A$, $\ltrue$, and $!A \liff !B$ read $!A \lif \lfalse$,
+$\lfalse \lif \lfalse$, and $(!A \lif !B) \land (!B \lif !A)$,
+respectively.)
 It is a good exercise to try to show that $\lnot (p \land q) \lif
 (\lnot p \lor \lnot q)$ is not intuitionistically valid, by cooking up a
 Kripke !!{structure} that provides a counterexample.
