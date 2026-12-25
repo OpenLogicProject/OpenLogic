@@ -56,3 +56,20 @@
 % Compile non-localized files anyway
 
 \let\OLUnLocalizedHook\relax
+
+% In the debug build a chapter does not start a new page. It starts on
+% the page that is being filled only if there is room there for the
+% chapter title (up to two lines), the source line and the heading of
+% the first section, and two lines of text. Otherwise the page ends
+% there, short, and the chapter starts the next one.
+% (\chapter gives the chapter style to the page that is being filled
+% when it is read. A title that did not fit moved to the next page and
+% left that style behind, on a page stretched to its full height; a
+% title that just fit stayed at the foot of the page, with its first
+% section on the next one.)
+% (depends on memoir)
+
+\makeatletter
+\let\ol@debug@chapter\chapter
+\renewcommand*{\chapter}{\Needspace{21\baselineskip}\ol@debug@chapter}
+\makeatother
