@@ -84,7 +84,9 @@ A remarkable result is the following:
   symbol is~$3$, $1$ being the number of~$\TMendtape$ and $2$ being
   the number of~$\TMblank$). At the left end of this sequence of blocks
   (separated by $\TMblank$ symbols on the tape of~$U$), it writes a
-  single~$\TMstroke$, the code for~$\TMendtape$.
+  single~$\TMstroke$, the code for~$\TMendtape$. It also appends a
+  block of two strokes for an initial blank square; whenever the simulated
+  head moves beyond the represented tape, it appends another such block.
 
   $U$ now has on its tape: the index~$e$, the number~$n$, the code
   number of the start state (the ``current state''), the number of the
@@ -123,14 +125,18 @@ A remarkable result is the following:
   If in step~\olref{find-inst} it turns out that the description
   of~$M_e$ contains no instruction for the current
   ``state''/``symbol'' pair, then $M_e$ would halt. If this happens,
-  $U$ erases the part of its tape to the left of the ``tape.'' For
+  $U$ erases the part of its tape to the left of the ``tape,'' and the
+  code for~$\TMendtape$ at the beginning of the ``tape.'' For
   each block of three~$\TMstroke$'s (representing a~$\TMstroke$ on
   $M_e$'s tape), it writes a $\TMstroke$ on the left end of its own
-  tape, and successively erases the ``tape.'' When this is done,
-  $U$'s~tape contains a single block of~$\TMstroke$'s of length~$m$.
+  tape, and successively erases the ``tape.'' If only blocks of
+  two~$\TMstroke$'s (representing~$\TMblank$) are left, it erases them
+  as well. When this is done, $U$'s~tape contains a single block
+  of~$\TMstroke$'s of length~$m$.
   
-  If $U$ encounters something other than a block of
-  three~$\TMstroke$'s on the ``tape,'' it immediately halts. Since
+  If $U$ encounters anything else on the ``tape,'' it erases the rest of
+  the ``tape,'' writes $\TMblank\TMstroke$ to the right of the
+  $\TMstroke$'s it has already written, and halts. Since
   $U$'s~tape in this case does not contain a single block
   of~$\TMstroke$'s, its output is not a natural number, i.e., $f(e,n)$
   is undefined in this case.
