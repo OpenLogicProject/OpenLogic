@@ -21,25 +21,23 @@ set of worlds).
 \end{thm}
 
 \begin{proof}
-  Assume $\mModel{M}=\tuple{W, R, V}$ is such that $\mSat/{M}{!A}$ and $P$ 
-  is the set of !!{propositional variable}s occurring in~$!A$. Define
+  Assume $\mModel{M}=\tuple{W, R, V}$ is such that $\mSat/{M}{!A}$ and $\Sigma$ 
+  is the set of !!{subformula}s of~$!A$. Define
   $\mModel{M'}=\tuple{W', R', V'}$ by letting $W' = \Setabs{[w]}{w \in W}$ 
-  where $[w] = \Setabs{p \in P}{w \in V(p)}$, $R'$ be the subset relation, 
+  where $[w] = \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}$, $R'$ be the subset relation, 
   and $V'(p)=\Setabs{[w]}{p \in [w]}$. It should be clear that $W'$ is a 
   finite set and that $\mModel{M'}$ is !!a{relational model}.
 
-  It can be shown, by induction on~$!A$, that 
+  It can be shown, by induction on~$!B$, that 
   \[
-    \mSat{M}{!A}[w] \text{ iff } \mSat{M'}{!A}[{[w]}]
+    \mSat{M}{!B}[w] \text{ iff } \mSat{M'}{!B}[{[w]}]
   \]
-  for all !!{formula}s $!A$ with only !!{propositional variable}s
-  from~$P$. This is left as an exercise for the reader.
+  for all $!B \in \Sigma$. This is left as an exercise for the reader.
 \end{proof}
 
 \begin{prob}
 Finish the proof of \olref[int][sc][dec]{thm:decidability} by showing
-that $\mSat{M,w}{!A}$ iff $\mSat{M',[w]}{!A}$ for all !!{formula}s~$!A$
-with only propositional variables from~$P$. 
+that $\mSat{M,w}{!B}$ iff $\mSat{M',[w]}{!B}$ for all $!B \in \Sigma$. 
 \end{prob}
 
 From \olref{thm:decidability} it follows that there is an algorithm to
