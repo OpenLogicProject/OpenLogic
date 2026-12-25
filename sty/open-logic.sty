@@ -385,7 +385,22 @@
 
 \newlength{\olphotowidth}
 \setlength{\olphotowidth}{.4\textwidth}
+% Photos are wrapped by the text without space above and below them
+% (wrapfig uses \intextsep for that space). A table or figure placed in
+% the text ([h]) keeps the space of the class above and below it.
+% Nothing is changed for tables and figures when \@addtocurcol of the
+% LaTeX kernel is not the command that sets \intextsep around them.
+\newlength{\olintextsep}
+\setlength{\olintextsep}{\intextsep}
 \setlength{\intextsep}{0pt}
+\makeatletter
+\edef\ol@tempa{\noexpand\in@{\string\intextsep}{\meaning\@addtocurcol}}
+\ol@tempa
+\ifin@
+  \let\ol@addtocurcol\@addtocurcol
+  \def\@addtocurcol{\intextsep\olintextsep \ol@addtocurcol}
+\fi
+\makeatother
 \setlength{\columnsep}{0pt}
 
 \tagtrue{olphotos} % include photos
