@@ -179,6 +179,29 @@
 \RequirePackage{zref-clever}
 \zcsetup{nameinlink,hyperref=auto}
 
+% Header of a statement: the spaces between name, number and note do not
+% stretch, and the space after the header takes their stretching, so
+% that the first line of the statement breaks as before. (amsthm sets
+% them as ordinary spaces of the first line of the statement, and they
+% stretch with that line.) Nothing is changed when amsthm does not
+% define the header as it does in v2.20.6.
+\makeatletter
+\def\ol@thmhead@amsthm#1#2#3{%
+  \thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+  \thmnote{ {\the\thm@notefont(#3)}}}
+\ifx\thmhead@plain\ol@thmhead@amsthm
+  \def\ol@thmheadspace{%
+    \hskip\fontdimen\tw@\font\@minus\fontdimen4\font\relax
+    \advance\thm@headsep\z@\@plus\fontdimen\thr@@\font\relax}
+  \def\ol@thmhead#1#2#3{%
+    \thmname{#1}%
+    \thmnumber{\@ifnotempty{#1}{\ol@thmheadspace}\@upn{#2}}%
+    \thmnote{\ol@thmheadspace{\the\thm@notefont(#3)}}}
+  \ifx\thmhead\thmhead@plain \let\thmhead\ol@thmhead \fi
+  \let\thmhead@plain\ol@thmhead
+\fi
+\makeatother
+
 % Load localization file for English
 \input{\olpath/open-logic-locale.sty}
 
