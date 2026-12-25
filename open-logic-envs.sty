@@ -154,7 +154,53 @@
 
 % - `defish`: for definition-like material, e.g., rules
 
-\newenvironment{defish}{\begin{oframed}\noindent}{\end{oframed}}
+% A `defish` block that follows a heading: when no part of the block
+% fits on the page of the heading, framed.sty ends the page there and
+% the heading stays alone at the foot. The heading now moves to the
+% next page with the block. For that, a block that follows a heading is
+% begun without the two places where framed.sty lets the page break
+% between the heading and the block; and where framed.sty would end the
+% page before any part of the block is set, the page is broken at the
+% last place before the heading instead. Only with framed.sty v0.96
+% (2011/10/22); with another version nothing changes.
+\def\ol@defish@MakeFramed#1{\par
+  \let\MakeFramed\ol@fr@MakeFramed
+  \ifdim\OuterFrameSep=\maxdimen \OuterFrameSep\topsep \fi
+  \fb@sizeofframe\FrameCommand
+  \let\width\fb@frw \let\height\fb@frh
+  \addvspace{\OuterFrameSep}%
+  \fb@adjheight
+  \setbox\@tempboxa\vbox\bgroup
+    \let\fb@put@frame\ol@fr@put@frame
+    #1%
+    \textwidth\hsize \columnwidth\hsize}
+\def\ol@defish@put{%
+  \let\fb@put@frame\ol@fr@put@frame
+  \ifinner\else
+    \setbox\tw@\hbox{}%
+    \let\ol@fr@eject\eject
+    \def\eject{\let\eject\ol@fr@eject
+      \ifvoid\tw@ \eject \else \ol@defish@move \fi}%
+  \fi
+  \fb@put@frame}
+\def\ol@defish@move{%
+  \begingroup
+    \dimen@\pagegoal \advance\dimen@-\pagetotal
+    \advance\dimen@\pageshrink \advance\dimen@ 2\baselineskip
+    \vskip\dimen@ \hbox{}\vskip-\dimen@ \penalty\@M
+  \endgroup
+  \prevdepth-\@m\p@}
+\let\ol@defish@heading\relax
+\@ifpackagelater{framed}{2011/10/22}{%
+  \@ifpackagelater{framed}{2011/10/23}{}{%
+    \let\ol@fr@MakeFramed\MakeFramed
+    \let\ol@fr@put@frame\fb@put@frame
+    \def\ol@defish@heading{%
+      \let\MakeFramed\ol@defish@MakeFramed
+      \let\fb@put@frame\ol@defish@put}}}{}
+\newenvironment{defish}{%
+  \if@nobreak \ol@defish@heading \fi
+  \begin{oframed}\noindent}{\end{oframed}}
 
 % - `derivation`: for derivations, a tabular environment with three
 % colums for line number, formula, and justification.
