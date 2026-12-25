@@ -72,13 +72,19 @@
 \begin{prop}
   If $\Gamma$ contains both $\sFmla{\True}{!A}[\sigma]$ and
   $\sFmla{\False}{!A}[\sigma]$, for some !!{formula}~$!A$ and
-  prefix~$\sigma$, then $\Gamma$ is unsatisfiable.
+  prefix~$\sigma$\iftag{prvFalse}{, or it contains
+  $\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{, or it contains
+  $\sFmla{\False}{\ltrue}[\sigma]$}{}, then $\Gamma$ is unsatisfiable.
 \end{prop}
 
 \begin{proof}
   There cannot be a model~$\mModel{M}$ and interpretation~$f$ of
   $P(\Gamma)$ such that both $\mSat{M}{!A}[f(\sigma)]$ and
-  $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ Always
+  $\mSat/{M}{\lfalse}[f(\sigma)]$, so $\mModel{M}$ cannot satisfy
+  $\sFmla{\True}{\lfalse}[\sigma]$ either.}{}\iftag{prvTrue}{ Always
+  $\mSat{M}{\ltrue}[f(\sigma)]$, so $\mModel{M}$ cannot satisfy
+  $\sFmla{\False}{\ltrue}[\sigma]$ either.}{}
 \end{proof}
 
 \begin{thm}[Soundness]
@@ -116,8 +122,7 @@ have to show that the extended branch, i.e., $\Gamma$ together with
 the conclusions of the rule, is still satisfiable. If the rule results
 in a split branch, we have to show that at least one of the two
 resulting branches is satisfiable.
-\tagfalse{prvDiamond}
-First, we consider the possible inferences with only one premise.
+First, we consider the nonbranching rules.
 \begin{enumerate}
 \item The branch is expanded by applying $\TRule{\True}{\lnot}$ to
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Then the extended
@@ -138,7 +143,7 @@ First, we consider the possible inferences with only one premise.
   both $\sFmla{\True}{!B}[\sigma]$ and $\sFmla{\True}{!C}[\sigma]$
   with respect to~$f$.
 \item The branch is expanded by applying $\TRule{\False}{\lor}$ to
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: Exercise.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: Exercise.
 \item The branch is expanded by applying $\TRule{\False}{\lif}$ to
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: This results in two
   new !!{signed formula}s on the branch: $\sFmla{\True}{!B}[\sigma]$ and
@@ -165,7 +170,7 @@ First, we consider the possible inferences with only one premise.
 \item The branch is expanded by applying $\TRule{\False}{\Box}$ to
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$:
   \iftag{probBox}{Exercise.}{This results in a new !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$, where $\sigma.n$ is a
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$, where $\sigma.n$ is a
     new prefix on the branch, i.e., $\sigma.n \notin P(\Gamma)$.
     Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
     interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$,
@@ -189,7 +194,7 @@ First, we consider the possible inferences with only one premise.
 \item The branch is expanded by applying $\TRule{\True}{\Diamond}$ to
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$:
   \iftag{probDiamond}{Exercise.}{This results in a new !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$, where $\sigma.n$ is a
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$, where $\sigma.n$ is a
     new prefix on the branch, i.e., $\sigma.n \notin P(\Gamma)$.
     Since $\Gamma$ is satisfiable, there is a $\mModel{M}$ and
     interpretation~$f$ of $P(\Gamma)$ such that $\mSat{M}{\Gamma}[f]$,
@@ -219,7 +224,7 @@ First, we consider the possible inferences with only one premise.
     i.e., $\mModel{M}, f$ satisfies $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Now let's consider the possible inferences with two premises.
+Now let's consider the branching rules.
 \begin{enumerate}
 \item The branch is expanded by applying $\TRule{\False}{\land}$ to
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, which results in
@@ -258,7 +263,7 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
   of~$P(\Delta)$ into~$\mModel{M}$, and $\mModel{M}$ satisfies~$\Delta$ with
   respect to~$f$. But by \olref{thm:tableau-soundness}, $\Delta$ is
   unsatisfiable since it has a closed !!{tableau}, a
-  contradiction. So we must have $\Gamma \Proves !A$ after all.
+  contradiction. So we must have $\Gamma \Entails !A$ after all.
 \end{proof}
 
 \begin{cor}

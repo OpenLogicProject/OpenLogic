@@ -13,13 +13,14 @@
 The approach of \olref[acc]{sec} does not work in the case of models
 that are euclidean or serial and euclidean. Consider the model at the
 top of \olref{fig:ser-eucl}, which is both euclidean and serial. Let
-$\Gamma = \{p, \Box p \}$. When taking a filtration through $\Gamma$,
+\iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p,
+\Diamond\lnot p, \Box p\}$}. When taking a filtration through $\Gamma$,
 then $[w_1] = [w_3]$ since $w_1$ and $w_3$ are the only worlds that
 agree on~$\Gamma$. Any filtration will also have the arrow inherited
 from $\mModel{M}$, as depicted in \olref{fig:ser-eucl2}. That model
 isn't euclidean. Moreover, we cannot add arrows to that model in order
 to make it euclidean. We would have to add double arrows between
-$[w_2]$ and $[w_4]$, and then also between $w_2$ and~$w_5$. But $\Box
+$[w_2]$ and $[w_4]$, and then also between $[w_2]$ and~$[w_5]$. But $\Box
 p$ is supposed to be true at~$w_2$, while $p$ is false at~$w_5$.
 
 \begin{figure}[htpb]
@@ -67,6 +68,7 @@ p$ is supposed to be true at~$w_2$, while $p$ is false at~$w_5$.
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},

@@ -92,7 +92,7 @@ Notice that the converse implications of \olref{thm:soundschemas} do
 not hold: it's not true that if a model verifies a schema, then the
 accessibility relation of that model has the corresponding property.
 In the case of \Ax{T} and reflexive models, it is easy to give an
-example of a model in which \Ax{T} itself fails: let $W = \{w\}$ and
+example of a model in which \Ax{T} itself fails: let $W = \{w\}$, $R = \emptyset$, and
 $V(p) = \emptyset$. Then $R$ is not reflexive, but $\mSat{M}{\Box
   p}[w]$ and $\mSat/{M}{p}[w]$. But here we have just a single
 instance of \Ax{T} that fails in~$\mModel{M}$; other instances, e.g.,
@@ -103,8 +103,8 @@ models, too:
 
 \begin{prop}\ollabel{prop:reflexive}
   Let $\mModel{M} = \tuple{W, R, V}$ be a model such that $W = \{u, v
-  \}$, where worlds $u$ and $v$ are related by $R$: i.e., both $Ruv$
-  and $Rvu$.  Suppose that for all $p$: $u \in V(p) \Leftrightarrow v
+  \}$, where worlds $u$ and $v$ are related by $R$: i.e., $R = \{\tuple{u, v}, \tuple{v, u}\}$.
+  Suppose that for all $p$: $u \in V(p) \Leftrightarrow v
   \in V(p)$. Then:
   \begin{enumerate}
   \item For all $!A$: $\mSat{M}{!A}[u]$ if and only if
