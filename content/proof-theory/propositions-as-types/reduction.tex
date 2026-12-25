@@ -59,7 +59,7 @@ of $\redone$ is called a \emph{redex}, and the term to the right is
 called the \emph{reductum}. Unlike untyped lambda calculus, where only
 $(\lambd[x][N])Q$ is considered to be redex, in the typed lambda
 calculus the syntax is extended to terms involving $\pair{N}{M}$,
-$\proj{i}{N}$, $\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$, and
+$\proj{i}{N}$, $\inj[!A]{i}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$, and
 $\abort{!A}{N}$, with corresponding redexes.
 
 Similarly we have reduction for disjunction:
@@ -91,7 +91,7 @@ Similarly we have reduction for disjunction:
 \end{gather*}
 This corresponds to a reduction on proof terms:
 \begin{gather*}
-  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
 \end{gather*}
 where $M$ is the proof term of~$\delta$, and $N_i$ is the proof term
 of~$\delta_i$. This is the beta reduction rule for sum types.
@@ -172,8 +172,9 @@ permutation conversions. These apply to (sub)!!{proof}s that end in a
   \TrinaryInfC{$!C_i$}
   \DisplayProof
 \end{multline*}
-If the proof terms of $\delta$, $\delta_1$, and $\delta_2$ are $M$,
-$N_1$, and $N_2$, respectively, the corresponding reduction rule for
+If the proof term of the sub-!!{proof} ending in $!A_1 \lor !A_2$ is~$M$,
+and those of $\delta_1$ and $\delta_2$ are $N_1$ and~$N_2$,
+respectively, the corresponding reduction rule for
 proof terms, i.e., $\lambd$ terms, is:
 \[
   \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
@@ -186,7 +187,7 @@ sub-!!{proof} ending in a detour. Similarly, $\beta$-reduction applies
 to subterms of $\lambd$-terms. If $N$ is a subterm of $M$, $N \redone
 N'$, we can replace the subterm $N$ in~$M$ by $N'$ to obtain $M'$. In
 that case we also write $M \redone M'$. If there is a sequence $M = M_1
-\redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ (including
+\redone M_2 \redone M_3 \redone \dots \redone M_k = M'$ (including
 where $k=1$, i.e., $M = M'$) we write $M \red M'$.
 
 A !!{proof} where no conversion can be applied to any sub-!!{proof}
