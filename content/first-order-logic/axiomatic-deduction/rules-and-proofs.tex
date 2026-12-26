@@ -14,17 +14,17 @@
 
 \begin{explain}
   Axiomatic !!{derivation}s are perhaps the simplest !!{derivation} system for
-  logic. !!^a{derivation} is just a sequence of !!{formula}s.  To
-  count as !!a{derivation}, every !!{formula} in the sequence must
+  logic. !!^a{derivation} is just a sequence of !!{sentence}s.  To
+  count as !!a{derivation}, every !!{sentence} in the sequence must
   either be an instance of an axiom, or must follow from one or more
-  !!{formula}s that precede it in the sequence by a rule of inference.
-  !!^a{derivation} !!{derive}s its last !!{formula}.
+  !!{sentence}s that precede it in the sequence by a rule of inference.
+  !!^a{derivation} !!{derive}s its last !!{sentence}.
 \end{explain}
 
 \begin{defn}[!!^{derivability}]
-If $\Gamma$ is a set of !!{formula}s of $\Lang L$ then a
+If $\Gamma$ is a set of !!{sentence}s of $\Lang L$ then a
 \emph{!!{derivation}} from~$\Gamma$ is a finite sequence $!A_1$,
-\dots,~$!A_n$ of !!{formula}s where for each $i \le n$ one of the
+\dots,~$!A_n$ of !!{sentence}s where for each $i \le n$ one of the
 following holds:
 \begin{enumerate}
 \item $!A_i \in \Gamma$; or
@@ -33,6 +33,10 @@ following holds:
   $k < i$) by a rule of inference.
 \end{enumerate}
 \end{defn}
+
+\iftag{FOL}{So every step of !!a{derivation} is !!a{sentence}: the axioms
+and rules of inference are only applied to !!{sentence}s, and
+!!{formula}s with free !!{variable}s never occur as steps.}{}
 
 What counts as a correct !!{derivation} depends on which inference
 rules we allow (and of course what we take to be axioms).  And an
@@ -58,7 +62,7 @@ Similarly, if $!A$ is one of the axioms, then $!A$ by itself is
   If $!A$ is an axiom, then $!A$ is a correct inference step.
 \end{quote}
 It gets more interesting if the rule of inference appeals to
-!!{formula}s that appear before the step considered. The following
+!!{sentence}s that appear before the step considered. The following
 rule is called \emph{modus ponens:}
 \begin{quote}
   If $!B \lif !A$ and $!B$ occur higher up in the !!{derivation},
@@ -75,19 +79,19 @@ If this is the only rule of inference, then our definition of
 \end{enumerate}
 The last clause says that $!A_i$ follows from~$!A_j$ ($!B \lif !A_i$) and $!A_k$
 ($!B$) by modus ponens. If we can go from $1$ to~$n$, and
-each time we find !!a{formula}~$!A_i$ that is either in~$\Gamma$, an
+each time we find !!a{sentence}~$!A_i$ that is either in~$\Gamma$, an
 axiom, or which a rule of inference tells us that it is a correct
 inference step, then the entire sequence counts as a correct
 !!{derivation}.
 
 \begin{defn}[!!^{derivability}]
-A !!{formula}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
-$\Gamma \Proves !A$, if there is !!a{derivation} from $\Gamma$ ending
-in $!A$.
+!!^a{sentence}~$!A$ is \emph{!!{derivable}} from $\Gamma$, written
+$\Gamma \Proves !A$, if there is !!a{derivation} from \iftag{FOL}{a
+finite subset of~}{}$\Gamma$ ending in $!A$.
 \end{defn}
 
 \begin{defn}[Theorems]
-!!^a{formula}~$!A$ is a \emph{theorem} if there is !!a{derivation}
+!!^a{sentence}~$!A$ is a \emph{theorem} if there is !!a{derivation}
 of~$!A$ from the empty set.  We write $\Proves !A$ if $!A$ is a
 theorem and $\Proves/ !A$ if it is not.
 \end{defn}
