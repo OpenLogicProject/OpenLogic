@@ -45,34 +45,35 @@ exists by the Axiom of Union, and so by Well-Ordering there is some
 $<$ which well-orders $\bigcup A$. Now let $f(x) = \text{the $<$-least
 member of }x$. This is a choice function for $A$.
 
-\emph{Right-to-left.} Fix $A$. By Choice, there is a choice function,
+\emph{Right-to-left.} The empty set is well-ordered by the empty
+relation. Fix $A\ne\emptyset$. By Choice, there is a choice function,
 $f$,  for $\Pow{A} \setminus \{\emptyset\}$. Using Transfinite
 Recursion, define a function:
 \begin{align*}
 	g(0) &= f(A)\\
 	g(\alpha) &= 
 		\begin{cases}
-			\text{stop!{}} &\text{if }A = \funimage{g}{\alpha}\\
+			\text{stop!{}} &\text{if }A \subseteq \funimage{g}{\alpha}\\
 			f(A \setminus \funimage{g}{\alpha}) & \text{otherwise}\\	
 		\end{cases}
 \end{align*}
 The indication to ``stop!'' is just a shorthand for what would
 otherwise be a more long-winded definition. That is, when $A =
 \funimage{g}{\alpha}$ for the first time, let $g(\delta) = A$ for all
-$\delta \leq \alpha$. Now, in the first instance, we can only be sure that this defines a \emph{term} (see the remarks after \olref[sth][spine][recursion]{transrecursionschema}); but we will show that we indeed have a function.
+$\delta \geq \alpha$. Now, in the first instance, we can only be sure that this defines a \emph{term} (see the remarks after \olref[sth][spine][recursion]{transrecursionschema}); but we will show that its restriction to the stages before the first stop is a set function.
 
-Since $f$ is a choice function, for each $\alpha$ (when defined) we have $g(\alpha) =
+Since $f$ is a choice function, for each $\alpha$ before the first stop we have $g(\alpha) =
 f(A \setminus \funimage{g}{\alpha}) \in A \setminus
 \funimage{g}{\alpha}$; i.e., $g(\alpha) \notin \funimage{g}{\alpha}$.
 So if $g(\alpha) = g(\beta)$ then $g(\beta) \notin
 \funimage{g}{\alpha}$, i.e., $\beta \notin \alpha$, and similarly
 $\alpha \notin \beta$. So $\alpha = \beta$, by Trichotomy. So $g$ is
-!!{injective}.
+!!{injective} before the first stop.
 
 Next, observe that we do stop!{}, i.e.\ that there is some (least) ordinal $\alpha$ such that $A = g[\alpha]$. For suppose otherwise; then as $g$ is !!{injective} we would have $\cardless{\alpha}{\Pow{A} \setminus \{\emptyset\}}$ for
-every ordinal $\alpha$, contradicting \olref[hartogs]{HartogsLemma}. Hence also $\ran{g} = A$.
+every ordinal $\alpha$, contradicting \olref[hartogs]{HartogsLemma}. Hence the set function $h=\funrestrictionto{g}{\alpha}$ has $\ran{h}=A$.
 
-Assembling these facts, $g$ is !!a{bijection} from some ordinal to $A$. Now $g$ can be used to well-order $A$.
+Assembling these facts, $h$ is !!a{bijection} from the ordinal $\alpha$ to $A$. Now $h$ can be used to well-order $A$.
 \end{proof}
 
 So Well-Ordering and Choice stand or fall together. But the question
