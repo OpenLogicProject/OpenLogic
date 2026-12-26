@@ -107,37 +107,37 @@ are primitive recursive.
   recursive, this defines a primitive recursive relation. 
 \item A line in $\delta$ is justified by \QR{} if it is of the form
   $!B \lif \lforall[x][!A(x)]$, a preceding line is $!B \lif !A(c)$
-  for some !!{constant}~$c$, and $c$ does on occur in~$!B$. This is
+  for some !!{constant}~$c$, and $c$ does not occur in~$!B$ or~$!A(x)$. This is
   the case iff
   \begin{enumerate}
   \item there is !!a{sentence}~$!B$ and
   \item !!a{formula}~$!A(x)$ with a single variable~$x$ free so that
   \item line $i$ contains $!B \lif \lforall[x][!A(x)]$
   \item some line $j < i$ contains $!B \lif \Subst{!A}{c}{x}$ for a constant~$c$
-  \item which does not occur in~$!B$.
+  \item which does not occur in~$!B$ or~$!A(x)$.
   \end{enumerate}
   All of these can be tested primitive recursively, since the G\"odel
   numbers of $!B$, $!A(x)$, and $x$ are less than the G\"odel number of the
-  formula on line~$i$, and that of $a$ less than the G\"odel number of the
+  formula on line~$i$, and that of $c$ less than the G\"odel number of the
   formula on line~$j$:
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{b < (d)_i}{\bexists{x <
-        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}
-    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{}\bexists{x <
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < (d)_j}{(}
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
-    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
-    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
-      \len{b}}{(b)_k \neq (c)_0})
+      \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
+      \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {}\\ \bforall{k <
+        \len{b \concat a}}{(b \concat a)_k \neq (c)_0})
   \end{multline*}
   Here we assume that $c$ and $x$ are the G\"odel numbers of the
-  variable and constant considered as terms (i.e., not their symbol
+  constant and variable considered as terms (i.e., not their symbol
   codes).  We test that $x$ is the only free variable of~$!A(x)$ by
   testing if $\Subst{!A(x)}{c}{x}$ is !!a{sentence}, and ensure that
-  $c$ does not occur in $!B$ by requiring that every symbol of~$!B$ is
-  different from~$c$.
+  $c$ does not occur in $!B$ or~$!A(x)$ by requiring that every symbol
+  of $!B$ and~$!A(x)$ is different from~$c$.
 
   We leave the other version of \QR{} as an exercise.
 \item $d$ is the G\"odel number of a correct !!{derivation} iff every
@@ -198,7 +198,7 @@ antecedents and given !!{sentence} as consequent:
 \begin{align*}
   \fn{hCond}(s, y, 0) & = y \\
   \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
-  \concat \fn{Cond}(s, y, n) \concat \Gn{)}\\
+  \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
   \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
   \intertext{So we can define $\Prf[\Gamma](x, y)$ by}
   \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\

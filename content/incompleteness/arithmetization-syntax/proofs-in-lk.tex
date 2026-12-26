@@ -39,8 +39,8 @@ as follows:
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
 \item If $\pi$ ends in an inference with one or two premises, has
-  $\Gamma \Sequent \Delta$ as its conclusion, and $\pi_1$ and $\pi_2$ are the immediate subproof ending
-  in the premise of the last inference, then $\Gn{\pi}$ is 
+  $\Gamma \Sequent \Delta$ as its conclusion, and $\pi_1$ (and $\pi_2$ in the two-premise case) are the immediate
+  subproofs ending in the respective premises of the last inference, then $\Gn{\pi}$ is 
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ or}\\ 
     & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
@@ -95,7 +95,7 @@ Having settled on a representation of !!{derivation}s, we must also
 show that we can manipulate such !!{derivation}s primitive recursively,
 and express their essential properties and relations so.  Some
 operations are simple: e.g., given a G\"odel number~$p$ of
-!!a{derivation}, $\fn{EndSeq}(p) = (p)_{(p)_0+1}$ gives us the G\"odel
+!!a{derivation}, $\fn{EndSequent}(p) = (p)_{(p)_0+1}$ gives us the G\"odel
 number of its end-sequent and $\fn{LastRule}(p) = (p)_{(p)_0+2}$ the
 code of its last rule.  The property $\fn{Sequent}(s)$ defined by
 \[
@@ -209,7 +209,7 @@ We then define $\fn{Correct}(p)$ as
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
   (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
-The first line ensures that the end-sequent of~$d$ is actually a
+The first line ensures that the end-sequent of~$p$ is actually a
 sequent consisting of !!{sentence}s. The last line covers the case
 where $p$ is just an initial sequent.
 \end{proof}
@@ -240,7 +240,7 @@ where $p$ is just an initial sequent.
 \begin{proof}
   !!^a{derivation}~$\pi$ is correct if every one of its inferences
   is a correct application of a rule, i.e., if every one of its
-  sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(d)$
+  sub-!!{derivation}s ends in a correct inference. So, $\fn{Deriv}(p)$
   iff
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
@@ -271,7 +271,7 @@ $(\fn{EndSequent}(x))_0$ is the code of the left side of the end
 sequent and $(\fn{EndSequent}(x))_1$ the right side.  So we can
 express ``the right side of the end-sequent of~$\pi$ is~$!A$'' as
 $\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 =
-x$.  The left side of the end-sequent of $\pi$ is of course
+y$.  The left side of the end-sequent of $\pi$ is of course
 automatically finite, we just have to express that every sentence in
 it is in~$\Gamma$.  Thus we can define $\Prf[\Gamma](x, y)$ by
 \begin{align*}
