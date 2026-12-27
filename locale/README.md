@@ -17,11 +17,7 @@ reader. Most of the translations have been provided by [Kokuno
 Yumeto](https://github.com/KokunoYumeto) and include translations of
 the textbooks included in the man OpenLogic repository.
 
-The Portuguese versions of _Sets, Logic, Computation_ and _Set Theory_
-were translated by [Pedro Sá de Lima](https://github.com/Pedrosalima).
-The remaining textbooks started from draft translations that Kokuno
-Yumeto contributed and were revised, reworked and unified into the
-current edition by Pedro.
+The Portuguese edition was translated and is maintained by [Pedro Sá de Lima](https://github.com/Pedrosalima); drafts for the parts his translation did not yet cover were contributed by Kokuno Yumeto, and Pedro revised and reworked them for the edition.
 
 ## Arabic ([العربية](https://en.wikipedia.org/wiki/Arabic), ar)
 
@@ -133,11 +129,12 @@ releases](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases)
 [Local PDF builds](pt/) · [Other
 releases](https://github.com/OpenLogicProject/OpenLogic-pt/releases)
 
-[Pedro Sá de Lima](https://github.com/Pedrosalima) originally
-translated the material correesponding to _Set Theory_ and _Sets,
-Logic, Computation_, prepared translated versions of these textbooks,
-and reviewed, revised, and reworked additions by [Kokuno
-Yumeto](https://github.com/KokunoYumeto).
+_Sets, Logic, Computation_ and _Set Theory_ were translated by [Pedro
+Sá de Lima](https://github.com/Pedrosalima). The remaining textbooks
+started from draft translations contributed by Kokuno Yumeto (pull
+requests #2–#20), which Pedro Sá de Lima revised, reworked and
+unified; he maintains the edition. Details are in the repository's
+README.
 
 ## Punjabi (Gurmukhi) ([ਪੰਜਾਬੀ](https://en.wikipedia.org/wiki/Punjabi_language), pa)
 
