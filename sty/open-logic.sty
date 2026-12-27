@@ -1,6 +1,13 @@
 % OpenLogic Project
 % Master Style Package
 
+% Fonts of a localization, and whatever else has to come before babel.
+% The file is optional.
+
+\ifdefined\ollangid
+  \InputIfFileExists{\olpath/locale/\ollangid/open-logic-fonts.sty}{}{}
+\fi
+
 % load various required standard packages
 % let LaTeX find those
 
@@ -12,7 +19,7 @@
   \AtBeginDocument{\selectlanguage{english}}
 \fi
 
-\RequirePackage{amsmath}
+%\RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{extarrows}
 \RequirePackage{mathdots}
@@ -27,8 +34,79 @@
 \RequirePackage{nicefrac}
 \RequirePackage{rotating}
 
-\RequirePackage{natbib}
-\setcitestyle{authoryear}
+% Quotation marks in the list of works, in the language of the text. For
+% a language it has none for, csquotes would print question marks; with
+% the second line it uses the English ones.
+\RequirePackage{csquotes}
+\DeclareQuoteAlias{english}{fallback}
+
+% The options keep the citations as they were with natbib: "Feferman et
+% al. (1986, 1990)", in the order given, "et al." from three authors on,
+% and no initials. The list of works has the names of all authors.
+\RequirePackage[backend=biber,style=authoryear-comp,natbib=true,
+  sortcites=false,maxcitenames=2,maxbibnames=99,
+  uniquename=false,uniquelist=false,useprefix=true]{biblatex}
+
+% As in natbib, \cite{Dawson1997} prints "Dawson (1997)", and
+% \cite[p.~3]{Dawson1997} prints "(Dawson, 1997, p. 3)". The \cite of
+% biblatex, "Dawson, 1997", remains for \citealt and \citealp.
+\NewCommandCopy{\olbarecite}{\cite}
+\renewrobustcmd*{\citealt}{%
+  \AtNextCite{\DeclareDelimFormat{nameyeardelim}{\addspace}}\olbarecite}
+\renewrobustcmd*{\citealp}{\olbarecite}
+\RenewDocumentCommand{\cite}{o o m}{%
+  \IfNoValueTF{#1}{\citet{#3}}
+    {\IfNoValueTF{#2}{\citep[#1]{#3}}{\citep[#1][#2]{#3}}}}
+% \citeyear and \citeyearpar with the letter, "1988a", and "n.d."
+\DeclareCiteCommand{\citeyear}
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\printtext[bibhyperref]{\printlabeldateextra}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\DeclareCiteCommand{\citeyearpar}[\mkbibparens]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\printtext[bibhyperref]{\printlabeldateextra}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+% A localization can have a file `bib/open-logic-<langid>.bib` of its
+% own. It is read first: an entry in it replaces the entry with the same
+% key in `open-logic.bib`.
+\ifdefined\ollangid
+  \IfFileExists{\olpath/locale/\ollangid/bib/open-logic-\ollangid.bib}
+    {\addbibresource{\olpath/locale/\ollangid/bib/open-logic-\ollangid.bib}}
+    {}
+\fi
+\addbibresource{\olpath/bib/open-logic.bib}
+% A textbook can have one, too, with the name of its driver (`il.bib`).
+\ifdefined\oljobname
+  \IfFileExists{\oljobname.bib}{\addbibresource{\oljobname.bib}}{}
+\fi
+
+% The heading of the class, with the entry in the table of contents. The
+% list of works is set in English in right-to-left languages: they say so
+% in \bibpreamble.
+\providecommand*{\bibpreamble}{}
+\defbibheading{bibliography}[\bibname]{\bibsection\bibpreamble}
+\appto{\bibsetup}{\sloppy}
+
+% DOI and URL are not words of the language of the text (in Turkish the
+% small letter of I has no dot, and pdfLaTeX hangs on it).
+\renewrobustcmd*{\mkbibacro}[1]{\textsc{\MakeLowercase[lang=en]{#1}}}
+
+% Words of our bibliography that biblatex does not have. They are in
+% open-logic-locale.sty, and a localization translates them there.
+\NewBibliographyString{interview, videointerview, videolecture, podcast,
+  audiorecording, audiobooks, motionpicture, correctedreprint,
+  correctedreprintof, translationin, englishtranslationin,
+  reprintedtranslatedin}
+
+% The drivers of the texts and textbooks, and those of the translations,
+% end with the commands of BibTeX; these keep them working.
+\providecommand*{\setcitestyle}[1]{}
+\AddToHook{begindocument/end}{%
+  \renewcommand*{\bibliographystyle}[1]{}%
+  \renewcommand*{\bibliography}[1]{\printbibliography}}
 
 \RequirePackage{tikz}
 \RequirePackage{tikzscale}
@@ -78,10 +156,11 @@
 % Load ntheorem as theorem backend thmmarks, amsmath options necessary
 % for proper placement of proof end markers. amsthm option provides
 % standard theorem styles. 
-\RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
+%\RequirePackage[thmmarks,amsmath,amsthm,hyperref]{ntheorem}
 
 % Load thmtools for nice formatting of theorem environments
-\RequirePackage{thmtools}
+% \RequirePackage{thmtools}
+\RequirePackage[thmtools-compat,thmmarks]{keytheorems}
 
 % Load cleveref for automatic inclusion of theorem names in
 % references
@@ -92,11 +171,13 @@
 \ifdefined\ollanguage
   \providecommand*{\olreferencelanguage}{\ollanguage}
 \fi
-\ifdefined\olreferencelanguage
-  \RequirePackage[capitalize,nameinlink,english,\olreferencelanguage]{cleveref}
-\else
-  \RequirePackage[capitalize,nameinlink]{cleveref} 
-\fi
+% \ifdefined\olreferencelanguage
+%   \RequirePackage[capitalize,nameinlink,english,\olreferencelanguage]{cleveref}
+% \else
+%   \RequirePackage[capitalize,nameinlink]{cleveref} 
+% \fi
+\RequirePackage{zref-clever}
+\zcsetup{nameinlink,hyperref=auto}
 
 % Load localization file for English
 \input{\olpath/open-logic-locale.sty}
@@ -330,11 +411,11 @@
       \ifdefined\ollangid
         \IfFileExists{\olpath/locale/\ollangid/photocredits/#2-credit.tex}{
           \CatchFileDef{\photocredit}{\olpath/locale/\ollangid/photocredits/#2-credit.tex}{}%
-          \addtocontents{pcr}{#3, \cpageref{photo-#2}: \photocredit\par}}{
+          \addtocontents{pcr}{#3, \zcpageref{photo-#2}: \photocredit\par}}{
           \PackageWarning{open-logic}{Photo credits \olpath/locale/\ollangid/photocredits/#2-credit.tex not found}}
       \else
         \CatchFileDef{\photocredit}{\olpath/assets/photos/#2/#2-credit.tex}{}%
-        \addtocontents{pcr}{#3, \cpageref{photo-#2}: \photocredit\par}
+        \addtocontents{pcr}{#3, \zcpageref{photo-#2}: \photocredit\par}
       \fi}{}
 \end{wrapfigure}}}{}}
 

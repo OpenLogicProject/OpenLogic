@@ -33,3 +33,12 @@ _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequent
 Zach](http://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/).
+
+---
+title:  'Sequents, Proofs, Types: An Open Introduction to Proof Theory'
+lang: en-US
+author:
+- Open Logic Project
+description: |
+  Sequents, Proofs, Types is a textbook on proof theory based on the Open Logic Project
+---

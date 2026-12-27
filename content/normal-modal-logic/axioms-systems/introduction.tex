@@ -31,8 +31,9 @@ In Hilbert-type !!{derivation} systems, !!a{derivation} of !!a{formula}
 is a sequence of !!{formula}s leading from certain axioms, via a
 handful of inference rules, to the !!{formula} in question.  Since we
 want the !!{derivation} system to match the semantics, we have to
-guarantee that the set of !!{derivable} formulas are true in all
-models (or true in all models in which all axioms are true). We'll
+guarantee that all !!{derivable} formulas are true in all
+models (or true in all models in which every substitution instance of
+every axiom is true). We'll
 first isolate some properties of modal logics that are necessary for
 this to work: the ``normal'' modal logics. For normal modal logics,
 there are only two inference rules that need to be assumed: modus
@@ -62,7 +63,7 @@ The rule of \emph{necessitation} is the inference schema
 \RightLabel{\Nec}
 \UnaryInfC{$\Box !A$}
 \end{prooftree}
-We say the !!{formula}~$!B$ follows from the !!{formula}s $!A$ by
+We say the !!{formula}~$!B$ follows from the !!{formula} $!A$ by
 necessitation iff $!B \ident \Box !A$.
 \end{defn}
 
@@ -81,9 +82,11 @@ If there is such !!a{derivation} with $!B_n \ident !A$, we say that
 $!A$ is \emph{!!{derivable} from $\Sigma$}, in symbols $\Sigma \Proves !A$.
 \end{defn}
 
-With this definition, it will turn out that the set of !!{derivable}
-formulas forms a normal modal logic, and that any !!{derivable}
-!!{formula} is true in every model in which every axiom is true. This
+With this definition, if $\Sigma$ includes $\Ax{K}$\iftag{prvDiamond}{
+and $\Dual$}{}, the set of !!{derivable}
+formulas forms a normal modal logic. Any !!{derivable}
+!!{formula} is true in every model in which every substitution instance
+of every axiom is true. This
 property of !!{derivation}s is called \emph{soundness}. The converse,
 \emph{completeness}, is harder to prove.
 

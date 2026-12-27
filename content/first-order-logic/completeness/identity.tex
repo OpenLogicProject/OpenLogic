@@ -66,7 +66,7 @@ show the following:
 \item If $\Gamma^* \Proves \eq[t][t']$, then
 \[
 \Gamma^* \Proves
-\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},,\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
 \]
 for every $n$-place !!{function}~$f$ and closed terms $t_1$, \dots,
 $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
@@ -86,11 +86,11 @@ Complete the proof of~\olref[fol][com][ide]{prop:approx-equiv}.
 \begin{defn}
 Suppose $\Gamma^*$ is a consistent and !!{complete} set in a
 language~$\Lang L$, $t$ is a closed term, and $\approx$ as in the
-previous definition. Then:
+previous definition. Let $T_0$ be the set of closed terms of $\Lang L$. Then:
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-and $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$.
+and $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$.
 \end{defn}
 
 \begin{defn}
@@ -99,7 +99,7 @@ Let $\Struct M = \Struct M(\Gamma^*)$ be the term model
 for~$\Gamma^*$ from \olref[mod]{defn:termmodel}.  Then $\Struct{\equivclass{M}{\approx}}$ is the following
 !!{structure}:
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
@@ -113,7 +113,7 @@ for~$\Gamma^*$ from \olref[mod]{defn:termmodel}.  Then $\Struct{\equivclass{M}{\
 \begin{explain}
 Note that we have defined $\Assign{f}{\equivclass{M}{\approx}}$ and
 $\Assign{R}{\equivclass{M}{\approx}}$ for elements of
-$\equivclass{\Trm[L]}{\approx}$ by referring to them as
+$\equivclass{T_0}{\approx}$ by referring to them as
 $\equivrep{t}{\approx}$, i.e., via \emph{representatives}~$t \in
 \equivrep{t}{\approx}$.  We have to make sure that these definitions
 do not depend on the choice of these representatives, i.e., that for

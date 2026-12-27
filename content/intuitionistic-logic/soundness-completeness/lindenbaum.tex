@@ -28,7 +28,7 @@ able to use a complete set $\Gamma^* \supseteq \Gamma$ to build the model
 $\mModel{M}$, as in every complete set $\Gamma^*$, we have
 $\Gamma^* \Proves !A \lor \lnot !A$.
 
-Instead of using a complete set~$\Gamma^*$, we will us the notion of
+Instead of using a complete set~$\Gamma^*$, we will use the notion of
 a prime set of formulas:
 
 \begin{defn}\ollabel{defn:prime}
@@ -51,7 +51,7 @@ a prime set of formulas:
   Let $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots, be an enumeration of
   all !!{formula}s of the form~$!B \lor !C$.  We'll define an
   increasing sequence of sets of !!{formula}s~$\Gamma_n$, where each
-  $\Gamma_{n+1}$ is defined as $\Gamma_n$ together with one new
+  $\Gamma_{n+1}$ is defined as $\Gamma_n$ together with at most one new
   !!{formula}. $\Gamma^*$ will be the union of all~$\Gamma_n$. The new
   !!{formula}s are selected so as to ensure that $\Gamma^*$ is prime
   and still $\Gamma^* \Proves/ !A$. This means that at each step we
@@ -79,7 +79,7 @@ a prime set of formulas:
 
   First we show that for all $n$, $\Gamma_n \Proves/ !A$. We proceed
   by induction on~$n$. For $n = 0$ the claim holds by the hypothesis
-  of the theorem, i.e., $\Gamma \Proves/ !A$. If $n>0$, we have to
+  of the theorem, i.e., $\Gamma \Proves/ !A$. For $n \ge 0$, we have to
   show that if $\Gamma_n \Proves/ !A$ then $\Gamma_{n+1} \Proves/ !A$. If
   $i(n)$ is undefined, $\Gamma_{n+1} = \Gamma_n$ and there is nothing
   to prove. So suppose $i(n)$ is defined. For simplicity, let $i =
@@ -120,9 +120,11 @@ a prime set of formulas:
   \lor !C_j$. $!B_j \lor !C_j$ satisfies the properties in the
   definition of $i(n)$, namely we have $\Gamma_n \Proves !B_j
   \lor !C_j$, while $!B_j \notin \Gamma_n$ and $!C_j \notin \Gamma_n$. At
-  each stage, at least one fewer disjunction $!B_i \lor !C_i$
-  satisfies the conditions (since at each stage we add either $!B_i$
-  or $!C_i$), so at some stage~$m$ we will have $j = i(m)$. But
+  every later stage, $j$ remains eligible until it is selected. The
+  least eligible index is therefore at most~$j$. Each smaller index
+  can be selected at most once, since one of its disjuncts is then
+  permanently added. There are only finitely many smaller indices,
+  so at some stage~$m$ we will have $j = i(m)$. But
   then either $!B \in \Gamma_{m+1}$ or $!C \in \Gamma_{m+1}$, contrary
   to the assumption that $!B \notin \Gamma^*$ and $!C \notin
   \Gamma^*$.

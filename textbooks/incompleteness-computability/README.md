@@ -27,7 +27,7 @@ Inside `textbooks/incompleteness-computability`, you can now compile:
 # pdflatex ic-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex ic-screen` for the bibliography.)
+do `biber ic-screen` for the bibliography.)
 
 The file `ic-screen.tex` produces a color version of the text with
 smaller margins for screen reading. `ic-print` produces a
@@ -45,3 +45,14 @@ Computability](https://ic.openlogicproject.org/)_ by [Richard
 Zach](https://richardzach.org/) is licensed under a [Creative Commons
 Attribution 4.0 International
 License](https://creativecommons.org/licenses/by/4.0/).
+
+---
+title: "Incompleteness and Computability: An Open Introduction to Gödel's Incompleteness Theorems"
+lang: en-US
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  Incompleteness and Computability is an open textbook on recursive function theory, Gödel's incompleteness
+  theorem, models of arithmetic, second-order logic, and the lambda calculus
+---

@@ -1,0 +1,64 @@
+#!/bin/bash
+
+# misc/locales - fetch and build the translations in locale/
+
+# Usage, from the main directory:
+#
+#   misc/locales get [id ...]    clone the translations, or update them
+#   misc/locales build [id ...]  compile the complete text, the textbooks,
+#                                and the index page of each translation
+#   misc/locales readme          link "Local PDF builds" in locale/README.md
+#                                for the translations that are built
+#
+# Without ids, `get` takes all translations in locale/repositories.tsv,
+# and `build` all translations found in locale/.
+
+table=locale/repositories.tsv
+
+# the lines of the table for the given ids, or all of them
+
+rows() {
+  grep -v '^#' $table | while IFS=$'\t' read -r id url branch name ; do
+    if [ $# -eq 0 ] || [[ " $* " == *" $id "* ]] ; then
+      printf '%s\t%s\t%s\t%s\n' "$id" "$url" "$branch" "$name"
+    fi
+  done
+}
+
+get() {
+  rows "$@" | while IFS=$'\t' read -r id url branch name ; do
+    if [ -d locale/$id/.git ] ; then
+      git -C locale/$id pull --ff-only < /dev/null
+    else
+      git clone --depth 1 --branch $branch $url locale/$id < /dev/null
+    fi
+  done
+}
+
+build() {
+  [ $# -gt 0 ] || set -- $(cd locale && ls -d */ | tr -d /)
+  for id in "$@" ; do
+    [ -f locale/$id/Makefile ] || continue
+    make -C locale/$id all textbooks index.html < /dev/null ||
+      echo "locale/$id: errors"
+  done
+}
+
+# In locale/README.md, "Local PDF builds" comes after the link to the
+# repository. It becomes a link if the translation has an index page, and
+# plain text if it does not. Nothing else in the file changes.
+
+readme() {
+  rows | while IFS=$'\t' read -r id url branch name ; do
+    [ $branch = main ] || url=$url/tree/$branch
+    [ -f locale/$id/index.html ] && dir=$id || dir=
+    URL=$url DIR=$dir perl -0pi -e '
+      s{(\(\Q$ENV{URL}\E/?\)\s+·\s+)\[?(Local\s+PDF\s+builds)(?:\]\([^)]*\))?}
+       {$1 . ($ENV{DIR} ? "[$2]($ENV{DIR}/)" : $2)}e' locale/README.md
+  done
+}
+
+case $1 in
+  get|build|readme) "$@" ;;
+  *) sed -n '3,14s/^# \{0,1\}//p' $0 ;;
+esac

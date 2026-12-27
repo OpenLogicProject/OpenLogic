@@ -1,0 +1,24 @@
+# Localized Textbook Makefile
+# Requires a localized latexmkrc in locale/LANGID
+# Change as needed and place in locale/LANGID/textbooks/TEXTBOOK/
+
+# YOU DO NOT HAVE TO USE THIS MAKEFILE
+# Just run latexmk -r ../../latexmkrc on whichever tex file you want to compile
+
+.PHONY: FORCE_MAKE all print clean
+
+all: TEXTBOOK-screen-LANGID.pdf TEXTBOOK-print-LANGID.pdf TEXTBOOK-print-cover-LANGID.pdf index.html
+
+print: TEXTBOOK-print-LANGID.pdf TEXTBOOK-print-cover-LANGID.pdf
+
+TEXTBOOK-print-cover-LANGID.pdf: TEXTBOOK-print-LANGID.pdf
+
+%-LANGID.pdf: %.tex FORCE_MAKE
+	latexmk -r ../../latexmkrc $<
+
+index.html: README.md ../../../../misc/index-template.html TEXTBOOK-screen-LANGID.pdf
+	convert TEXTBOOK-screen-LANGID.pdf[0] TEXTBOOK.png
+	pandoc --template ../../../../misc/index-template.html -f markdown -t html -o index.html README.md
+
+clean:
+	latexmk -r ../../latexmkrc -c TEXTBOOK-screen.tex TEXTBOOK-print.tex TEXTBOOK-print-cover.tex

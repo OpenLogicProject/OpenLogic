@@ -19,7 +19,7 @@ Inside `textbooks/intermediate-logic`, you can now compile:
 # pdflatex il-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex il-screen` for the bibliography.)
+do `biber il-screen` for the bibliography.)
 
 The file `il-screen.tex` produces a color version of the text with
 smaller margins for screen reading. `il-print` produces a
@@ -39,3 +39,14 @@ Hallett](https://www.mcgill.ca/philosophy/michael-frank-hallett) and
 [Richard Zach](https://richardzach.org/) is licensed under a [Creative
 Commons Attribution 4.0 International
 License](https://creativecommons.org/licenses/by/4.0/).
+
+---
+title:  'Intermediate Logic: An Open Introduction'
+lang: en-US
+author:
+- Michael Hallett
+- Richard Zach
+- Open Logic Project
+description: |
+  Intermediate Logic is an open textbook on basic set theory, first-order logic, and Gödel’s incompleteness theorems
+---

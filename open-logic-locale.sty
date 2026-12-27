@@ -54,24 +54,56 @@
 % names of the environments to the appropriate translations, e.g.,
 % `\crefname{thm}{Satz}{Sätze}` for German.
 
-\addto\extrasenglish{%
-% execute whenever the language switches to English
-\Crefname{page}{p.}{pp.}%
-\Crefname{thm}{Theorem}{Theorems}%
-\Crefname{ex}{Example}{Examples}%
-\Crefname{defn}{Definition}{Definitions}%
-\Crefname{lem}{Lemma}{Lemmata}%
-\Crefname{prop}{Proposition}{Propositions}%
-\Crefname{prob}{Problem}{Problems}%
-\Crefname{rem}{Remark}{Remarks}%
-\Crefname{cor}{Corollary}{Corollaries}%
-\Crefname{axiom}{Axiom}{Axioms}%
-\Crefname{note}{Note}{Notes}%
-\Crefname{case}{Case}{Cases}%
-\Crefname{conv}{Convention}{Conventions}%
-\Crefname{figure}{Figure}{Figures}%
-\Crefname{table}{Table}{Tables}%
+% \addto\extrasenglish{%
+% % execute whenever the language switches to English
+% \Crefname{page}{p.}{pp.}%
+% \Crefname{thm}{Theorem}{Theorems}%
+% \Crefname{ex}{Example}{Examples}%
+% \Crefname{defn}{Definition}{Definitions}%
+% \Crefname{lem}{Lemma}{Lemmata}%
+% \Crefname{prop}{Proposition}{Propositions}%
+% \Crefname{prob}{Problem}{Problems}%
+% \Crefname{rem}{Remark}{Remarks}%
+% \Crefname{cor}{Corollary}{Corollaries}%
+% \Crefname{axiom}{Axiom}{Axioms}%
+% \Crefname{note}{Note}{Notes}%
+% \Crefname{case}{Case}{Cases}%
+% \Crefname{conv}{Convention}{Conventions}%
+% \Crefname{figure}{Figure}{Figures}%
+% \Crefname{table}{Table}{Tables}%
+% }
+
+\zcsetup{
+  cap,
+  countertype = {
+    ex = example ,
+    defn = definition,
+    lem = lemma,
+    prop = proposition,
+    thm = theorem,
+    cor = corollary,
+    prob = problem,
+    probd = problem,
+    rem = remark
+      % axiom = axiom,
+      % note = note,
+      % case = case,
+      % conv = convention,
+}}
+
+\zcLanguageSetup{english}{
+  type = problem,
+    Name-sg = Problem,
+    name-sg = problem,
+    Name-pl = Problems,
+    name-pl = problems,
 }
+\zcLanguageSetup{english}{
+  type = page,
+    Name-sg = p.,
+    name-sg = p.,
+    Name-pl = pp.,
+    name-pl = pp.}
 
 % Boilerplate texts for licenses, etc. You can customize these for
 % your translation. In that case, change each `\newcommand` to
@@ -109,10 +141,10 @@
   {Remixed by \OLPauthor}
 \newcommand*{\olacknowledgements}
   {The Open Logic Project would like to acknowledge the generous support
-  of the \href{https://taylorinstitute.ucalgary.ca/}{Taylor Institute
-  of Teaching and Learning} of the University of Calgary, and the
+  of the Taylor Institute
+  of Teaching and Learning of the University of Calgary, the
   Alberta Open Educational Resources (ABOER) Initiative, which is made
-  possible through an investment from the Alberta government.}
+  possible through an investment from the Alberta government, and the support of the Natural Sciences and Engineering Research Council of Canada (NSERC).}
 \newcommand*{\olillustrations}
   {Cover illustrations by \href{http://mattleadbeater.com}{Matthew
   Leadbeater}, used under a
@@ -123,3 +155,22 @@
 \newcommand*{\olbookrevision}
   {This version of \emph{\OLPbooktitle} is generated from the Open Logic Project revision \gitAbbrevHash{} (\gitAuthorDate). Free download at:\\[.5ex]
   \url{\OLPsourcelink}}
+
+% The words of our own notes in the bibliography; `biblatex` has the
+% others. In a translation, change `english` to the babel name for your
+% language. If `biblatex` has no file for your language, see
+% `locale/LOCALIZATION.md`.
+
+\DefineBibliographyStrings{english}{%
+  interview = {interview},
+  videointerview = {video interview},
+  videolecture = {video lecture},
+  podcast = {podcast audio},
+  audiorecording = {audio recording},
+  audiobooks = {collection of public domain audiobooks},
+  motionpicture = {motion picture},
+  correctedreprint = {corrected reprint},
+  correctedreprintof = {corrected reprint of},
+  translationin = {translation in},
+  englishtranslationin = {English translation in},
+  reprintedtranslatedin = {reprinted and translated in}}

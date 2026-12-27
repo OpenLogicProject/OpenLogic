@@ -65,15 +65,15 @@ if one of them was in~$\Gamma$.
 
 This suggests the following idea: we add additional !!{formula}s
 to~$\Gamma$ so as to (a)~keep the resulting set consistent and
-(b)~make sure that for every possible atomic !!{sentence}~$!A$, either
+(b)~make sure that for every possible !!{sentence}~$!A$, either
 $!A$ is in the resulting set, or $\lnot !A$ is, and (c)~such that,
 whenever $!A \land !B$ is in the set, so are both $!A$ and $!B$, if
 $!A \lor !B$ is in the set, at least one of $!A$ or $!B$ is also, etc.
-We keep doing this (potentially forever).  Call the set of all
+We keep doing this (potentially forever).  Call the set consisting of $\Gamma$ and all
 !!{formula}s so added~$\Gamma^*$.  Then our construction above would
 provide us with \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
 for which we could prove, by induction, that it satisfies all sentences
-in~$\Gamma^*$, and hence also all sentence in~$\Gamma$
+in~$\Gamma^*$, and hence also all sentences in~$\Gamma$
 since $\Gamma \subseteq \Gamma^*$.  It turns out that guaranteeing (a)
 and~(b) is enough. A set of sentences for which (b) holds is called
 \emph{complete}. So our task will be to extend the consistent
@@ -104,26 +104,25 @@ everything work.  So here's another trick: instead of using $i$ to
 interpret $\Obj c_i$, just take the set of !!{constant}s itself as the
 domain.  Then $\Struct M$ can assign every !!{constant} to itself:
 $\Assign{\Obj c_i}{M} = \Obj c_i$.  But why not go all the way: let
-$\Domain{M}$ be all \emph{terms} of the language!{} If we do this,
+$\Domain{M}$ be all \emph{closed terms} of the language!{} If we do this,
 there is an obvious assignment of functions (that take terms as
 arguments and have terms as values) to !!{function}s: we assign to the
-!!{function}~$\Obj f^n_i$ the function which, given $n$ terms $t_1$,
+!!{function}~$\Obj f^n_i$ the function which, given $n$ closed terms $t_1$,
 \dots,~$t_n$ as input, produces the term $\Obj f^n_i(t_1, \dots, t_n)$
 as value.
 
 The last piece of the puzzle is what to do with~$\eq$.  The
 !!{predicate}~$\eq$ has a fixed interpretation: $\Sat{M}{\eq[t][t']}$
 iff $\Value{t}{M} = \Value{t'}{M}$.  Now if we set things up so that the
-!!{value} of a term~$t$ is $t$ itself, then this !!{structure}
+!!{value} of a closed term~$t$ is $t$ itself, then this !!{structure}
 will make \emph{no} sentence of the form $\eq[t][t']$ true
 unless $t$ and $t'$ are one and the same term.  And of
 course this is a problem, since basically every interesting theory in
 a language with !!{function}s will have as theorems sentences
 $\eq[t][t']$ where $t$ and $t'$ are not the same term (e.g., in
 theories of arithmetic: $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$).  To solve
-this problem, we change the domain of~$\Struct M$: instead of using terms as
-the objects in~$\Domain{M}$, we use sets of terms, and each set is so
-that it contains all those terms which the sentences in~$\Gamma$
+this problem, we change the domain of~$\Struct M$: instead of using closed terms as
+the objects in~$\Domain{M}$, we use sets of terms, and each set contains all those terms which the sentences in~$\Gamma^*$
 require to be equal.  So, e.g., if $\Gamma$ is a theory of arithmetic,
 one of these sets will contain: $\Obj 0$, $(\Obj 0 + \Obj 0)$, $(\Obj
 0 \times \Obj 0)$, etc.  This will be the set we assign to $\Obj 0$,

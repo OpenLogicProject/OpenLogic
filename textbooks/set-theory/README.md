@@ -36,7 +36,7 @@ Inside `textbooks/set-theory`, you can now compile:
 # pdflatex settheory-screen
 ```
 or just `# make` if you have `latexmk` installed. (You'll also have to
-do `bibtex settheory-screen` for the bibliography.)
+do `biber settheory-screen` for the bibliography.)
 
 The file `settheory-screen.tex` produces a color version of the text
 with smaller margins for screen reading.
@@ -51,3 +51,13 @@ _[Set Theory](https://st.openlogicproject.org/)_ by
 [Tim Button](http://nottub.com/) is licensed under a [Creative Commons
 Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/).
+
+---
+title:  'Set Theory: An Open Introduction'
+lang: en-US
+author:
+- Tim Button
+- Open Logic Project
+description: |
+  Set Theory is an open textbook on   set theory and its philosophy
+---
