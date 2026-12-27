@@ -39,8 +39,10 @@ clean-all:
 
 index.html: FORCE_MAKE
 	cp INDEX.md index-LANGID.md
-	echo "<h2>TRANSLATE: Parts, Chapters, Sections</h2>" >> index-LANGID.md
-	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-LANGID.pdf>/g' >> index-LANGID.md
+# The list of every part, chapter and section is left out: its links need a PDF of every section (make everything).
+# To print it, take the # off the next two lines.
+#	echo "<h2>TRANSLATE: Parts, Chapters, Sections</h2>" >> index-LANGID.md
+#	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-LANGID.pdf>/g' >> index-LANGID.md
 	echo "<p>TRANSLATE Git Revision <code>" >> index-LANGID.md
 	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index-LANGID.md
 	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index-LANGID.md
