@@ -13,11 +13,15 @@ versions](https://github.com/KokunoYumeto/OpenLogic-translations/tree/main/every
 provide the texts in "everyday", simplified language.
 
 Currently, only the [Portuguese](pt/) has been reviewed by a human
-reader. Most of the translations have been provided [Kokuno
+reader. Most of the translations have been provided by [Kokuno
 Yumeto](https://github.com/KokunoYumeto) and include translations of
-the textbooks provided by the project. Portuguese was started by
-[Pedro Sá de Lima](https://github.com/Pedrosalima) who has also
-reviewed (parts) of it.
+the textbooks included in the man OpenLogic repository.
+
+The Portuguese versions of _Sets, Logic, Computation_ and _Set Theory_
+were translated by [Pedro Sá de Lima](https://github.com/Pedrosalima).
+The remaining textbooks started from draft translations that Kokuno
+Yumeto contributed and were revised, reworked and unified into the
+current edition by Pedro.
 
 ## Arabic ([العربية](https://en.wikipedia.org/wiki/Arabic), ar)
 
@@ -129,10 +133,11 @@ releases](https://github.com/KokunoYumeto/OpenLogic-fa-ir/releases)
 [Local PDF builds](pt/) · [Other
 releases](https://github.com/OpenLogicProject/OpenLogic-pt/releases)
 
-This translation builds on the partial translation by [Pedro Sá de
-Lima](https://github.com/Pedrosalima), with additions by [Kokuno
-Yumeto](https://github.com/KokunoYumeto). Pedro Sá de Lima has
-reviewed parts of the translation.
+[Pedro Sá de Lima](https://github.com/Pedrosalima) originally
+translated the material correesponding to _Set Theory_ and _Sets,
+Logic, Computation_, prepared translated versions of these textbooks,
+and reviewed, revised, and reworked additions by [Kokuno
+Yumeto](https://github.com/KokunoYumeto).
 
 ## Punjabi (Gurmukhi) ([ਪੰਜਾਬੀ](https://en.wikipedia.org/wiki/Punjabi_language), pa)
 
@@ -178,7 +183,6 @@ releases](https://github.com/KokunoYumeto/OpenLogic-uk/releases)
 [Repository](https://github.com/KokunoYumeto/OpenLogic-ur) · [Local
 PDF builds](ur/) · [Other
 releases](https://github.com/KokunoYumeto/OpenLogic-ur/releases)
-
 
 The translations by Kokuno Yumeto have a page at https://kokunoyumeto.github.io/OpenLogic-translations/
 
