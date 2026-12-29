@@ -15,7 +15,7 @@ provide the texts in "everyday", simplified language.
 Currently, only the [Portuguese](pt/) has been reviewed by a human
 reader. Most of the translations have been provided by [Kokuno
 Yumeto](https://github.com/KokunoYumeto) and include translations of
-the textbooks included in the man OpenLogic repository.
+the textbooks included in the main OpenLogic repository.
 
 The Portuguese edition was translated and is maintained by [Pedro Sá de Lima](https://github.com/Pedrosalima); drafts for the parts his translation did not yet cover were contributed by Kokuno Yumeto, and Pedro revised and reworked them for the edition.
 
@@ -181,7 +181,9 @@ releases](https://github.com/KokunoYumeto/OpenLogic-uk/releases)
 PDF builds](ur/) · [Other
 releases](https://github.com/KokunoYumeto/OpenLogic-ur/releases)
 
-The translations by Kokuno Yumeto have a page at https://kokunoyumeto.github.io/OpenLogic-translations/
+The translations by Kokuno Yumeto have an [overview
+page](https://kokunoyumeto.github.io/OpenLogic-translations/) which
+also links to HTML and EPUB versions of selected texts. 
 
 ---
 title:  'Open Logic Builds in Translation'
