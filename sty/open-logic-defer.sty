@@ -59,10 +59,11 @@
 \renewcommand*{\theprobd}{\probch.\arabic{probd}}
 \renewcommand{\theHprobd}{\probch.\arabic{probd}}
 
-\newcommand*{\olprobsavefileid}{\Writetofile{\jobname}{
-  \string\renewcommand*\string\theolpart{\theolpart}
-  \string\renewcommand*\string\theolchapter{\theolchapter}
-  \string\renewcommand*\string\theolsection{\theolsection}}}
+\newcommand*{\olprobsavefileid}{\Writetofile{\jobname}{%
+  \string\renewcommand*\string\theolpart{\theolpart}%
+  \string\renewcommand*\string\theolchapter{\theolchapter}%
+  \string\renewcommand*\string\theolsection{\theolsection}%
+  \string\nopagebreak}}
 
 % make sure the .prb file is open
 \Opensolutionfile{\jobname}
@@ -97,16 +98,17 @@
     \Closesolutionfile{\jobname}
     \Opensolutionfile{\jobname}
     \Writetofile{\jobname}{%
-      \string\renewcommand*{\string\probch}{\thechapter}
-      \string\setcounter{probd}{0}}
+      \string\renewcommand*{\string\probch}{\thechapter}%
+      \string\setcounter{probd}{0}%
+      \string\section*{\problemsname}%
+      \string\addcontentsline{toc}{section}{\problemsname}}
     \let\ifproblems\makeifproblemsprint}
     % at the end of every chapter, close the .prb file and print it
   \appto\OLEndChapterHook{%
     \Closesolutionfile{\jobname}
     \renewcommand*{\probch}{\thechapter}
     \ifproblems{% print problems if there are any
-      \section*{\problemsname}
-      \addcontentsline{toc}{section}{\problemsname}
+      \nopagebreak
       \Readsolutionfile{\jobname}}}}
 
 % - `\collectproblems`: execute this in the preamble to arrange for

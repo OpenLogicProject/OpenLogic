@@ -12,6 +12,8 @@
 
 \olsection{Examples of \usetoken{P}{derivation}}
 
+Axiomatic !!{derivation}s are notoriously hard to find. There are no
+fool-proof recipies, but we'll look at some examples.
 
 \begin{ex}
 Suppose we want to prove $(\lnot !D \lor !E) \lif (!D \lif
@@ -29,11 +31,11 @@ want.  And we easily see that $\lnot !D \lif (!D \lif !E)$ is an
 instance of \olref[prp]{ax:lnot2}, and $!E \lif (!D \lif !E)$ is an
 instance of \olref[prp]{ax:lif1}. So our !!{derivation} is:
 \begin{derivation}
-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -70,11 +72,11 @@ also !!{derivable}? Well, the first of these is already an instance of
 be another instance of \olref[prp]{ax:lif1} if $!B$ were $(!D \lif !D)$.
 So, our !!{derivation} is:
 \begin{derivation}
-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
   5. & $!D \lif !D$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -85,13 +87,13 @@ Sometimes we want to show that there is !!a{derivation} of some
 show that we can !!{derive} $!A \lif !C$ from $\Gamma = \{!A \lif !B,
 !B \lif !C\}$.
 \begin{derivation}
-  1. & $!A \lif !B$ & \Hyp\\
+  1. & $!A \lif !B$ & \Hyp\\*
   2. & $!B \lif !C$ & \Hyp\\
   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
   7. & $!A \lif !C$ & 1, 6, \MP
 \end{derivation}
 The lines labelled ``\Hyp'' (for ``hypothesis'') indicate that the

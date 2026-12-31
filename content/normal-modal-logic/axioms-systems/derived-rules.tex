@@ -63,9 +63,12 @@ these results help establish !!{derivability} results more easily.
 \end{prop}
 
 \begin{proof}
+  The following is not technically a derivation, since it uses the
+  derived rules. We indicate this by placing $\Log{K} \Proves$ at the
+  beginnign of the line.
   \begin{derivation}
-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
   \end{derivation}
 \end{proof}
@@ -88,12 +91,12 @@ these results help establish !!{derivability} results more easily.
 This proposition comes in handy especially when we want to convert
 $\Diamond$ into $\Box$ (or vice versa), or remove double negations
 inside !!a{formula}.  In what follows, we will mark applications of
-\olref{prop:rewriting} by ``$!A$ for $!B$'' whenever we re-write
-!!a{formula}~$!C(!B)$ for~$!C(!A)$. In other words, ``$!A$ for $!B$''
+\olref{prop:rewriting} by ``$!B$ for $!A$'' whenever we re-write
+!!a{formula}~$!C(!B)$ for~$!C(!A)$. In other words, ``$!B$ for $!A$''
 abbreviates:
   \begin{derivation}
-    & $\Proves !C(!A)$ \\
-    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!A)$ \\*
+    & $\Proves !A \liff !B$\\*
     & $\Proves !C(!B)$ & by \olref{prop:rewriting}
   \end{derivation}
 For instance:
@@ -103,16 +106,17 @@ For instance:
 \end{prop}
 
 \begin{proof}
+  We again use the derived rules:
   \iftag{prvDiamond}{% Diamond is primitive
   \begin{derivation}
     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
-    \Dual\\
-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    \Dual\\*
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ for $\lnot\lnot p$\\
   \end{derivation}
   }{% Diamond is defined
   \begin{derivation}
-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ for $\lnot\lnot p$\\
   \end{derivation}
   The formula on line~$1$ is an instance of $\lnot q \lif \lnot q$,
@@ -125,8 +129,8 @@ In the above !!{derivation}, the final step ``$p$ for $\lnot\lnot p$''
 is short for
   \begin{derivation}
     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
-    p$\\
-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    p$\\*
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & by \olref{prop:rewriting}
   \end{derivation}
 The roles of $!C(q)$, $!A$, and $!B$ in \olref{prop:rewriting} are

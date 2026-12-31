@@ -49,22 +49,24 @@ $\Gamma \Proves !A$ iff $\Gamma \cup \{\lnot !A\}$ is inconsistent.
 
 \begin{proof}
 First suppose $\Gamma \Proves !A$, i.e., there is
-!!a{derivation}~$\pi_0$ of $\Gamma \Sequent !A$. By adding a
-$\LeftR{\lnot}$ rule, we obtain !!a{derivation} of~$\lnot !A, \Gamma
-\Sequent \quad$, i.e., $\Gamma \cup \{\lnot !A\}$ is inconsistent.
+!!a{derivation}~$\pi_0$ of $\Gamma_0 \Sequent !A$ for some finite
+$\Gamma_0 \subseteq \Gamma$. By adding a $\LeftR{\lnot}$ rule, we obtain
+!!a{derivation} of~$\lnot !A, \Gamma_0 \Sequent \quad$, i.e., $\Gamma
+\cup \{\lnot !A\}$ is inconsistent.
 
 If $\Gamma \cup \{\lnot !A\}$ is inconsistent, there is
-!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma \Sequent \quad$. The
-following is !!a{derivation} of $\Gamma \Sequent !A$:
+!!a{derivation}~$\pi_1$ of $\lnot !A, \Gamma_0 \Sequent \quad$ for some
+finite $\Gamma_0 \subseteq \Gamma$. The following is !!a{derivation} of
+$\Gamma_0 \Sequent !A$:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 

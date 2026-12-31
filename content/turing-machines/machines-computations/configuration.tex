@@ -51,13 +51,15 @@ marker), and the mechanism is in the designated start state~$q_0$.
 \begin{defn}[Initial configuration]
 The \emph{initial configuration} of $M$ for input $I \in \Sigma^*$ is
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
 The~$\frown$ symbol is for \emph{concatenation}---the input string
-begins immediately to the left end marker.
+begins immediately to the right of the left end marker. The
+final~$\TMblank$ makes sure that square~$1$ exists even if the input is
+empty.
 \end{explain}
 
 \begin{defn}

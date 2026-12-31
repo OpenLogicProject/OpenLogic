@@ -154,11 +154,18 @@
 
 % - `defish`: for definition-like material, e.g., rules
 
-\newenvironment{defish}{\begin{oframed}\noindent}{\end{oframed}}
+\newenvironment{defish}{\begin{oframed}\noindent}{\end{oframed}\ignorespacesafterend}
 
 % - `derivation`: for derivations, a tabular environment with three
 % colums for line number, formula, and justification.
 
 \newenvironment{derivation}{%
-  ~\begin{trivlist}\item\begin{tabular}[b]{@{}rll@{}}}
-  {\end{tabular} \end{trivlist}}
+  \par\addvspace{.5\baselineskip}
+    \setlength{\LTleft}{\@totalleftmargin}%
+    \setlength{\LTright}{\fill}%
+    \setlength{\LTpre}{0pt}%
+    \setlength{\LTpost}{0pt}%
+    \begin{longtable}{@{}rll@{}}}
+  {\end{longtable}%
+  \addvspace{.5\baselineskip}\par\noindent\ignorespacesafterend}
+

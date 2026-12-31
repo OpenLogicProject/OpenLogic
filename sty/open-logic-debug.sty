@@ -16,6 +16,13 @@
   \IfBooleanTF{#1}{\normalmarginpar}{}%
 }
 
+% \oldebugplainpath removes ..'s from \olfilebase
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \oldebugplainpath
+  { \regex_replace_all:nnN { [^/.]+ / \.\. / } { } \olfilebase }
+\ExplSyntaxOff
+
 % patch various commands and envs to produce margin notes
 
 \apptocmd{\ollabel}{%
@@ -34,8 +41,7 @@
 % Print photo credits & bibliography at end of document
 \AtEndDocument{%
   \photocredits
-  \bibliographystyle{\olpath/bib/natbib-oup}
-  \bibliography{\olpath/bib/open-logic}}
+  \printbibliography}
 
 % put file info in footer (depends on memoir)
 

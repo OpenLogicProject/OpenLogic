@@ -29,11 +29,13 @@ a finite tree of !!{signed formula}s satisfying the following conditions:
   $\sFmla{S_i}{!A_i}$, one below the other.
 \item Every !!{signed formula} in the tree that is not one of the
   assumptions results from a correct application of an inference rule
-  to !!a{signed formula} in the branch above it.
+  on the branch above it; if the rule splits the branch, the tree
+  contains both of the resulting branches.
 \end{enumerate}
 A branch of !!a{tableau} is \emph{closed} iff it contains both
-$\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$, and \emph{open}
-otherwise. !!^a{tableau} in which every branch is closed is a
+$\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$\iftag{prvTrue}{, or contains
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or contains
+$\sFmla{\True}{\lfalse}$}{}, and \emph{open} otherwise. !!^a{tableau} in which every branch is closed is a
 \emph{closed !!{tableau}} (for its set of assumptions). If !!a{tableau} is
 not closed, i.e., if it contains at least one open branch, it is
 \emph{open}.
@@ -43,12 +45,14 @@ not closed, i.e., if it contains at least one open branch, it is
   Every set of assumptions on its own is !!a{tableau}, but it will
   generally not be closed. (Obviously, it is closed only if the
   assumptions already contain a pair of !!{signed formula}s
-  $\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$.)
+  $\sFmla{\True}{!A}$ and~$\sFmla{\False}{!A}$\iftag{prvTrue}{, or
+  $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, or
+  $\sFmla{\True}{\lfalse}$}{}.)
 
   From !!a{tableau} (open or closed) we can obtain a new, larger one by
   applying one of the rules of inference to !!a{signed formula}~$\sFmla{S}{!A}$
   in it. The rule will append one or more !!{signed formula}s to the end of
-  any branch containing the occurrence of~$!A$ to which we apply the
+  any branch containing the occurrence of~$\sFmla{S}{!A}$ to which we apply the
   rule.
 
   For instance, consider the assumption $\sFmla{\True}{!A \land \lnot

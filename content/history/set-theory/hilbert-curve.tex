@@ -6,7 +6,7 @@
 
 \olsection{Appendix: Hilbert's Space-filling Curves}
 
-In chapter \olref[pathology]{sec}, we mentioned that Cantor's proof that
+In \olref[pathology]{sec}, we mentioned that Cantor's proof that
 a line and a square have exactly the same number of points
 (\olref[his][set][cantorplane]{thm:cantorplane}) prompted Peano to
 ask whether there might be a space-filling \emph{curve}. He obtained a
@@ -83,7 +83,7 @@ Now to $h_3$. Just as $h_2$ was made from four connected, scaled-down copies of 
 And now we see the general pattern for defining $h_{n+1}$ from $h_n$.
 At last we define the curve $h$ \emph{itself} by considering the
 point-by-point limit of these successive functions $h_1$, $h_2$,
-\dots\@ That is, for each $x \in \unitsquare$:
+\dots\@ That is, for each $x \in \unitline$:
 \begin{align*}
 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
 \end{align*} 
@@ -101,9 +101,11 @@ point from $h$ is given by:
 \[
 \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
 \]
-That is: every point in $\unitsquare$ is $0$ distance from~$h$. In
-other words, every point of $\unitsquare$ lies \emph{on} the curve. So $h$
-fills space!{}
+That is: every point in $\unitsquare$ is $0$ distance from~$h$. Since
+$h$ is continuous (as we will show in a moment), it follows that every
+point of $\unitsquare$ lies \emph{on} the curve.\footnote{The range of a
+continuous function on $\unitline$ is a closed set, and a point at
+distance~$0$ from a closed set belongs to it.} So $h$ fills space!{}
 
 It remains to show that $h$ is, indeed, a \emph{curve}. To show this,
 we must define the notion. The modern definition builds on one given
@@ -114,34 +116,35 @@ space-filling curve was provided):
 A curve is a continuous map from $\unitline$ to $\Real^2$. 
 \end{defn}
 
-This is fairly intuitive: a curve is, intuitively, a ``smooth'' map
-which takes a canonical line onto the plane $\Real^2$. Our function,
+This is fairly intuitive: a curve is, intuitively, an ``unbroken'' map
+which takes a canonical line into the plane $\Real^2$. Our function,
 $h$, is indeed a map from $\unitline$ to $\Real^2$. So, we just need
 to show that $h$ is continuous. We defined continuity in
 \olref[limits]{sec} using $\epsilon$/$\delta$ notation. In the
 vernacular, we want to establish the following: \emph{If you specify a
-point $p$ in $\unitsquare$, together with any desired level of
-precision $\epsilon$, we can find an open section of $\unitline$ such
-that, given any $x$ in that open section, $h(x)$ is within $\epsilon$
-of $p$.}
+point $x_0$ in $\unitline$, together with any desired level of
+precision $\epsilon$, we can find an open section of $\unitline$
+around~$x_0$ such that, given any $x$ in that open section, $h(x)$ is
+within $\epsilon$ of $h(x_0)$.}
 
-So: assume that you have specified $p$ and $\epsilon$. This is, in
-effect, to draw a circle with centre $p$ and radius $\epsilon$ on
+So: assume that you have specified $x_0$ and $\epsilon$, and let $p =
+h(x_0)$. This is, in effect, to draw a circle with centre $p$ and radius $\epsilon$ on
 $\unitsquare$. (The circle might spill off the edge of $\unitsquare$,
 but that doesn't matter.) Now, recall that, when describing the
 function $h_n$, we drew a $2^n \times 2^n$ grid upon $\unitsquare$. It
 is obvious that, no matter how small $\epsilon$ is, there is some $n$
-such that some individual grid-location of the $2^n \times 2^n$ grid
-on $\unitsquare$ lies wholly within the circle with centre $p$ and
-radius $\epsilon$. 
+such that every grid-location of the $2^n \times 2^n$ grid on
+$\unitsquare$ which contains $p$ lies wholly within the circle with
+centre $p$ and radius $\epsilon$. 
 
-So, take that $n$, and let $I$ be the largest open part of $\unitline$
-which $h_n$ maps wholly into the relevant grid location. (It is clear
-that $(a,b)$ exists, since we already noted that $h_n$ passes through
-every grid-location in the $2^n\times 2^n$ grid.) It now suffices to
-show to show that, whenever $x \in I$ the point $h(x)$ lies in that
-same grid-location. And to do \emph{this}, it suffices to show that
-$h_m(x)$ lies in that same grid location, for any $m > n$. But this is
+So, take that $n$, and let $I$ be an open part of $\unitline$
+around~$x_0$ which $h_n$ maps wholly into one grid-location or, if $h_n$
+is just passing from one grid-location to the next at~$x_0$, wholly into
+these two. It now suffices to show that, whenever $x \in I$, the point
+$h(x)$ lies in the same grid-location as $h_n(x)$. (For $x = x_0$, this
+tells us that the one or two grid-locations contain~$p$, so that they lie
+within the circle.) And to do \emph{this}, it suffices to show that
+$h_m(x)$ lies in that same grid-location, for any $m > n$. But this is
 obvious. If we consider what happens with $h_m$ for $m > n$, we see
 that exactly the ``same part'' of the unit interval is mapped
 into the same grid-location; we just map it into that region in an

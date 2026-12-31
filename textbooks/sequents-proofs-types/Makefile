@@ -5,7 +5,7 @@ all: spt-screen.pdf index.html # spt-print.pdf spt-print-cover.pdf
 print: spt-print.pdf
 
 %.pdf: %.tex FORCE_MAKE
-	latexmk -dvi- -ps- -pdf $<
+	latexmk -r ../../latexmkrc $<
 
 index.html: README.md ../../misc/index-template.html spt-screen.pdf
 	convert spt-screen.pdf[0] spt.png
