@@ -69,7 +69,7 @@ Later on, we will discuss the potential addition of other kinds of modal operato
 The semantics of temporal logics are given in terms of relational models, as with other kinds of intensional logics. 
 
 \begin{defn}
-  A \emph{model} for temporal language is a triple
+  A \emph{model} for the temporal language is a triple
   $\mModel{M} = \tuple{T, \prec, V}$, where
   \begin{enumerate}
   \item $T$ is a nonempty set, interpreted as points in time.
@@ -91,12 +91,12 @@ is defined inductively and is identical to the normal modal case for
 all non-modal operators.
 
 \begin{defn}\ollabel{defn:tmodels}
-  \emph{Truth of !!a{formula}~$!A$ at~$t$} in a~$\mModel M$, in symbols:
+  \emph{Truth of !!a{formula}~$!A$ at~$t$} in a model~$\mModel M$, in symbols:
   $\mSat{M}{!A}[t]$, is defined inductively as follows:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Never $\mSat{M}{\lfalse}[t]$}.}{}
   \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Always $\mSat{M}{\ltrue}[t]$}.}{}
-  \item $\mSat{M}{p}[t]$ iff $t \in V(p)$
+  \item $\mSat{M}{p}[t]$ iff $t \in V(p)$.
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ iff
     $\mSat/{M}{!B}[t]$}.}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ iff
@@ -110,16 +110,16 @@ all non-modal operators.
     neither $\mSat{M}{!B}[t]$ nor $\mSat{M}{!C}[t]$}.}{}
   \item\ollabel{defn:sub:mmodels-p}
     \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ iff
-    $\mSat{M}{!B}[t']$ for some $t' \in T$ with $t' \prec t$}
+    $\mSat{M}{!B}[t']$ for some $t' \in T$ with $t' \prec t$}.
 \item\ollabel{defn:sub:mmodels-h}
     \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ iff
-    $\mSat{M}{!B}[t']$ for every $t' \in T$ with $t' \prec t$}
+    $\mSat{M}{!B}[t']$ for every $t' \in T$ with $t' \prec t$}.
    \item\ollabel{defn:sub:mmodels-f}
     \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ iff
-    $\mSat{M}{!B}[t']$ for some $t' \in T$ with $t \prec t'$}
+    $\mSat{M}{!B}[t']$ for some $t' \in T$ with $t \prec t'$}.
 \item\ollabel{defn:sub:mmodels-g}
     \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ iff
-    $\mSat{M}{!B}[t']$ for every $t' \in T$ with $t \prec t'$}
+    $\mSat{M}{!B}[t']$ for every $t' \in T$ with $t \prec t'$}.
   \end{enumerate} 
 \end{defn}
 
