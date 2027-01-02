@@ -12,8 +12,8 @@
 
 If a cut in !!a{proof} in \Log{N1i} has length~$1$, it is a segment
 consisting of a single !!{formula} occurrence, and that !!{formula} is
-both the conclusion of !!a{introduction} inference and the major
-premise of !!a{elimination} inference. In the normalization proof,
+both the conclusion of !!a{introduction} inference (or of~\FalseInt) and
+the major premise of !!a{elimination} inference. In the normalization proof,
 such cuts are ``reduced'' by replacing the sub-!!{proof} ending in
 such an !!{introduction}/!!{elimination} pair by a new !!{proof} in
 which the pair of inferences has been eliminated. Such a replacement
@@ -50,20 +50,21 @@ we replace the subproof~$\delta_1$ in~$\delta$ by the following:
 \DisplayProof
 \]
 By $\Subst{\delta_2}{\delta_3}{!B^x}$ we mean the !!{proof} that
-results from~$\delta_2$ by replacing every assumption~$!B$ that's
-labelled~$x$ with the entire !!{proof}~$\delta_3$. This !!{proof} no
-longer has open assumptions of the form~$!B$ with label~$x$. It has no
-other assumptions labelled~$x$, since we assume, as usual, that no two
-!!{formula}s occur as assumptions with the same label. Hence, the new
-!!{proof} has the same open assumptions as~$\delta_1$, every inference
-in~$\delta_2$ that discharges assumptions discharges the same
-assumptions in~$\Subst{\delta_2}{\delta_3}{!B^x}$, and every inference
-in~$\delta_3$ that discharges assumptions results in possibly multiple
-copies, which discharge the corresponding assumptions
-in~$\Subst{\delta_2}{\delta_3}{!B^x}$.
+results from~$\delta_2$ by replacing every open assumption~$!B$ that's
+labelled~$x$ with the entire !!{proof}~$\delta_3$. (We assume that the
+conditions given in \olref[nat][gra]{sec} are satisfied, if necessary
+after renaming labels and eigenvariables of~$\delta_2$.) Hence, every
+open assumption of the new !!{proof} is also an open assumption
+of~$\delta_1$, every inference in~$\delta_2$ that discharges assumptions
+discharges the same assumptions in~$\Subst{\delta_2}{\delta_3}{!B^x}$,
+and every inference in~$\delta_3$ that discharges assumptions results in
+possibly multiple copies, which discharge the corresponding assumptions
+in~$\Subst{\delta_2}{\delta_3}{!B^x}$. (If $\delta_2$ has no open
+assumption~$!B^x$, then $\delta_3$ disappears, and its open assumptions
+with it.)
 
-Any cut that lies entirely within $\delta_2$, $\delta_3$, or
-$\delta_4$, or entirely outside~$\delta_1$ in~$\delta$ is unchanged:
+Any cut that lies entirely within $\delta_2$ or~$\delta_3$, or entirely
+outside~$\delta_1$ in~$\delta$ is unchanged:
 it still involves the same !!{formula}s, goes through the same
 inferences, so in particular has the same rank and length as the
 corresponding cut in~$\delta$. We have removed a maximal cut of
@@ -77,21 +78,27 @@ However, two things may happen:
   multiplied all the cuts in~$\delta_3$. If some of those were maximal
   cuts, the cut length of the new !!{proof} may be greater than the cut
   length of the old !!{proof}. We have to guarantee that this does not
-  happen. We do so by applying reduction conversions only to
-  \emph{rightmost} maximal cuts, that is, to cuts which are such that
-  no maximal cut lies on a branch through~$\delta$ to the right of the
-  cut being reduced. If there were a cut in~$\delta_3$ it would be to
-  the right of the cut being reduced here, and so we wouldn't be
-  working on a rightmost cut. By always selecting rightmost cuts, we
-  guarantee that either we decrease the cut length of the !!{proof},
-  or even reduce the cut rank.
+  happen. We do so by applying reduction conversions, like permutation
+  conversions, only to \emph{rightmost} maximal cuts. Then no maximal cut
+  begins in~$\delta_3$, since $\delta_3$ ends in the minor premise
+  of~\Elim{\lif}. In the reductions for \Intro{\lor} and
+  \Intro{\lexists}, it is the sub-!!{proof} ending in the premise of the
+  !!{introduction} inference that is multiplied. So we also require that
+  the cut is \emph{topmost}, i.e., that no maximal cut begins above it.
+  (There always is a topmost, rightmost maximal cut: if a maximal cut is
+  not topmost or not rightmost, there is another one that begins above it
+  or in a sub-!!{proof} to its right. If we consider that one instead, and
+  so on, we get further and further up or to the right, and must
+  eventually find one that is both.) By always selecting topmost,
+  rightmost cuts, we guarantee that either we decrease the cut length of
+  the !!{proof}, or even reduce the cut rank.
   \item If an assumption $!B^x$ in $\delta_2$ is the major premise of
   !!a{elimination} inference, and the last inference of~$\delta_3$ is
-  \Elim{\lor}, \Elim{\lexists}, or !!a{introduction} inference, we
+  \Elim{\lor}, \Elim{\lexists}, \FalseInt, or !!a{introduction} inference, we
   have generated a new cut by grafting~$\delta_3$ onto $\delta_2$ at
   such an assumption. What was just an assumption in~$\delta_2$ is now
-  a cut of length~$1$ (the conclusion of !!a{introduction} inference
-  and major premise of !!a{elimination} inference) or the last
+  a cut of length~$1$ (the conclusion of !!a{introduction} inference or
+  of~\FalseInt{} and major premise of !!a{elimination} inference) or the last
   !!{formula} occurrence of a cut segment (major premise of
   !!a{elimination} inference and conclusion of~\Elim{\lor} or
   \Elim{\lexists}). If $!B^x$ was a minor premise of \Elim{\lor} or
@@ -301,10 +308,10 @@ We must be a little careful in the cases where $!A \ident (!B \lor
 \AxiomC{$\Discharge{!B}{x}$}
 \RightLabel{$\delta_3$}
 \DeduceC{$!D$}
-\AxiomC{$\Discharge{!C}{x}$}
+\AxiomC{$\Discharge{!C}{y}$}
 \RightLabel{$\delta_4$}
 \DeduceC{$!D$}
-\RightLabel{\Elim{\lor}}
+\DischargeRule{\Elim{\lor}}{x\,y}
 \TrinaryInfC{$!D$}
 \DisplayProof
 \quad\text{by}\quad

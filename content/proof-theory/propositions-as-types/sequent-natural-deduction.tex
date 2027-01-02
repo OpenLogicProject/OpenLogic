@@ -17,9 +17,9 @@ as conclusion; or $\Sequent !A$ if $\Gamma$ is empty.
 We write $\Gamma, !A_1, \dots, !A_n$ for $\Gamma \cup \{!A_1, \dots,
 !A_n\}$, and $\Gamma, \Delta$ for $\Gamma \cup \Delta$.
 
-Observe that when we have $\Gamma \Sequent !A \land !A$, meaning we
+Observe that when we have $\Gamma \Sequent !A \land !B$, meaning we
 have !!a{derivation} with $\Gamma$ as !!{undischarged} assumptions and
-$!A \land !A$ as end-!!{formula}, then by applying $\Elim{\land}$ at
+$!A \land !B$ as end-!!{formula}, then by applying $\Elim{\land}$ at
 the bottom, we can get !!a{derivation} with the same !!{undischarged}
 assumptions and $!A$ as conclusion. In other words, if $\Gamma
 \Sequent !A \land !B$, then $\Gamma \Sequent !A$.
@@ -113,14 +113,14 @@ not only the !!{formula} !!{derive}d but also the !!{undischarged}
 assumptions from which it was !!{derive}d.
 
 \begin{prooftree}
+  \Axiom$!B \fCenter !B$
+  \Axiom$!B \fCenter !B$
   \Axiom$!A \fCenter !A$
-  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom $!B \fCenter !B$
-  \BinaryInf$!A, !B\lif \fCenter \lfalse$
-  \UnaryInf$(!B \fCenter !A \lif \lfalse$
-  \UnaryInf$( !B \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom$(!B \fCenter !B$
-  \BinaryInf$(!B \fCenter \lfalse$
+  \UnaryInf$!A \fCenter !A \lor (!A \lif \lfalse)$
+  \BinaryInf$!A, !B \fCenter \lfalse$
+  \UnaryInf$!B \fCenter !A \lif \lfalse$
+  \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
+  \BinaryInf$!B \fCenter \lfalse$
   \UnaryInf$\fCenter !B \lif \lfalse$
 \end{prooftree}
 where $!B$ is short for $(!A \lor (!A \lif \lfalse))\lif \lfalse$.

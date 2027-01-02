@@ -22,7 +22,7 @@ of~$!B \lif !A$ with the !!{proof} of~$!B$ to obtain
 \AxiomC{$\Discharge{!B}{x}$}
 \DeduceC{$!A$}
 \DischargeRule{\Intro{\lif}}{x}
-\UnaryInfC{$!B \lif !C$}
+\UnaryInfC{$!B \lif !A$}
 \AxiomC{}
 \DeduceC{$!B$}
 \RightLabel{\Elim{\lif}}
@@ -48,37 +48,41 @@ undischarged occurrence of~$!B^x$ in~$\delta_1$ by~$\delta_2$.
 \end{defn}
 
 Provided that $\delta_1$ and $\delta_2$ don't have different
-assumption !!{formula}s labelled with the same label, and no open
-assumption of~$\delta_2$ contains an eigenvariable of~$\delta_1$, the
+assumption !!{formula}s labelled with the same label, no open
+assumption label of~$\delta_2$ is discharged in~$\delta_1$, and no
+open assumption of~$\delta_2$ contains an eigenvariable of~$\delta_1$, the
 resulting $\Subst{\delta_1}{\delta_2}{!B^x}$ is a correct !!{proof},
-and its open assumptions are those of $\delta_1$ together with those
-of~$\delta_2$. When grafting !!{proof}s, these conditions will
-typically be satisfied. The first is satisfied whenever $\delta_1$ and
-$\delta_2$ are subproofs of a larger !!{proof}. If the second is not
-satisfied, we can rename the eigenvariables of~$\delta_1$ so that it
-is.
+and its open assumptions are those of $\delta_1$ (except for~$!B^x$)
+together with those of~$\delta_2$. When grafting !!{proof}s, these
+conditions will typically be satisfied. The first is satisfied whenever
+$\delta_1$ and $\delta_2$ are subproofs of a larger !!{proof}. If the
+second or third is not satisfied, we can rename the labels of discharged
+assumptions and the eigenvariables of~$\delta_1$ so that it is.
 
 A corresponding definition applies to \Log{N2c} and~\Log{N2i}.
 
 \begin{defn}
 If $\delta_1$ is a \Log{N2c}-!!{proof} (or \Log{N2i}-!!{proof})
 of~$x:!B, \Gamma_1 \Sequent !A$, and $\delta_2$ is a
-\Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) of~$\Gamma_2 \Sequent !B$,
+\Log{N2c}-!!{proof} (\Log{N2i}-!!{proof}) of~$\Gamma_2 \Sequent !B$,
 then $\Subst{\delta_1}{\delta_2}{x:!B}$ is the result of replacing
-every axiom $x:!B \Sequent !B$ in~$\delta_1$ by~$\delta_2$, and adding
-$\Gamma_2$ to the context of every sequent below such axioms.
+every axiom $x:!B \Sequent !B$ in~$\delta_1$, unless $x:!B$ is
+discharged below it, by~$\delta_2$, and replacing $x:!B$ by~$\Gamma_2$
+in the context of every sequent below such axioms.
 \end{defn}
 
 \begin{prop}
 If $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
 !A$ and $\delta_2 \Proves \Gamma_2 \Sequent !B$, then
 $\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
-!A$, provided no eigenvariable of~$\delta_1$ occurs in~$\Gamma_2$.
+!A$, provided $\delta_1$ and $\delta_2$ don't use the same label for
+different !!{formula}s, no label in~$\Gamma_2$ is discharged
+in~$\delta_1$, and no eigenvariable of~$\delta_1$ occurs in~$\Gamma_2$.
 \end{prop}
 
 
 \begin{proof}
-  By induction on $\pheight{\delta}$.
+  By induction on $\pheight{\delta_1}$.
 \end{proof}
 
 \end{document}
