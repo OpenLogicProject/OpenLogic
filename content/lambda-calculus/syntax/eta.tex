@@ -20,7 +20,7 @@ $\eta$-reduction (and $\eta$-extension) to capture this idea.
   \emph{$\eta$-contraction} ($\eredone$) is the smallest compatible relation
   on terms satisfying the following condition:
   \[
-    \lambd[x][M x] \eredone M \text{ provided } x \notin FV(M)
+    \lambd[x][M x] \eredone M \text{ provided } x \notin \FV{M}
   \]
 \end{defn}
 
@@ -50,7 +50,7 @@ of lambda terms:
 \begin{defn}[Extensionality]
   We extend the equivalence relation $\equal$ with the (\ext) rule:
   \begin{center}
-  If $Mx \equal Nx$ then $M \equal N$, provided $x \notin FV(MN)$.
+  If $Mx \equal Nx$ then $M \equal N$, provided $x \notin \FV{MN}$.
   \end{center}
   and denote the extended relation as $\equal[\ext]$.
 \end{defn}
@@ -68,7 +68,7 @@ and nothing else.
 
 \begin{proof}
   First we prove that $\equal[\eta]$ is closed under the
-  extensionality rule. That is, $ext$ rule doesn't add anything to
+  extensionality rule. That is, the \ext{} rule doesn't add anything to
   $\equal[\eta]$. We then have $\equal[\eta]$ contains $\equal[\ext]$,
   and if $M \equal[\ext] N$, then $M \equal[\eta] N$.
 
@@ -79,8 +79,8 @@ and nothing else.
   on both sides gives us $M \equal[\eta] N$.
 
   Similarly we prove that the $\eta$ rule is contained in
-  $\equal[ext]$. For any $\lambd[x][Mx]$ and $M$ with $x \notin
-  FV(M)$, we have that $(\lambd[x][Mx])x \equal[\ext] Mx$,
+  $\equal[\ext]$. For any $\lambd[x][Mx]$ and $M$ with $x \notin
+  \FV{M}$, we have that $(\lambd[x][Mx])x \equal[\ext] Mx$,
   giving us $\lambd[x][Mx] \equal[\ext] M$ by the \ext{} rule.
 \end{proof}
 
