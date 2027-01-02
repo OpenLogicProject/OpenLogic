@@ -10,7 +10,8 @@ scheme](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZ
 i.e., which you should be able to compile yourself, and for which
 translations of textbooks are available. [Three
 versions](https://github.com/KokunoYumeto/OpenLogic-translations/tree/main/everyday-language)
-provide the texts in "everyday", simplified language.
+(of Dutch, Hindi, and Urdu) provide the texts in everyday language, in the words people use when
+they talk.  It is meant for readers for whom academic language is a second language, to be learned along with the logic.
 
 Currently, only the [Portuguese](pt/) has been reviewed by a human
 reader. Most of the translations have been provided by [Kokuno
@@ -57,10 +58,6 @@ releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases)
 PDF builds](nl-gewoon/) · [Other
 releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases)
 
-Same content, but in shorter sentences and in the words people use
-when they talk. It is meant for readers for whom academic language is
-a second obstacle besides the logic.
-
 ## French ([Français](https://en.wikipedia.org/wiki/French_language), fr)
 
 [Repository](https://github.com/KokunoYumeto/OpenLogic-fr/) · [Local
@@ -90,14 +87,6 @@ releases](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases)
 [Repository](https://github.com/KokunoYumeto/OpenLogic-id) · [Local
 PDF builds](id/) · [Other
 releases](https://github.com/KokunoYumeto/OpenLogic-id/releases)
-
-## Interlingua ([interlingua](https://en.wikipedia.org/wiki/Interlingua), ia)
-
-[Repository](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua)
-· Local PDF builds · [Other
-releases](https://github.com/KokunoYumeto/OpenLogic-romance-interlingua/releases)
-
-(provisional, close to Interlingua; without textbooks)
 
 ## Javanese ([Basa Jawa / ꦧꦱꦗꦮ](https://en.wikipedia.org/wiki/Javanese_language), jv)
 
