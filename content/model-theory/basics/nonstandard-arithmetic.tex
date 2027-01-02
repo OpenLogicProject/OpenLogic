@@ -15,7 +15,7 @@ Let $\Lang{L_N}$ be the !!{language} of arithmetic, comprising a
 !!{function} $\prime$, and 2-place !!{function}s $+$ and $\times$.
 \begin{enumerate}
 \item The \emph{standard model} of arithmetic is the !!{structure}
-  $\Struct{N}$ for $\Lang{L_N}$ having $\Nat = \{ 0, 1, 2, \dots\}$
+  $\Struct{N}$ for $\Lang{L_N}$ having $\Nat = \{ 0, 1, 2, \dots\}$ as its domain
   and interpreting $\Obj{0}$ as $0$, $<$ as the less-than relation
   over~$\Nat$, and $\prime$, $+$ and $\times$ as successor, addition,
   and multiplication over $\Nat$, respectively.
@@ -67,8 +67,8 @@ irreflexive. So $\Struct{M}$ is non-standard.
 A relation $R$ over a set $X$ is \emph{well-founded} if and only if
 there are no infinite descending chains in~$R$, i.e., if there are no
 $x_0$, $x_1$, $x_2$,~\dots in $X$ such that $\dots x_2Rx_1Rx_0$.  Assuming
-Zermelo--Fraenkel set theory~$ZF$ is consistent, show that there are
-non-well-founded models of $ZF$, i.e., models $\mathfrak{M}$ such that
+Zermelo--Fraenkel set theory~$\ZF$ is consistent, show that there are
+non-well-founded models of $\ZF$, i.e., models $\Struct{M}$ such that
 $\dots x_2 \in x_1 \in x_0$.
 \end{prob}
 
@@ -115,9 +115,9 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   \emph{block} of $x$ to be the equivalence class $[x] = \Setabs{y}{x
   \approx y}$.
 \item Suppose that $x \prec y$ where $x \not\approx y$. Since
-  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
-      y))]]}$, either $x^* \prec y$ or $x^* = y$. The latter is
-  impossible because it implies $x \approx y$, so $x \prec
+  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor
+      \eq[x'][y]))]]}$, either $x^* \prec y$ or $x^* = y$. The latter is
+  impossible because it implies $x \approx y$, so $x^* \prec
   y$. Similarly, if $x \prec y$ and $x \not\approx y$, then $x \prec
   {^*y}$. Therefore if $x \prec y$ and $x \not\approx y$, then every
   $w \approx x$ is $\prec$-less than every $v \approx y$. Accordingly,
@@ -133,7 +133,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   \emph{non-standard} if it contains a non-standard element. The
   standard block is the least block. 
 \item There is no least non-standard block: if $y$ is non-standard
-  then there is a $x \prec y$ where $x$ is also non-standard and $x
+  then there is an $x \prec y$ where $x$ is also non-standard and $x
   \not\approx y$. Proof: in the standard model $\Struct{N}$, every
   number is divisible by two, possibly with remainder one, i.e.,
   $\Sat{N}{\lforall[y][\lforall[x][(y = x + x \lor y = x + x +
@@ -141,7 +141,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   \Domain{M}$ there is $x \in \Domain{M}$ such that either $x \oplus x
   = y$ or $x \oplus x \oplus \mathbf{z}^*= y$. If $x$ were standard,
   then so would be $y$; so $x$ is non-standard. Furthermore, $x$ and
-  $y$ belong to different blocks, i.e, $x \not\approx y$.  To see
+  $y$ belong to different blocks, i.e., $x \not\approx y$.  To see
   this, assume they did belong to the same block, i.e., $x \oplus n =
   y$ for some standard $n$. If $y = x \oplus x$, then $x \oplus n = x
   \oplus x$, whence $x = n$ by the cancellation law for addition
@@ -166,7 +166,7 @@ of !!{enumerable} non-standard models of $\Theory{N}$.
   argument gives $u \not\approx y$.
 \end{enumerate}
 The non-standard blocks are therefore ordered like the rationals: they
-form !!a{enumerable} linear ordering without endpoints.  It follows
+form !!a{enumerable} dense linear ordering without endpoints.  It follows
 that for any two !!{enumerable} non-standard models $\Struct{M}_1$ and
 $\Struct{M_2}$ of true arithmetic, their reducts to the language
 containing $<$ and $=$ only are isomorphic. Indeed, an isomorphism $h$
@@ -179,7 +179,7 @@ can be extended to an isomorphism \emph{within} the blocks by matching
 up arbitrary elements in each, and then taking the image of the
 successor of $x$ in $\Struct{M_1}$ to be the successor of the image of
 $x$ in $\Struct{M_2}$. Note that it does \emph{not} follow that
-$\mathfrak{M}_1$ and $\mathfrak{M}_2$ are isomorphic in the full
+$\Struct{M_1}$ and $\Struct{M_2}$ are isomorphic in the full
 language of arithmetic (indeed, isomorphism is always relative to a
 signature), as there are non-isomorphic ways to define addition and
 multiplication over $\Domain{M_1}$ and $\Domain{M_2}$. (This also
@@ -222,7 +222,7 @@ automorphism $h$ of $\Domain{M}$ such that $h(b)=c$
 (why?). Therefore, if $b$ satisfies $!A$, so does $c$ (why?). It
 follows that $!D$ is true in $\Struct{M}$, and hence also in
 $\Struct{N}$. But this implies that the subset of $\Struct{N}$
-defined by $!A$ is either finite or co-finite.)
+defined by $!A$ is either finite or cofinite.)
 \end{prob}
 
 \end{document}
