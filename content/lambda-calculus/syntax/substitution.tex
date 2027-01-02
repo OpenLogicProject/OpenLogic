@@ -36,12 +36,12 @@ free variables with lambda terms is called substitution.
 In \olref{defn:substitution}\olref{defn:substitution-4}, we require $x
 \neq y$ because we don't want to replace \emph{bound} occurrences of
 the variable~$x$ in~$M$ by~$N$.  For example, if we compute the
-substitution $\Subst{\lambd[x][x]}{y}{x}$, the result should not be
+substitution $\Subst{(\lambd[x][x])}{y}{x}$, the result should not be
 $\lambd[x][y]$ but simply $\lambd[x][x]$.
 
 When substituting $N$ for~$x$ in $\lambd[y][P]$, we also require that
 $y \notin \FV{N}$.  For example, we cannot substitute $y$ for $x$ in
-$\lambd[y][x]$, i.e., $\Subst{\lambd[y][x]}{y}{x}$, because it would
+$\lambd[y][x]$, i.e., $\Subst{(\lambd[y][x])}{y}{x}$, because it would
 result in $\lambd[y][y]$, a term that stands for the function that
 accepts an argument and returns it directly. But the term
 $\lambd[y][x]$ stands for a function that always returns the term~$x$
@@ -54,8 +54,8 @@ environment variable~$y$. To do this properly, we would first have to
 \begin{prob}
   What is the result of the following substitutions?
   \begin{enumerate}
-  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
-  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{(\lambd[y][x(\lambd[w][vwx])])}{(uv)}{x}$
+  \item $\Subst{(\lambd[y][x(\lambd[x][x])])}{(\lambd[y][xy])}{x}$
   \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
   \end{enumerate}
 \end{prob}
@@ -71,11 +71,11 @@ environment variable~$y$. To do this properly, we would first have to
   \item $M$ is a variable: exercise.
   \item $M$ is of the form $(PQ)$: exercise.
   \item $M$ is of the form $\lambd[y][P]$, and since
-    $\Subst{\lambd[y][P]}{N}{x}$ is defined, it has to be
+    $\Subst{(\lambd[y][P])}{N}{x}$ is defined, it has to be
     $\lambd[y][\Subst{P}{N}{x}]$. Then $\Subst{P}{N}{x}$ has to be
     defined; also, $x \neq y$ and $x \notin \FV{Q}$. Then:
     \begin{multline*}
-      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
     \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{by \olref{defn:substitution-4}}\\
@@ -107,7 +107,7 @@ environment variable~$y$. To do this properly, we would first have to
     defined. Also, since $x \in \FV{PQ}$, either $x \in \FV{P}$ or
     $x \in \FV{Q}$ or both. The rest is left as an exercise.
   \item $M$ is of the form $\lambd[y][P]$. Since
-    $\Subst{\lambd[y][P]}{N}{x}$ is defined, it has to be
+    $\Subst{(\lambd[y][P])}{N}{x}$ is defined, it has to be
     $\lambd[y][\Subst{P}{N}{x}]$, with $\Subst{P}{N}{x}$
     defined, $x \neq y$ and $y \notin \FV{N}$; also, since $y \in
     \FV{\lambd[x][P]}$, we have $y \in \FV{P}$ too. Now:
@@ -161,8 +161,8 @@ environment variable~$y$. To do this properly, we would first have to
       &= (PQ) \text{ by inductive hypothesis}
     \end{align*}
   \item $M$ is of the form $\lambd[z][N]$. Because
-    $\Subst{\lambd[z][N]}{y}{x}$ is defined, we know
-    that $z \neq y$. So:
+    $\Subst{(\lambd[z][N])}{y}{x}$ is defined, we know
+    that $z \neq x$ and $z \neq y$. So:
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
