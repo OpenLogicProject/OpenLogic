@@ -113,10 +113,10 @@ there is an index~$e$ such that for every~$y$,
 \begin{proof}
 The ingredients are already implicit in the discussion of the halting
 problem above. Let $\fn{diag}(x)$ be a computable function which for each
-$x$ returns an index for the function $f_x(y) \simeq \cfind{x}(x,y)$,
+$x$ returns an index for the function $f_x(y) \simeq \cfind{x}[2](x,y)$,
 i.e.
 \[
-\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}(x,y).
+\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}[2](x,y).
 \]
 Think of $\fn{diag}$ as a function that transforms a program for a 2-ary
 function into a program for a 1-ary function, obtained by fixing the
@@ -140,7 +140,7 @@ and let $\gn{l}$ be an index for $l$. Finally, let $e = \fn{diag}(\gn{l})$.
 Then for every $y$, we have
 \begin{align*}
 \cfind{e}(y) & \simeq \cfind{\fn{diag}(\gn{l})}(y) \\
-& \simeq \cfind{\gn{l}}(\gn{l}, y) \\
+& \simeq \cfind{\gn{l}}[2](\gn{l}, y) \\
 & \simeq l(\gn{l}, y) \\
 & \simeq g(\fn{diag}(\gn{l}),y) \\
 & \simeq g(e, y),
@@ -186,7 +186,7 @@ string $x$ repeatedly, $y$ times. Then the ``program''
 \begin{verbatim}
 getinput(y);
 print(diag('getinput(y);
-            print(diag(x), y)'), y)
+print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
 prints itself out $y$ times, on input $y$. Replacing the

@@ -189,16 +189,17 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
 
   For a more complicated example, $\fn{FollowsBy}_{\Intro{\lif}}(d)$
   holds iff the end-!!{formula} of~$\delta$ is of the form $(!A \lif
-  !B)$, where the end-!!{formula} of $\delta_1$ is~$!B$, and any
+  !B)$, where the end-!!{formula} of $\delta_1$ is~$!B$, and, if $n \neq 0$, any
   assumption in~$\delta$ labelled~$n$ is of the form~$!A$.  We can
   express this primitive recursively by
   \begin{multline*}
     (d)_0 = 1 \land {}\\
-    \bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\
+    \bexists{a<d}{((\fn{DischargeLabel}(d) = 0 \lor {}}\\
+      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d))) \land {}\\
       \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
-      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
+      \concat \fn{EndFmla}((d)_1) \concat \Gn{)})).
   \end{multline*}
-  (Think of $a$ as the G\"odel number of~$!A$).
+  (Think of $a$ as the G\"odel number of~$!A$.)
 
   For another example, consider \Intro{\lexists}.  Here, the last
   inference in~$\delta$ is correct iff there is !!a{formula}~$!A$, a
@@ -217,10 +218,10 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   We then define $\fn{Correct}(d)$ as
   \begin{multline*}
     \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
-    (\fn{LastRule}(d) = 1 \land
+    [(\fn{LastRule}(d) = 1 \land
     \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
-    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
   \end{multline*}
   The first line ensures that the end-!!{formula} of~$d$ is a
   sentence. The last line covers the case where $d$ is just an
@@ -280,7 +281,7 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   Consider a sequence $\delta_0$, \dots, $\delta_k$ where $\delta_0 =
   \delta$, $\delta_k$ is the assumption $\Discharge{!A}{n}$
   (for some~$n$), and $\delta_{i+1}$ is an immediate sub-!!{derivation}
-  of~$\delta_i$. If such a sequence exists in which no $\delta_i$
+  of~$\delta_i$. If such a sequence exists in which either $n = 0$ or no $\delta_i$
   ends in an inference with discharge label~$n$, then $!A$ is
   !!a{undischarged} assumption of~$\delta$.
 
@@ -291,14 +292,14 @@ recursive relation of the G\"odel numbers of $\delta$ and~$!A$.
   primitive recursive relation: $\fn{Subseq}(s, s')$ holds iff
   $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$. Being an
   immediate sub-!!{derivation} is as well: $\fn{Subderiv}(d, d')$ iff
-  $\bexists{j<(d')_0}{d = (d')_j}$. So we can define
+  $\bexists{j<(d')_0}{d = (d')_{j+1}}$. So we can define
   $\fn{OpenAssum}(z, d)$ by
   \begin{multline*}
-    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
+    \bexists{s\leq\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
       \land (s)_0 = d \land {}} \\
     \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
       \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\
-      \fn{DischargeLabel}((s)_i) \neq n))).
+      (n = 0 \lor \fn{DischargeLabel}((s)_i) \neq n)))).
   \end{multline*}
 \end{proof}
 
