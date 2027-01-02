@@ -22,7 +22,7 @@ like to know for instance, that
 \item every !!{derivable}~$!A$ is valid;
 \item if $!A$ is !!{derivable} from some others~$\Gamma$, it is also a
   consequence of them;
-\item if a set of !!{formula}s~$\Gamma$ is inconsistent, it is
+\item if a set of !!{sentence}s~$\Gamma$ is inconsistent, it is
   unsatisfiable.
 \end{enumerate}
 These are important properties of !!a{derivation} system.  If any of them do
@@ -57,18 +57,23 @@ If $\Gamma \Proves !A$ then $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
+\iftag{FOL}{Suppose $\Gamma \Proves !A$. Then there is !!a{derivation}
+of~$!A$ from a finite subset of~$\Gamma$. If this subset entails~$!A$, so
+does~$\Gamma$; so it suffices to prove the claim for this subset in place
+of~$\Gamma$.}{}
 By induction on the length of the !!{derivation} of $!A$ from
 $\Gamma$. If there are no steps justified by inferences, then all
-!!{formula}s in the !!{derivation} are either instances of axioms or are
+!!{sentence}s in the !!{derivation} are either instances of axioms or are
 in~$\Gamma$. By the previous proposition, all the axioms are
 \iftag{FOL}{valid}{tautologies}, and hence if $!A$ is an axiom then
 $\Gamma \Entails !A$. If $!A \in \Gamma$, then trivially $\Gamma
-\Entails !A$.
+\Entails !A$. The same is true if there are steps justified by
+inferences, but $!A$ itself is an axiom or in~$\Gamma$.
 
 If the last step of the !!{derivation} of~$!A$ is justified by modus
-ponens, then there are !!{formula}s $!B$ and $!B \lif !A$ in the
+ponens, then there are !!{sentence}s $!B$ and $!B \lif !A$ in the
 !!{derivation}, and the induction hypothesis applies to the part of
-the !!{derivation} ending in those !!{formula}s (since they contain at
+the !!{derivation} ending in those !!{sentence}s (since they contain at
 least one fewer step justified by an inference).  So, by induction
 hypothesis, $\Gamma \Entails !B$ and $\Gamma \Entails !B \lif
 !A$. Then $\Gamma \Entails !A$ by
