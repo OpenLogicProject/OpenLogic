@@ -114,11 +114,11 @@ come into play. If $\eq[a][\Obj 0]$, $Q_5$ would tell us that $\eq[(b'
 + a)][b']$, i.e., $b' + a$ is the successor of some number, namely
 of~$b$. On the other hand, if $\eq[a][c']$ for some $c$, then
 $\eq[(b'+a)][(b'+c')]$ by \Elim\eq, and $\eq[(b'+c')][(b'+c)']$
-by~$Q_6$. So again, $b'+a$ is the successor of a number---in this
+by~$!Q_5$. So again, $b'+a$ is the successor of a number---in this
 case, $b'+c$. So the strategy is to divide the task into these two
 cases. We also have to verify that $\Th{Q}$ proves that one of these
-cases holds, i.e., $\Th{Q} \Proves a = 0 \lor \lexists[y][(a = y')]$,
-but this follows directly from $Q_3$ by \Elim\lforall. Here are the
+cases holds, i.e., $\Th{Q} \Proves a = \Obj 0 \lor \lexists[y][(a = y')]$,
+but this follows directly from $!Q_3$ by \Elim\lforall. Here are the
 two cases:
 
 Case 1: Prove $\lfalse$ from $\eq[a][\Obj 0]$ and $\eq[(b'+a)][\Obj
@@ -186,11 +186,11 @@ Putting everything together, the full proof looks like this:
 \begin{prooftree}\footnotesize
   \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
   \AxiomC{$\begin{gathered}
-  \lforall[x][(x = 0 \lor {}]\\
-  \lexists[y][(a = y')])
+  \lforall[x][(x = \Obj 0 \lor {}]\\
+  \lexists[y][(x = y')])
   \end{gathered}$}
   \RightLabel{\Elim\lforall}
-  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \UnaryInfC{$\begin{gathered}a = \Obj 0 \lor {}\\
   \lexists[y][(a = y')]
   \end{gathered}$}
   \AxiomC{$\begin{gathered}[b]
@@ -300,7 +300,7 @@ $\ORProv(\gn{!R})$:
 
     \insertBetweenHyps{\hskip -5pt}
   \RightLabel{\Intro\land}
-  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
   \RightLabel{\Intro\lexists}
   \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
 \end{prooftree}
