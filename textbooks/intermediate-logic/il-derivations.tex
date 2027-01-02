@@ -185,11 +185,11 @@ Putting everything together, the full proof looks like this:
 \begin{prooftree}\footnotesize
   \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
   \AxiomC{$\begin{gathered}
-  \lforall[x][(x = 0 \lor {}]\\
-  \lexists[y][(a = y')])
+  \lforall[x][(x = \Obj 0 \lor {}]\\
+  \lexists[y][(x = y')])
   \end{gathered}$}
   \RightLabel{\Elim\lforall}
-  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \UnaryInfC{$\begin{gathered}a = \Obj 0 \lor {}\\
   \lexists[y][(a = y')]
   \end{gathered}$}
   \AxiomC{$\begin{gathered}[b]
@@ -299,7 +299,7 @@ $\ORProv(\gn{!R})$:
 
     \insertBetweenHyps{\hskip -5pt}
   \RightLabel{\Intro\land}
-  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
   \RightLabel{\Intro\lexists}
   \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
 \end{prooftree}
