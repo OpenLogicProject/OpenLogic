@@ -41,10 +41,10 @@ and is thus primitive recursive.
 The primes are $2$, $3$, $5$, $7$, $11$, etc. Consider the function
 $p(x)$ which returns the $x$th prime in that sequence, i.e., $p(0) =
 2$, $p(1) = 3$, $p(2) = 5$, etc. (For convenience we will often write
-$p(x)$ as $p_x$ ($p_0=2$, $p_1=3$, etc.))
+$p(x)$ as $p_x$ ($p_0=2$, $p_1=3$, etc.).)
 
 If we had a function
-$\fn{nextPrime(x)}$, which returns the first prime number larger
+$\fn{nextPrime}(x)$, which returns the first prime number larger
 than~$x$, $p$~can be easily defined using primitive recursion:
 \begin{align*}
   p(0) & = 2\\
@@ -55,7 +55,7 @@ $y$~is prime, it can be easily computed by unbounded search. But it
 can also be defined by bounded minimization, thanks to a result due to
 Euclid: there is always a prime number between $x$ and $\fact{x}+1$.
 \[
-  \fn{nextPrime(x)} =
+  \fn{nextPrime}(x) =
   \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
 This shows that $\fn{nextPrime}(x)$ and hence $p(x)$ are (not just
