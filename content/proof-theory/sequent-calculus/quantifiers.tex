@@ -29,7 +29,7 @@ never reused. Let's introduce the following definition.
 
 \begin{lem}\ollabel{lem:subst-regular} If $\pi$ is regular, ends in
 $\Gamma \Sequent \Delta$, $c$ is !!a{constant} not used as an
-eigenvariable in~$\pi$, and $t$~is a term not containing any
+eigenvariable in~$\pi$, and $t$~is a closed term not containing any
 eigenvariables of~$\pi$, then $\Subst{\pi}{t}{c}$ resulting from~$\pi$
 by replacing every occurrence of~$c$ by~$t$ is a regular !!{proof}.
 The end-sequent of $\Subst{\pi}{t}{c}$ is $\Subst{\Gamma}{t}{c}
@@ -77,7 +77,7 @@ The end-sequent of $\Subst{\pi}{t}{c}$ is $\Subst{\Gamma}{t}{c}
     \AxiomC{}
     \RightLabel{$\pi'$}
     \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
-    \RightLabel{\RightR{\lforall}}
+    \RightLabel{\LeftR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
     \DisplayProof
     \]
@@ -89,7 +89,7 @@ The end-sequent of $\Subst{\pi}{t}{c}$ is $\Subst{\Gamma}{t}{c}
     \AxiomC{}
     \RightLabel{$\Subst{\pi'}{t}{c}$}
     \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
-    \RightLabel{\RightR{\lforall}}
+    \RightLabel{\LeftR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
     \DisplayProof
     \]
@@ -101,8 +101,8 @@ The end-sequent of $\Subst{\pi}{t}{c}$ is $\Subst{\Gamma}{t}{c}
   (or two regular !!{proof}s in the case of two-premise rules). The
   new sequent differs from the end-sequent of $\pi$ only in that $c$
   was replaced by the term~$t$. Moreover, the eigenvariables of $\pi$
-  and Since $t$ was assumed not to contain an eigenvariable of~$\pi$
-  and $\Subst{\pi}{t}{c}$ are the same, the new end-sequent does not
+  and $\Subst{\pi}{t}{c}$ are the same. Since $t$ was assumed not to
+  contain an eigenvariable of~$\pi$, the new end-sequent does not
   contain an eigenvariable of $\Subst{\pi}{t}{c}$. Consequently,
   $\Subst{\pi}{t}{c}$ is regular.
 \end{proof}
@@ -120,10 +120,10 @@ of~$\pi$ \emph{clean} if its eigenvariable is not the eigenvariable of
 another inference nor does it occur anywhere in~$\pi$ except the
 immediate sub-!!{proof} of the inference, and \emph{dirty} otherwise.
 Let $n$ be the number of dirty eigenvariable inferences in~$\pi$. We
-show, by induction on~$n$, that $\pi$~can be transformed into the
+show, by strong induction on~$n$, that $\pi$~can be transformed into the
 required regular !!{proof}~$\pi'$. If $n=0$, all eigenvariable
 inferences in~$\pi$ are clean, so and $\pi$ is regular, and there is
-nothing to prove. Otherwise, pick a highest eigenvariable inference,
+nothing to prove. Otherwise, pick a highest dirty eigenvariable inference,
 say \RightR{\lforall}. The sub-!!{proof}~$\pi_1$ of~$\pi$ ending in it
 is of the form
     \[
@@ -136,7 +136,7 @@ is of the form
     \]
 Note that as $c$ is an eigenvariable, it does not occur in~$\Gamma$,
 $\Delta$, or $\lforall[x][!A(x)]$. The proof $\pi_2$ is regular, since
-it contains no eigenvariable inferences at all. Let $a$ be
+all its eigenvariable inferences are clean in~$\pi$. Let $a$ be
 !!a{constant} not occuring in~$\pi$. By \olref{lem:subst-regular},
 $\Subst{\pi_2}{a}{c}$ is a regular proof of $\Gamma \fCenter \Delta,
 !A(a)$, to which we can apply~$\RightR{\lforall}$. If we replace $\pi_1$ in~$\pi$ by the proof $\pi_1'$,
@@ -150,7 +150,7 @@ $\Subst{\pi_2}{a}{c}$ is a regular proof of $\Gamma \fCenter \Delta,
     \]
 we have replaced a dirty eigenvariable inference by a clean one, and
 the only difference is the replacement of the eigenvariable $c$
-by~$a$. The resulting proof has $n-1$ dirty eigenvariable inferences,
+by~$a$. The resulting proof has at most $n-1$ dirty eigenvariable inferences,
 and the result follows from the inductive hypothesis.
 \end{proof}
 

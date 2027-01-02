@@ -25,8 +25,8 @@ sequents, we get exactly the conclusion and premise of the
 \Sequent \ $ is true iff both $\ \Sequent !A$ and $!B \Sequent \ $ are
 true. The conclusion of \LeftR{\lif} is equivalent to the
 conjunction of its premises. This pattern ensures that the rules
-of~\Log{G3c} are sound (if all premises are true, the conclusion is
-true). They also ensure completeness.
+of~\Log{G3c} are sound (if all premises are valid, so is the
+conclusion). They also ensure completeness.
 
 In fact, the truth conditions for any truth-functional connective can
 be described in this way as a set of sequents. This follows from the
@@ -77,14 +77,15 @@ impossible to use the \RightR{\lor} rule of~\Log{G3c}, as its premise
 contains both $!A$ and~$!B$ in the succedent. Gentzen thus used a pair
 of \RightR{\lor} rules for \Log{LJ}, and used the same for~\Log{LK}.
 The intuitionistic version~\Log{G1i} similarly is just~\Log{G1c} with
-all succedents restricted to at most one !!{formula}. (\Log{G3c} also
+all succedents restricted to at most one !!{formula}; the first premise
+of~\LeftR{\lif} then only has~$!A$ in the succedent. (\Log{G3c} also
 has an intuitionistic version, but it some of its rules differ from
 the corresponding rules in~\Log{G3c}. For instance, it, too, uses a
 pair of \RightR{\lor} rules.)
 
 That the structural rules of~\Log{G1c} are sound is easy to see. For
 instance, if $\Gamma \Sequent \Delta$ contains a false !!{formula} on
-the right or a true !!{formula} on the left, so does $\Gamma \Sequent
+the left or a true !!{formula} on the right, so does $\Gamma \Sequent
 \Delta, !A$: the same one, whether $!A$ is true or false is
 irrelevant. So if the premise of~\RightR{\Weakening} is true, so is
 its conclusion. Note that here the converse is not true. The
@@ -113,11 +114,11 @@ get $\Sequent !A \lor \lnot !A$ in~\Log{G1c} you need to be able to
 \DisplayProof
 \]
 There are in fact valid sequents which you could not !!{prove}
-in~\Log{G1c} without weakening or contraction. For instance,
-!!a{proof} of the sequent $!A \Sequent !B \lif !A$ in~\Log{G1c} has to
-end in \RightR{\lif} (since only $!B \lif !A$ can be principal), and
-that requires $!B, !A \Sequent !A$ as a premise. This, in turn,
-requires \LeftR{\Weakening} to get it from the axiom $!A \Sequent !A$:
+in~\Log{G1c} without weakening or contraction. For instance, take $!A$ and~$!B$ to be distinct atomic !!{formula}s.
+A proof of $!A \Sequent !B \lif !A$ using only axioms and logical rules
+would have to end in \RightR{\lif}, with $!B, !A \Sequent !A$ as a
+premise. This premise is neither an axiom nor the conclusion of a
+logical rule. With \LeftR{\Weakening}, we obtain the following proof:
 \[
 \Axiom$!A \fCenter !A$
 \RightLabel{\LeftR{\Weakening}}
