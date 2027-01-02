@@ -39,11 +39,11 @@ $\alpha$-conversion is compatible.
 
 \begin{defn} \ollabel{def:fv}
   The \emph{free variables} of an $\alpha$-equivalence class~$M$, or
-  $FV(M)$, is defined to be $FV(\rep{M})$.
+  $\FV{M}$, is defined to be $\FV{\rep{M}}$.
 \end{defn}
 
-This is well defined since $FV(\rep{M}[0]) =
-FV(\rep{M}[1])$, as shown in \olref[alp]{thm:fv}.
+This is well defined since $\FV{\rep{M}[0]} =
+\FV{\rep{M}[1]}$, as shown in \olref[alp]{thm:fv}.
 
 We also reuse the notation for substitution into classes:
 \begin{defn} \ollabel{def:sub}
@@ -57,8 +57,8 @@ This is also well defined as shown in \olref[alp]{cor:sub}.
 Note how this definition significantly simplifies our reasoning. For
 example:
 \begin{align}
-  \Subst{\lambd[x][x]}{y}{x} & \ollabel{eq:1}\\
-  &= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\
+  \Subst{(\lambd[x][x])}{y}{x} & \ollabel{eq:1}\\
+  &= \Subst{(\lambd[z][z])}{y}{x} \ollabel{eq:2}\\
   &= \lambd[z][\Subst{z}{y}{x}] \\
   &= \lambd[z][z]
 \end{align}
@@ -71,9 +71,9 @@ class.
 
 For the same reason, from now on we will assume that the
 representatives we choose always satisfy the conditions needed for
-substitution. For example, when we see $\Subst{\lambd[x][N]}{R}{y}$,
+substitution. For example, when we see $\Subst{(\lambd[x][N])}{R}{y}$,
 we will assume the representative $\lambd[x][N]$ is chosen so that
-$x \neq y$ and $x \notin FV(R)$.
+$x \neq y$ and $x \notin \FV{R}$.
 
 Since it is a bit strange to call $\lambd[x][x]$ a ``class'', let's
 call them $\Lambda$-terms (or simply ``terms'' in the rest of the
