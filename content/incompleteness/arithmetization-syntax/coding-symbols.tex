@@ -11,7 +11,8 @@
 
 The basic language~$\Lang L$ of first order logic makes use of the symbols
 \[
-\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\lfalse \quad \iftag{prvTrue}{\ltrue \quad}{}\lnot \quad \lor \quad
+\land \quad \lif \quad \iftag{prvIff}{\liff \quad}{}\lforall
 \quad \lexists \quad \eq \quad ( \quad ) \quad ,
 \]
 together with !!{enumerable} sets of variables and !!{constant}s, and
@@ -39,9 +40,9 @@ defined as follows:
   \lfalse & \lnot & \lor & \land & \lif & \lforall \\
 \tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
 \tuple{0, 4} & \tuple{0, 5} \\
-\lexists & \eq & ( & ) & ,\\
+\lexists & \eq & ( & ) & ,\iftag{prvTrue}{ & \ltrue}{}\iftag{prvIff}{ & \liff}{}\\
 \tuple{0, 6} & \tuple{0, 7} &
-\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}\iftag{prvTrue}{ & \tuple{0, 11}}{}\iftag{prvIff}{ & \tuple{0, 12}}{}
 \end{array}
 \]
 \item If $s$ is the $i$-th variable $\Obj v_i$, then $\scode s = \tuple{1, i}$.
